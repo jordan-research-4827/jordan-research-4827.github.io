@@ -315,9 +315,64 @@ body.drive .card h2{font-size:calc(var(--u)*1.7)}
   .main .card{overflow:visible;min-height:min-content}
   body.drive #app{overflow:auto}
 }
+
+/* V4_HUD ---- Seamless button + more Iron Man graphics. CSS/SVG only, transform/opacity animation, all off in Drive. ---- */
+.wm{letter-spacing:.3em}.wm i{letter-spacing:.3em}
+.wm .core{position:relative;animation:corep 3.2s ease-in-out infinite}
+.wm .core::after{content:"";position:absolute;inset:-70%;border-radius:50%;border:1px solid rgba(78,200,255,.55);animation:haloP 3.2s ease-out infinite}
+@keyframes corep{50%{filter:brightness(1.35)}}
+@keyframes haloP{0%{transform:scale(.55);opacity:.9}100%{transform:scale(1.25);opacity:0}}
+/* arc-reactor: tick rings added around the existing reactor */
+#rx::before,#rx::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+#rx::before{inset:-5%;background:repeating-conic-gradient(rgba(78,200,255,.85) 0 .55deg,transparent .55deg 5deg);-webkit-mask:radial-gradient(circle,transparent 69.5%,#000 70%,#000 72%,transparent 72.5%);mask:radial-gradient(circle,transparent 69.5%,#000 70%,#000 72%,transparent 72.5%);animation:rxs 320s linear infinite}
+#rx::after{inset:15%;background:repeating-conic-gradient(rgba(201,162,39,.9) 0 1.1deg,transparent 1.1deg 30deg);-webkit-mask:radial-gradient(circle,transparent 82%,#000 82.5%,#000 85.5%,transparent 86%);mask:radial-gradient(circle,transparent 82%,#000 82.5%,#000 85.5%,transparent 86%);animation:rxs 200s linear infinite reverse}
+#rx b{animation:rxcore 5s ease-in-out infinite}
+@keyframes rxcore{50%{opacity:.62}}
+body.drive #rx::before,body.drive #rx::after,body.drive #rx b{animation:none}
+body.drive #rx{opacity:.3}
+#rx{opacity:.46}
+/* holographic card surface: faint scanlines + sheen, hairline glow under titles */
+.card,.chip{background-image:repeating-linear-gradient(to bottom,rgba(78,200,255,.045) 0 1px,transparent 1px 4px),linear-gradient(135deg,rgba(78,200,255,.10),transparent 38%,transparent 70%,rgba(201,162,39,.05))}
+.card h2{position:relative}
+.card h2::after{content:"";position:absolute;left:0;right:0;bottom:-.55em;height:1px;background:linear-gradient(90deg,transparent,rgba(232,247,255,.95),transparent) -40% 0/22% 100% no-repeat,linear-gradient(90deg,rgba(78,200,255,.85),rgba(78,200,255,.14) 62%,transparent);box-shadow:0 0 6px rgba(78,200,255,.7);animation:hline 6.5s ease-in-out infinite}
+@keyframes hline{0%{background-position:-40% 0,0 0}60%,100%{background-position:140% 0,0 0}}
+body.drive .card h2::after{animation:none;background:linear-gradient(90deg,rgba(78,200,255,.85),rgba(78,200,255,.14) 62%,transparent)}
+.chip{position:relative}
+.chip::before,.chip::after{content:"";position:absolute;width:calc(var(--u)*1.1);height:calc(var(--u)*1.1);border:1px solid var(--acc);pointer-events:none;opacity:.85}
+.chip::before{top:-1px;left:-1px;border-right:0;border-bottom:0}.chip::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+#scan::after{background:linear-gradient(to bottom,transparent,rgba(78,200,255,.10),transparent)}
+/* screen-edge HUD: corner brackets, rulers, glowing data line, status text */
+#hud{position:fixed;inset:0;z-index:4;pointer-events:none;font-family:var(--mono)}
+#hud .k{position:absolute;width:calc(var(--u)*4.2);height:calc(var(--u)*4.2);border:2px solid rgba(78,200,255,.8);filter:drop-shadow(0 0 5px rgba(78,200,255,.8))}
+#hud .k::after{content:"";position:absolute;width:calc(var(--u)*1.6);height:2px;background:var(--gold);box-shadow:0 0 6px var(--gold)}
+#hud .tl{top:4px;left:4px;border-right:0;border-bottom:0}#hud .tl::after{top:-2px;left:calc(var(--u)*4.2*.4)}
+#hud .tr{top:4px;right:4px;border-left:0;border-bottom:0}#hud .tr::after{top:-2px;right:calc(var(--u)*4.2*.4)}
+#hud .bl{bottom:4px;left:4px;border-right:0;border-top:0}#hud .bl::after{bottom:-2px;left:calc(var(--u)*4.2*.4)}
+#hud .br{bottom:4px;right:4px;border-left:0;border-top:0}#hud .br::after{bottom:-2px;right:calc(var(--u)*4.2*.4)}
+#hud .rl{position:absolute;top:22%;bottom:22%;width:7px;background:repeating-linear-gradient(to bottom,rgba(78,200,255,.55) 0 1px,transparent 1px 11px);-webkit-mask:linear-gradient(to bottom,transparent,#000 25%,#000 75%,transparent);mask:linear-gradient(to bottom,transparent,#000 25%,#000 75%,transparent)}
+#hud .rl.l{left:1px}#hud .rl.r{right:1px}
+#hud .dl{position:absolute;top:3px;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,rgba(78,200,255,.7),transparent);box-shadow:0 0 6px rgba(78,200,255,.8)}
+#hud .dl::after{content:"";position:absolute;top:-1px;left:0;width:14%;height:3px;background:linear-gradient(90deg,transparent,#e8f7ff,transparent);animation:dlmove 7s linear infinite}
+@keyframes dlmove{0%{transform:translateX(-100%)}100%{transform:translateX(700%)}}
+body.drive #hud .dl::after{animation:none;left:43%}
+#hud .st{position:absolute;top:calc(var(--u)*.55);left:50%;transform:translateX(-50%);font-size:calc(var(--u)*.95);letter-spacing:.32em;text-transform:uppercase;color:rgba(159,220,255,.65);white-space:nowrap;text-shadow:0 0 6px rgba(78,200,255,.6)}
+#hud .st i{display:inline-block;width:.6em;height:.6em;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok);margin-right:.9em;vertical-align:baseline;animation:blink 2.6s ease-in-out infinite}
+#hud .st.warn i{background:var(--warn);box-shadow:0 0 8px var(--warn)}
+@keyframes blink{50%{opacity:.25}}
+body.drive #hud .st i{animation:none}
+@media (max-width:700px){#hud .st,#hud .rl{display:none}}
+/* Seamless button */
+#sl{position:fixed;right:calc(var(--u)*2.4);bottom:calc(var(--u)*1.1 + env(safe-area-inset-bottom,0px));z-index:7;display:flex;align-items:center;gap:calc(var(--u)*.8);min-height:calc(var(--u)*4.4);padding:0 calc(var(--u)*1.5);border:1px solid rgba(78,200,255,.55);background:rgba(5,14,26,.78);color:var(--acc);font-family:var(--mono);font-weight:700;font-size:calc(var(--u)*1.2);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;box-shadow:0 0 12px rgba(78,200,255,.25),inset 0 0 12px rgba(78,200,255,.10);text-shadow:0 0 8px rgba(78,200,255,.7)}
+#sl svg{width:calc(var(--u)*1.9);height:calc(var(--u)*1.9);flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;filter:drop-shadow(0 0 4px rgba(78,200,255,.8))}
+#sl:active{opacity:.7;transform:scale(.97)}
+body.drive #sl{opacity:.6;bottom:calc(var(--u)*.7);right:calc(var(--u)*1.4);min-height:calc(var(--u)*3.4);font-size:calc(var(--u)*1)}
+#sl[hidden]{display:none}
+body.compact #sl,body.standalone #sl,body.locked #sl,body.theater #sl{display:none}
+.tmsg{position:fixed;left:50%;bottom:calc(var(--u)*7);transform:translateX(-50%);z-index:8;max-width:70vw;padding:calc(var(--u)*1) calc(var(--u)*2);background:rgba(5,14,26,.92);border:1px solid var(--gold);color:var(--tx);font-size:calc(var(--u)*1.6);text-align:center;box-shadow:0 0 18px rgba(201,162,39,.35)}
+@media (prefers-reduced-motion:reduce){#rx::before,#rx::after,#rx b,.wm .core,.wm .core::after,#hud .dl::after,#hud .st i,.card h2::after{animation:none!important}}
 </style></head>
 <body><div id="bg"><div class="b b1"></div><div class="b b2"></div><div class="b b3"></div></div><div id="grid"></div><div id="scan"></div><canvas id="wx"></canvas><div id="rx"><i></i><i></i><i></i><i></i><b></b></div>
-<div id="app"></div><div class="fs" id="fs">&#x2922;</div>
+<div id="hud"><span class="k tl"></span><span class="k tr"></span><span class="k bl"></span><span class="k br"></span><span class="rl l"></span><span class="rl r"></span><span class="dl"></span><div class="st" id="hudst"><i></i><span id="hudtx">J.A.R.V.I.S. link secure</span></div></div><div id="app"></div><div class="fs" id="fs">&#x2922;</div><button id="sl" type="button" hidden aria-label="Open seamless, no address bar"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>Seamless</span></button>
 <script>
 
 "use strict";
@@ -396,7 +451,7 @@ function unlockView(){
   rx.appendChild(h("div","core"));rx.appendChild(h("div","j","J"));
   wrap.appendChild(rx);
   wrap.appendChild(h("div","unlock-title","Jarvis"));
-  wrap.appendChild(h("div","unlock-lead","Paste your private dash link to unlock"));
+  wrap.appendChild(h("div","unlock-lead",THEATER?"The key did not come through the redirect. Paste your private dash link to unlock.":"Paste your private dash link to unlock"));
   const inp=document.createElement("input");
   inp.type="text"; inp.className="unlock-in"; inp.placeholder="Paste the private link";
   inp.autocomplete="off"; inp.autocapitalize="off"; inp.spellcheck=false; inp.id="unlock-in";
@@ -856,7 +911,7 @@ function driveStrip(title,d,leaveAt,now,fromTxt,toTxt){
 }
 
 /* ================= DRIVE_V2 ================= */
-const BUILD="v2", BUILD_AT="8:27 AM";
+const BUILD="v4", BUILD_AT="9:10 AM";
 let RENDER_ERR=0, GEO_FAST=false, WL=null, FAILS=0, FETCHING=false, retryT=null;
 function drvPref(){try{const o=JSON.parse(localStorage.getItem("dm:"+pathTok)||"null");if(o&&Date.now()-o.t<3*3600e3)return o.v}catch(e){}return null}
 function setDrvPref(v){try{localStorage.setItem("dm:"+pathTok,JSON.stringify({v,t:Date.now()}))}catch(e){}}
@@ -1047,7 +1102,7 @@ function commit(app,kids){
   if(!tabSwitch && tmp.innerHTML===app.innerHTML) return;
   app.replaceChildren(...Array.from(tmp.childNodes));
 }
-function render(){ try{ renderMain(); RENDER_ERR=0 }catch(e){ RENDER_ERR++; try{console.error(e)}catch(_){ } } }
+function render(){ try{ renderMain(); RENDER_ERR=0 }catch(e){ RENDER_ERR++; try{console.error(e)}catch(_){ } } try{ syncV4() }catch(_){ } }
 /* ---- clock tick (cheap) ---- */
 setInterval(()=>{ if(!STATE)return; const t=document.querySelector(".time");if(!t)return; const now=nowD(),p=parts(now);t.firstChild.nodeValue=String(p.h%12||12)+":"+String(p.mi).padStart(2,"0"); t.lastChild.textContent=p.h<12?"AM":"PM"},1000);
 setInterval(render,15000);
@@ -1066,6 +1121,26 @@ setInterval(fetchState,60000);
   requestAnimationFrame(frame)})();
 $("#fs").addEventListener("click",()=>{const e=document.documentElement;(e.requestFullscreen||e.webkitRequestFullscreen||function(){}).call(e)});
 document.addEventListener("click",e=>{if(e.target.closest(".time")){const el=document.documentElement;try{(el.requestFullscreen||el.webkitRequestFullscreen).call(el)}catch(_){}}});
+
+/* ===== V4: Seamless (theater) hop =====
+   The Tesla browser shows pages reached through a youtube.com/redirect interstitial in its chromeless theater view (Park only).
+   The key rides in the #k= fragment inside the redirect's q= parameter and is read back client-side; the hop URL is never logged or displayed. */
+const THEATER=(function(){ try{ if(/[?&]fs=1(&|$)/.test(location.search)){ try{sessionStorage.setItem("fs:"+pathTok,"1")}catch(e){} return true } return sessionStorage.getItem("fs:"+pathTok)==="1" }catch(e){ return /[?&]fs=1(&|$)/.test(location.search) } })();
+if(THEATER) document.documentElement.classList.add("theater");
+function hopKey(){ return keyFromString(location.hash)||readStoredKey() }
+function seamlessGo(){
+  const k=hopKey();
+  if(!k){ toastMsg("Unlock the dash first, then tap Seamless"); return }
+  const target=location.origin+location.pathname.replace(/index\.html$/,"")+"?fs=1#k="+k;
+  location.href="https://www.youtube.com/redirect?q="+encodeURIComponent(target);
+}
+function toastMsg(t){ let e=document.querySelector(".tmsg"); if(!e){e=document.createElement("div");e.className="tmsg";document.body.appendChild(e)} e.textContent=t; clearTimeout(toastMsg.t); toastMsg.t=setTimeout(()=>e.remove(),4000) }
+function syncV4(){
+  const b=document.getElementById("sl"); if(b){ b.hidden=THEATER; if(THEATER) document.body.classList.add("theater"); else document.body.classList.remove("theater") }
+  const st=document.getElementById("hudst"),tx=document.getElementById("hudtx");
+  if(st&&tx){ const bad=!!(OFFLINE||CACHED||!navigator.onLine||ERR&&!STATE); st.classList.toggle("warn",bad); const t=bad?"J.A.R.V.I.S. link degraded":(THEATER?"J.A.R.V.I.S. link secure \u00b7 seamless":"J.A.R.V.I.S. link secure"); if(tx.textContent!==t) tx.textContent=t }
+}
+document.getElementById("sl").addEventListener("click",seamlessGo);
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}
 fetchState();
 
