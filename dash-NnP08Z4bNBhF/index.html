@@ -361,6 +361,25 @@ body.drive #hud .dl::after{animation:none;left:43%}
 @keyframes blink{50%{opacity:.25}}
 body.drive #hud .st i{animation:none}
 @media (max-width:700px){#hud .st,#hud .rl{display:none}}
+
+.todo .due{margin-left:calc(var(--u)*.4)}
+.todo .pend{color:#ffd60a;font-size:calc(var(--u)*1.25);letter-spacing:.08em;text-transform:uppercase;font-family:var(--mono);font-weight:700;margin-left:calc(var(--u)*.4);white-space:nowrap}
+.card h2 em.todo-add{cursor:pointer;color:var(--acc);letter-spacing:.14em}
+.card h2 em.todo-add:active{opacity:.7}
+body.drive .todo-add{display:none}
+.ov.sheet{justify-content:flex-end;background:rgba(4,8,16,.55)}
+.ov.sheet .sheetbox{background:rgba(6,12,22,.96);border-top:1px solid rgba(78,200,255,.28);border-radius:calc(var(--u)*1.8) calc(var(--u)*1.8) 0 0;box-shadow:0 -16px 48px rgba(0,0,0,.5),0 -1px 0 rgba(78,200,255,.2);max-height:min(80vh,36rem);width:100%;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom,0px)}
+.ov.sheet .ovbody{flex:0 1 auto}
+
+.chipcol{display:flex;flex-direction:column;gap:calc(var(--u)*1.1);align-items:stretch;min-width:0}
+.card.chargeplan{padding:calc(var(--u)*1.2) calc(var(--u)*1.8);flex:0 0 auto;max-width:32rem;gap:calc(var(--u)*.6)}
+.card.chargeplan .lead{font-size:calc(var(--u)*1.85);color:var(--tx);line-height:1.35}
+.card.chargeplan .note{font-size:calc(var(--u)*1.35);color:var(--dim);margin-top:calc(var(--u)*.2)}
+.ov .evpick{display:flex;flex-direction:column;gap:calc(var(--u)*.7);margin:calc(var(--u)*.4) 0 calc(var(--u)*1.2)}
+.ov .evpick .btn{width:100%;justify-content:flex-start;text-align:left;text-transform:none;letter-spacing:0;font-family:var(--font);font-weight:600;font-size:calc(var(--u)*2);min-height:calc(var(--u)*5.8);padding:.4em .9em}
+.ov .mins{display:flex;gap:calc(var(--u)*.7);flex-wrap:wrap;margin:calc(var(--u)*.8) 0 calc(var(--u)*1.2)}
+.ov .mins .btn{flex:1;min-width:calc(var(--u)*10);font-size:calc(var(--u)*1.85)}
+.ov .evpick .btn small{display:block;font-family:var(--mono);font-size:calc(var(--u)*1.2);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:700;margin-top:.15em}
 /* Seamless button */
 #sl{position:fixed;right:calc(var(--u)*2.4);bottom:calc(var(--u)*1.1 + env(safe-area-inset-bottom,0px));z-index:7;display:flex;align-items:center;gap:calc(var(--u)*.8);min-height:calc(var(--u)*4.4);padding:0 calc(var(--u)*1.5);border:1px solid rgba(78,200,255,.55);background:rgba(5,14,26,.78);color:var(--acc);font-family:var(--mono);font-weight:700;font-size:calc(var(--u)*1.2);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;box-shadow:0 0 12px rgba(78,200,255,.25),inset 0 0 12px rgba(78,200,255,.10);text-shadow:0 0 8px rgba(78,200,255,.7)}
 #sl svg{width:calc(var(--u)*1.9);height:calc(var(--u)*1.9);flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;filter:drop-shadow(0 0 4px rgba(78,200,255,.8))}
@@ -429,12 +448,221 @@ body.compact .dblock .qopts .btn{flex:1 1 calc(50% - var(--u)*.7)}
 body.compact .ov .ovx, body.drive .ov .ovx{min-width:calc(var(--u)*8);min-height:calc(var(--u)*8)}
 .leaflet-container{background:#0b1522;font:inherit;height:100%;width:100%}
 
+
+/* ===== V5E: restrained glass look, touch-first, Tesla landscape =====
+   Final override layer. Calm neutrals, one blue accent, system type, transform/opacity-only motion. */
+:root{--bg:#0a0c11;--card:rgba(32,35,44,.56);--line:rgba(255,255,255,.085);--tx:#f4f6fa;--dim:#9ba4b3;--acc:#0a84ff;--acc2:#5e9bff;--ok:#32d74b;--warn:#ff9f0a;--bad:#ff453a;--gold:#9ba4b3;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",Inter,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--mono:var(--font);
+  --r:20px;--ease:cubic-bezier(.2,.8,.2,1);--tap:44px}
+html,body{height:100%;background:#0a0c11}
+@supports (height:100dvh){html,body{height:100dvh}}
+body{background:radial-gradient(120% 70% at 50% -10%,#1a2232 0%,#0a0c11 62%) no-repeat;font-size:max(16px,calc(var(--u)*1.7));letter-spacing:-.003em}
+#grid,#scan,#hud,#rx,#bg .b3{display:none!important}
+#bg .b{opacity:.13;filter:none;animation:none!important;will-change:auto}
+#bg .b1{background:radial-gradient(circle,#2f6bff,transparent 66%)}#bg .b2{background:radial-gradient(circle,#6a4cff,transparent 66%)}
+#app{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scroll-behavior:auto;animation:v5in .22s var(--ease) both}
+@keyframes v5in{from{opacity:0}to{opacity:1}}
+/* cards and chips: frosted glass, no brackets, no scanlines */
+.card,.chip,.dblock{clip-path:none!important;background-image:none!important;background-color:var(--card);border:1px solid var(--line)!important;border-radius:var(--r)!important;
+  box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 12px 32px rgba(0,0,0,.26)!important;-webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5);animation:none!important}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.card,.chip,.dblock{background-color:#1b1e26}}
+.card::before,.card::after,.chip::before,.chip::after,.card h2::before,.card h2::after{content:none!important;display:none!important}
+.card{padding:calc(var(--u)*2.1) calc(var(--u)*2.4)}
+.card h2{font-family:var(--font);font-size:max(13px,calc(var(--u)*1.4));letter-spacing:.07em;font-weight:600;color:var(--dim);text-shadow:none;margin-bottom:calc(var(--u)*.9);min-height:var(--tap);align-items:center}
+.card h2 em{font-family:var(--font);font-style:normal;font-weight:600;letter-spacing:0;text-transform:none;font-size:max(14px,calc(var(--u)*1.5));color:var(--acc)}
+.card h2 .todo-add{appearance:none;-webkit-appearance:none;border:0;background:rgba(10,132,255,.16);color:#6cb2ff;font:inherit;font-weight:600;font-size:max(15px,calc(var(--u)*1.55));text-transform:none;letter-spacing:0;min-height:var(--tap);min-width:var(--tap);padding:0 1.1em;border-radius:999px;cursor:pointer;margin-left:auto;transition:transform .15s var(--ease),background-color .15s}
+.card h2 .todo-add:active{transform:scale(.94);background:rgba(10,132,255,.28)}
+/* type: system sans everywhere, no mono caps */
+.time,.date,.row .t,.todo i,.hero,.chip .big,.chip .lbl,.pill,.tag,.foot,.ring b,.tabs .tab,.btn,.dblock .qwhen,.dblock .dempty,.ov .fld label,.ov .evpick .btn small,.wm,.sir b,.dm-eta .lbl,.dm-cell .lbl,.dm-eta .big,.dm-time{font-family:var(--font)!important;text-shadow:none!important}
+.time{font-weight:600;letter-spacing:-.045em}
+.time small{font-weight:500}
+.date{text-transform:none;letter-spacing:0;font-weight:500;font-size:max(15px,calc(var(--u)*1.8));color:var(--dim)}
+.wm{letter-spacing:.01em!important;text-transform:none!important;font-weight:600;font-size:max(14px,calc(var(--u)*1.7));color:var(--dim)!important;margin-bottom:calc(var(--u)*.3)}
+.wm i{color:inherit!important;letter-spacing:inherit!important}
+.wm .core{width:.55em;height:.55em;background:var(--acc)!important;box-shadow:none!important;animation:none!important}.wm .core::after{display:none!important}
+.sir{font-size:max(16px,calc(var(--u)*2));color:var(--tx);line-height:1.35}.sir b{display:none}
+.chip .lbl{text-transform:none;letter-spacing:0;font-size:max(13px,calc(var(--u)*1.4));font-weight:600;color:var(--dim)}
+.chip .sm{font-size:max(14px,calc(var(--u)*1.55))}
+.chip{padding:calc(var(--u)*1.3) calc(var(--u)*1.9);min-height:var(--tap)}
+.chip.tap{cursor:pointer;transition:transform .15s var(--ease),background-color .15s}.chip.tap:active{transform:scale(.97)}
+.row{border-top:1px solid var(--line);padding:calc(var(--u)*1) 0}
+.row .t{font-weight:500;color:var(--dim);font-size:max(15px,calc(var(--u)*1.9))}
+.row .n{font-size:max(17px,calc(var(--u)*2.2));font-weight:600}
+.row.now .t,.row.next .t{color:var(--acc2)}
+.tag,.pill{border-radius:999px;font-weight:600;letter-spacing:0;text-transform:none;font-size:max(12px,calc(var(--u)*1.3));padding:.25em .75em}
+.tag.now{background:rgba(50,215,75,.2);color:#6ee585}.tag.next{background:rgba(10,132,255,.22);color:#7db9ff}.tag.bad{background:rgba(255,69,58,.2);color:#ff8f87}.tag.warn{background:rgba(255,159,10,.2);color:#ffbf5c}
+.pill.off{background:rgba(10,132,255,.16);color:#7db9ff}
+.hero,.chip .big{text-shadow:none;font-weight:600;letter-spacing:-.04em}
+/* to-do rows */
+.todo{border-top:1px solid var(--line);padding:calc(var(--u)*.9) 0;gap:calc(var(--u)*1.3);align-items:center}
+.todo i{color:var(--dim);font-weight:500;min-width:1.4em;font-size:max(15px,calc(var(--u)*1.8))}
+.todo span{font-size:max(17px,calc(var(--u)*2.1));font-weight:500;line-height:1.25}
+.todo .pend{font-style:normal;font-size:max(12px,calc(var(--u)*1.25));color:var(--acc2);font-weight:600}
+.todo.pending{opacity:.78}
+.todo .btn{min-height:var(--tap)!important;min-width:calc(var(--u)*7.4)!important;font-size:max(14px,calc(var(--u)*1.5))!important}
+/* buttons: quiet by default, tint when on, haptic-feeling press */
+.btn{min-height:var(--tap);min-width:var(--tap);border:0;border-radius:12px;background:rgba(255,255,255,.1);color:var(--tx);text-transform:none;letter-spacing:0;font-weight:600;font-size:max(15px,calc(var(--u)*1.65));padding:0 1.1em;display:inline-flex;align-items:center;justify-content:center;gap:.4em;cursor:pointer;
+  transition:transform .15s var(--ease),background-color .15s,opacity .15s;will-change:transform;touch-action:manipulation}
+.btn:active{transform:scale(.95);background:rgba(255,255,255,.18)}
+.btn.on{background:var(--acc);color:#fff}
+.btn:focus-visible,.navopt:focus-visible,.tabs .tab:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+.ping{min-width:calc(var(--u)*16)}
+.foot{font-size:max(13px,calc(var(--u)*1.4));color:var(--dim);letter-spacing:0;min-height:var(--tap)}
+.foot.stale{color:var(--warn)}
+.foot span:last-child{padding:12px 0 12px 12px;cursor:pointer}
+/* tab bar */
+.tabs{background:rgba(14,16,22,.72)!important;-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);border-top:1px solid var(--line)!important;box-shadow:none!important;padding-top:4px}
+.tabs .tab{font-size:max(13px,calc(var(--u)*1.4));font-weight:600;letter-spacing:0;text-transform:none;min-height:max(49px,calc(var(--u)*5.2));color:var(--dim);transition:color .15s,transform .15s var(--ease)}
+.tabs .tab.on{color:var(--tx)}
+.tabs .tab.on::after{left:50%;right:auto;width:22px;margin-left:-11px;height:3px;border-radius:3px;background:var(--acc);box-shadow:none;bottom:3px}
+.tabs .tab:active{transform:scale(.96)}
+/* decisions dock: inline when empty, floating glass only when something is waiting */
+body.compact #app>.dblock.empty{position:static!important;left:auto;right:auto;bottom:auto;margin:0;max-height:none;padding:calc(var(--u)*1.2) calc(var(--u)*2.2);border-radius:var(--r)!important;border:1px solid var(--line)!important}
+body.compact #app>.dblock:not(.empty){background:rgba(26,29,38,.88)!important;border-radius:var(--r) var(--r) 0 0!important;border-bottom:0!important}
+.dblock .dempty{text-transform:none;letter-spacing:0;font-size:max(15px,calc(var(--u)*1.6));color:var(--dim)}
+.dblock .qwhen{text-transform:none;letter-spacing:0;font-size:max(13px,calc(var(--u)*1.35))}
+.dblock .qopts .btn{min-height:var(--tap)}
+/* overlays and sheets */
+.ov.sheet{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);background:rgba(0,0,0,.42)}
+.ov:not(.sheet){background:#0b0d12!important}
+.ov.sheet .sheetbox{background:rgba(28,31,40,.94)!important;border:1px solid var(--line);border-bottom:0;border-radius:24px 24px 0 0!important;max-height:min(86dvh,40rem);box-shadow:0 -20px 60px rgba(0,0,0,.5)!important;animation:v5sheet .24s var(--ease) both;padding-bottom:env(safe-area-inset-bottom,0px)}
+@keyframes v5sheet{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.ov .ovbar h3{font-size:max(18px,calc(var(--u)*2.1));font-weight:600;letter-spacing:-.01em;text-transform:none;font-family:var(--font)}
+.ov .ovx{min-width:var(--tap);min-height:var(--tap);border-radius:999px;background:rgba(255,255,255,.1);border:0;color:var(--tx);font-size:24px;line-height:1;cursor:pointer;transition:transform .15s var(--ease)}.ov .ovx:active{transform:scale(.92)}
+html body .ov .ovx,html body.compact .ov .ovx,html body.drive .ov .ovx{min-width:var(--tap);min-height:var(--tap);width:var(--tap);height:var(--tap);flex:0 0 auto}
+.ov .note{font-size:max(14px,calc(var(--u)*1.55));color:var(--dim);line-height:1.4;margin:0 0 calc(var(--u)*1.2)}
+.ov .fld label{text-transform:none;letter-spacing:0;font-size:max(13px,calc(var(--u)*1.4));font-weight:600}
+.ov .fld input{border:1px solid var(--line);background:rgba(0,0,0,.28);border-radius:12px;font-size:max(17px,calc(var(--u)*2));min-height:var(--tap);outline:none}
+.ov .fld input:focus{border-color:var(--acc)}
+.ov .ovmsg{color:var(--acc2);font-size:max(14px,calc(var(--u)*1.5));min-height:1.4em}.ov .ovmsg.bad{color:#ff8f87}
+.ov .ovacts .btn{min-height:max(48px,calc(var(--u)*5.4));min-width:calc(var(--u)*12)}
+.ov .evpick .btn{font-family:var(--font);min-height:max(56px,calc(var(--u)*5.8));border-radius:14px;font-weight:600}
+.ov .evpick .btn small{font-size:max(13px,calc(var(--u)*1.3));text-transform:none;letter-spacing:0;font-weight:500;color:var(--dim)}
+.ov .mins{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*.8)}
+.ov .mins .btn{min-width:0;min-height:max(56px,calc(var(--u)*5.8));font-size:max(17px,calc(var(--u)*1.9))}
+/* Where to? */
+.navgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:calc(var(--u)*.8);margin:calc(var(--u)*.6) 0 calc(var(--u)*.4)}
+.navopt{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--tx);border-radius:16px;min-height:max(60px,calc(var(--u)*6));padding:calc(var(--u)*1) calc(var(--u)*1.6);display:flex;align-items:center;gap:calc(var(--u)*1.4);text-align:left;font:inherit;cursor:pointer;
+  transition:transform .15s var(--ease),background-color .15s;touch-action:manipulation;width:100%}
+.navopt:active{transform:scale(.97);background:rgba(255,255,255,.14)}
+.navopt .nl{flex:0 0 auto;width:calc(var(--u)*3.6);min-width:34px;height:calc(var(--u)*3.6);min-height:34px;border-radius:50%;background:rgba(10,132,255,.2);color:#7db9ff;display:grid;place-items:center;font-weight:700;font-size:max(15px,calc(var(--u)*1.7))}
+.navopt .nt{display:flex;flex-direction:column;min-width:0}.navopt .nt b{font-weight:600;font-size:max(17px,calc(var(--u)*2));overflow-wrap:anywhere}.navopt .nt small{color:var(--dim);font-size:max(13px,calc(var(--u)*1.35));margin-top:.1em}
+.navwrite{cursor:default}.navwrite:active{transform:none;background:rgba(255,255,255,.07)}
+.navwrite input{flex:1;min-width:0;appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:rgba(0,0,0,.28);color:var(--tx);border-radius:12px;font:inherit;font-size:max(17px,calc(var(--u)*2));min-height:var(--tap);padding:0 .8em;outline:none;-webkit-user-select:text;user-select:text}
+.navwrite input:focus{border-color:var(--acc)}
+.card.navstat .lead{color:var(--tx);font-weight:600}
+.card.navstat.nav-sent .lead{color:#6ee585}.card.navstat.nav-failed .lead,.card.navstat.nav-not_sent .lead{color:#ff8f87}
+.card.navstat .s{color:var(--dim);font-size:max(14px,calc(var(--u)*1.5))}
+.tmsg{background:rgba(32,35,44,.92);border:1px solid var(--line);border-radius:14px;font-family:var(--font)}
+/* unlock + offline */
+.reactor{display:none}
+.unlock-title{font-weight:600;letter-spacing:-.02em}
+.unlock-in{min-height:var(--tap);border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.28)}
+/* press + scroll feel on every tappable card */
+.card.tap{cursor:pointer;transition:transform .15s var(--ease)}.card.tap:active{transform:scale(.985)}
+.main .card{overscroll-behavior:contain}
+@media (hover:none){.btn:hover,.chip:hover,.card:hover{background-color:inherit}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ---- Tesla in-car browser: landscape, big targets, nothing hover-based ---- */
+
+#sl{border:0!important;background:rgba(10,132,255,.18)!important;color:#7db9ff!important;font-family:var(--font)!important;text-transform:none!important;letter-spacing:0!important;font-weight:600!important;font-size:max(14px,calc(var(--u)*1.5))!important;box-shadow:none!important;text-shadow:none!important;border-radius:12px!important;min-height:var(--tap)!important;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);transition:transform .15s var(--ease)}
+#sl svg{filter:none}
+#fs{opacity:.55;min-width:var(--tap);min-height:var(--tap)}
+
+html body.weekend,html body.afternoon,html body.evening,html body.drive{--acc:#0a84ff;--acc2:#5e9bff}
+.row.evtap{cursor:pointer;transition:opacity .15s;min-height:var(--tap)}
+.row.evtap:active{opacity:.6}
+.row.now .t{color:var(--ok)}.row.next .t{color:var(--acc2)}
+.row .meta .tag{margin-right:.4em}
+.calinfo-t{font-size:max(19px,calc(var(--u)*2.2));font-weight:600;margin:0 0 .3em}.calinfo-w{color:var(--dim);font-size:max(15px,calc(var(--u)*1.7));margin-bottom:.3em}
+.chkrow{display:flex;align-items:center;gap:.7em;min-height:var(--tap);font-size:max(16px,calc(var(--u)*1.8));cursor:pointer;margin:0 0 calc(var(--u)*1)}
+.chkrow input{width:26px;height:26px;accent-color:var(--acc)}
+.timesrow{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*1.2)}
+.btn.danger{background:rgba(255,69,58,.18);color:#ff8f87}.btn.danger:active{background:rgba(255,69,58,.3)}
+.navtime{margin-top:calc(var(--u)*1.2);max-width:22rem}
+.card.afterwork .hero{margin:.15em 0}
+.card.afterwork .acts{display:flex;gap:calc(var(--u)*.8);flex-wrap:wrap;margin-top:auto}
+.ov:not(.sheet) .ovbody{max-width:44rem;margin:0 auto;width:100%}
+html body .card h2 .todo-add+em{margin-left:calc(var(--u)*1)}
+body.tesla .main{flex:1 0 auto;grid-auto-rows:auto!important;align-items:start}
+body.tesla .main .card{overflow:visible!important;flex:0 0 auto!important;min-height:0!important;max-height:none!important}
+body.tesla #app{overflow-y:auto}
+html body.tesla #app .main{display:grid;grid-auto-rows:auto!important;flex:0 0 auto!important;height:auto!important;min-height:0!important;align-items:start}
+html body.tesla #app .main>div{min-height:0}
+body.tesla .gymcard .lead,body.tesla .gymcard .sp,body.tesla .gymcard .empty{display:none}
+body.tesla .gymcard .gymline{font-size:26px;line-height:1.2}
+body.tesla .gymcard .acts{margin-top:8px}
+body.tesla .card.afterwork .hero{font-size:44px}
+body.tesla .card.afterwork .lead{font-size:18px}
+body.tesla .row.evtap{min-height:56px}
+body.tesla .calform{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+body.tesla .calform>.fld:first-child{grid-column:1/3}
+body.tesla .calform .chkrow{grid-column:1/2}
+body.tesla .calform .timesrow{grid-column:1/3}
+body.tesla .ov:not(.sheet) .ovbody{max-width:900px}
+body.tesla .navtime{max-width:none}
+body.tesla{--u:12px;--tap:56px;font-size:20px}
+body.tesla .btn{min-height:56px;font-size:19px;border-radius:14px}
+body.tesla .todo .btn{min-height:56px!important;min-width:104px!important;font-size:19px!important}
+body.tesla .tabs .tab{min-height:64px;font-size:17px}
+body.tesla #app{padding-bottom:calc(var(--u)*6.4 + env(safe-area-inset-bottom,0px))}
+body.tesla .foot{font-size:16px}
+body.tesla .card h2{font-size:15px}
+body.tesla .row .n,body.tesla .todo span{font-size:21px}
+body.tesla .chip .sm{font-size:16px}
+body.tesla .ov.sheet{align-items:center;justify-content:center}
+body.tesla .ov.sheet .sheetbox{width:min(920px,94vw);max-height:94dvh;border-radius:24px!important;border-bottom:1px solid var(--line);animation:v5pop .2s var(--ease) both}
+@keyframes v5pop{from{transform:scale(.97);opacity:0}to{transform:none;opacity:1}}
+body.tesla .ov .evpick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+body.tesla .ov .evpick .btn{min-height:68px;font-size:20px}
+body.tesla .ov .ovacts .btn{min-height:60px;font-size:20px}
+body.tesla .ov .mins .btn{min-height:76px;font-size:24px}
+body.tesla .navgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+body.tesla .navopt{min-height:76px}
+body.tesla .navopt .nt b{font-size:21px}
+body.tesla .ov .note{font-size:16px}
+body.tesla .ov .ovmsg{font-size:16px}
+body.tesla #app{padding-top:calc(14px + env(safe-area-inset-top,0px));gap:12px}
+body.tesla .top{align-items:flex-start;gap:22px}
+body.tesla .top>div:first-child{flex:0 0 36%;min-width:0}
+body.tesla .chipcol{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:10px}
+body.tesla .chips{flex-wrap:nowrap;gap:10px}
+body.tesla .chips .chip{flex:1 1 0;min-width:0;padding:10px 14px;gap:12px}
+body.tesla .chip .sm{font-size:15px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+body.tesla .chip .lbl{font-size:14px}
+body.tesla .ring{width:62px;height:62px}body.tesla .ring b{font-size:17px}
+body.tesla .time{font-size:66px}
+body.tesla .date{font-size:18px}
+body.tesla .sir{font-size:18px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+body.tesla .main{flex:1 1 auto;min-height:0;gap:14px;grid-auto-rows:minmax(0,1fr)!important}
+body.tesla .main .card{min-height:0!important;overflow:auto;padding:12px 18px}
+body.tesla .card h2{min-height:0;margin-bottom:6px}
+body.tesla .dblock.empty{padding:10px 18px;flex-direction:row;align-items:center;gap:16px}
+body.tesla .dblock.empty h2{margin:0}
+body.tesla .dblock .dempty{font-size:18px}
+body.tesla .foot{min-height:56px}
+body.tesla .tabs{padding-top:2px}
+body.tesla .row{padding:8px 0}body.tesla .todo{padding:8px 0}
+
 </style></head>
 <body><div id="bg"><div class="b b1"></div><div class="b b2"></div><div class="b b3"></div></div><div id="grid"></div><div id="scan"></div><canvas id="wx"></canvas><div id="rx"><i></i><i></i><i></i><i></i><b></b></div>
 <div id="hud"><span class="k tl"></span><span class="k tr"></span><span class="k bl"></span><span class="k br"></span><span class="rl l"></span><span class="rl r"></span><span class="dl"></span><div class="st" id="hudst"><i></i><span id="hudtx">J.A.R.V.I.S. link secure</span></div></div><div id="app"></div><div class="fs" id="fs">&#x2922;</div><button id="sl" type="button" hidden aria-label="Open seamless, no address bar"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>Seamless</span></button>
 <script>
 
 "use strict";
+/* ---- environment + safe storage (Tesla browser / private mode may block storage) ---- */
+if(!Element.prototype.replaceChildren){Element.prototype.replaceChildren=function(){while(this.firstChild)this.removeChild(this.firstChild);for(var i=0;i<arguments.length;i++)this.appendChild(arguments[i])}}
+const LS=(function(){const mem={};let ok=false;try{const k="__t";localStorage.setItem(k,"1");localStorage.removeItem(k);ok=true}catch(e){}
+  return {g(k){if(ok){try{return localStorage.getItem(k)}catch(e){}}return Object.prototype.hasOwnProperty.call(mem,k)?mem[k]:null},
+          s(k,v){mem[k]=String(v);if(ok){try{localStorage.setItem(k,v)}catch(e){}}}}})();
+const UA=navigator.userAgent||"";
+const IS_TESLA=/Tesla\/|QtCarBrowser/i.test(UA);
+const COARSE=(function(){try{return matchMedia("(pointer:coarse)").matches}catch(e){return false}})();
+function envCls(){const w=innerWidth,hh=innerHeight,land=w>hh;
+  const car=IS_TESLA||(COARSE&&land&&w>=1000&&hh<=800&&!/iPhone|Android/.test(UA));
+  return (car?" tesla":"")+(land?" land":"")}
+function buzz(){if(IS_TESLA)return;try{if(navigator.vibrate)navigator.vibrate(8)}catch(e){}}
+let _rq=0;function renderSoon(){if(_rq)return;_rq=requestAnimationFrame(()=>{_rq=0;render()})}
 const TZ="America/Chicago";
 const $=s=>document.querySelector(s);
 const pathTok=location.pathname.split("/").filter(Boolean)[0]||"x";
@@ -453,8 +681,8 @@ function keyFromString(s){
   if(/^[A-Za-z0-9_-]{32,}$/.test(t)) return t;
   return null;
 }
-function readStoredKey(){try{return localStorage.getItem("dk:"+pathTok)}catch(e){return null}}
-function writeStoredKey(k){try{localStorage.setItem("dk:"+pathTok,k)}catch(e){}}
+function readStoredKey(){try{return LS.g("dk:"+pathTok)}catch(e){return null}}
+function writeStoredKey(k){try{LS.s("dk:"+pathTok,k)}catch(e){}}
 async function loadKey(fromPaste){
   let k=keyFromString(fromPaste||"")||keyFromString(location.hash)||keyFromString(location.href);
   if(!k) k=readStoredKey();
@@ -462,10 +690,11 @@ async function loadKey(fromPaste){
   /* Do not strip the #k= hash — iOS Home Screen apps need it, and Tesla keeps it too. */
   if(!k){ NEED_KEY=true; KEY=null; throw Object.assign(new Error("no key"),{code:"nokey"}); }
   NEED_KEY=false;
+  if(!(window.crypto&&crypto.subtle)){ ERR="This browser can't unlock the dash (it needs a secure https page)"; throw Object.assign(new Error("nocrypto"),{code:"nocrypto"}); }
   KEY=await crypto.subtle.importKey("raw",b64u(k),"AES-GCM",false,["decrypt","encrypt"]);
 }
-function saveCachedState(st){try{localStorage.setItem("st:"+pathTok,JSON.stringify(st));localStorage.setItem("stt:"+pathTok,String(Date.now()))}catch(e){}}
-function loadCachedState(){try{const s=localStorage.getItem("st:"+pathTok);return s?JSON.parse(s):null}catch(e){return null}}
+function saveCachedState(st){try{LS.s("st:"+pathTok,JSON.stringify(st));LS.s("stt:"+pathTok,String(Date.now()))}catch(e){}}
+function loadCachedState(){try{const s=LS.g("st:"+pathTok);return s?JSON.parse(s):null}catch(e){return null}}
 async function fetchState(){
   if(FETCHING) return; FETCHING=true;
   try{
@@ -481,13 +710,14 @@ async function fetchState(){
     SKEW=STATE.static?0:new Date(STATE.now).getTime()-Date.now();
   }catch(e){
     if(e&&e.code==="nokey"){ ERR=""; NEED_KEY=true; }
+    else if(e&&e.code==="nocrypto"){ OFFLINE=false; }
     else if(e&&(e.name==="OperationError"||e.name==="InvalidAccessError")){
       ERR="That link didn't unlock this dash";
       if(!STATE) NEED_KEY=true;
     }else{
       OFFLINE=(!navigator.onLine)||(e&&(e.code==="http"||e.name==="TypeError"||e.name==="AbortError"));
       FAILS++; if(retryT) clearTimeout(retryT); retryT=setTimeout(()=>{retryT=null;fetchState()},Math.min(30000,4000*Math.pow(2,Math.min(FAILS,4))));
-      if(!STATE){ const cached=loadCachedState(); if(cached){ STATE=cached; CACHED=true; LAST_OK=+(localStorage.getItem("stt:"+pathTok)||0)||0; } }
+      if(!STATE){ const cached=loadCachedState(); if(cached){ STATE=cached; CACHED=true; LAST_OK=+(LS.g("stt:"+pathTok)||0)||0; } }
       if(!NEED_KEY){
         if(!STATE) ERR = OFFLINE ? "Can't reach the dash" : (ERR||"Reconnecting…");
         else ERR = OFFLINE ? "Offline" : (ERR||"Reconnecting…");
@@ -530,20 +760,32 @@ function netErrView(){
 
 function b64e(a){let s="";for(let i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
 function concat(a,b){const o=new Uint8Array(a.length+b.length);o.set(a,0);o.set(b,a.length);return o}
-function loc(){try{return JSON.parse(localStorage.getItem("tap:"+pathTok)||"{}")}catch(e){return {}}}
-function saveLoc(x){try{localStorage.setItem("tap:"+pathTok,JSON.stringify(x))}catch(e){}}
+function loc(){try{return JSON.parse(LS.g("tap:"+pathTok)||"{}")}catch(e){return {}}}
+function saveLoc(x){try{LS.s("tap:"+pathTok,JSON.stringify(x))}catch(e){}}
 function snoozeIso(){const n=nowD(),p=parts(n);let d=new Date(p.ymd+"T05:00:00-06:00");if(n>=d)d=new Date(d.getTime()+864e5);return d.toISOString()}
 async function sendTap(payload){
   const t=STATE&&STATE.taps;
-  if(!t||!t.host||!t.topic||!KEY) return false;
+  if(!t||!t.host||!t.topic) return false;
+  if(!KEY){ try{ await loadKey() }catch(e){ return false } }
   const nonce=b64e(crypto.getRandomValues(new Uint8Array(12)));
   const body=Object.assign({v:1,ts:Math.floor(Date.now()/1000),nonce},payload);
   const iv=crypto.getRandomValues(new Uint8Array(12));
   const ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},KEY,new TextEncoder().encode(JSON.stringify(body))));
   const msg=b64e(concat(iv,ct));
-  const r=await fetch(t.host+"/"+encodeURIComponent(t.topic),{method:"POST",body:msg,headers:{"Content-Type":"text/plain"}});
-  if(r.ok) nudgeWake(payload.action==="ping"||payload.action==="answer");
+  const ac=(typeof AbortController!=="undefined")?new AbortController():null; const to=ac?setTimeout(()=>ac.abort(),10000):null;
+  let r; try{ r=await fetch(t.host+"/"+encodeURIComponent(t.topic),{method:"POST",body:msg,headers:{"Content-Type":"text/plain"},signal:ac?ac.signal:undefined}) } finally { if(to) clearTimeout(to) }
+  if(r.ok) nudgeWake(payload.action==="ping"||payload.action==="answer"||payload.action==="todo_add"||payload.action==="charge_event"||payload.action==="nav_dest"||payload.action==="day_plan");
   return r.ok;
+}
+/* One quick retry on a network failure; same wire format, ids make the server side idempotent. */
+async function sendTapRetry(payload){
+  try{ if(await sendTap(payload)) return true }catch(e){}
+  await new Promise(r=>setTimeout(r,1200));
+  try{ return await sendTap(payload) }catch(e){ return false }
+}
+function setErr(msg){
+  const x=loc(); x.err=msg; saveLoc(x); renderSoon();
+  if(msg) setTimeout(()=>{const y=loc(); if(y.err===msg){y.err="";saveLoc(y);renderSoon()}},6000);
 }
 let wakeT=null, wakeFirst=0, wakePending=false, lastWakeStatus=0;
 function fireWake(){
@@ -570,21 +812,32 @@ function nudgeWake(urgent){
 function flushWake(){ if(wakePending){ wakeFirst=0; fireWake() } }
 document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="hidden") flushWake() });
 window.addEventListener("pagehide",flushWake);
+const _tapBusy={};
 async function onTap(kind,extra){
+  const key=(/^todo_/.test(kind)?"todo":kind)+"|"+((extra&&(extra.title||extra.card))||"");
+  const t0=Date.now(); if(_tapBusy[key]&&t0-_tapBusy[key]<700) return; _tapBusy[key]=t0;
   const x=loc();
   if(kind==="todo_done"){x.done=x.done||{};x.done[extra.title]=true;if(x.snooze)delete x.snooze[extra.title]}
   if(kind==="todo_undone"){if(x.done)delete x.done[extra.title]}
   if(kind==="todo_snooze"){x.snooze=x.snooze||{};x.snooze[extra.title]=snoozeIso()}
   if(kind==="gym_up"||kind==="gym_skip"){x.gym=x.gym||{};x.gym[parts(nowD()).ymd]=kind}
   if(kind==="ping"){x.pingAt=Date.now()}
-  x.err=""; saveLoc(x); render();
-  try{const ok=await sendTap(Object.assign({action:kind},extra||{})); if(!ok){x.err="Tap not sent";saveLoc(x);render()}}
-  catch(e){x.err="Tap not sent";saveLoc(x);render()}
+  x.err=""; saveLoc(x); renderSoon();
+  let ok=false;
+  try{ ok=await sendTapRetry(Object.assign({action:kind},extra||{})) }catch(e){ ok=false }
+  if(!ok){
+    const y=loc();
+    if(kind==="todo_done"&&y.done) delete y.done[extra.title];
+    if(kind==="todo_undone"){y.done=y.done||{};y.done[extra.title]=true}
+    if(kind==="todo_snooze"&&y.snooze) delete y.snooze[extra.title];
+    if(kind==="ping") delete y.pingAt;
+    saveLoc(y); setErr("Not sent. Check the connection");
+  }
 }
-function btn(label,on,fn){const b=h("button","btn"+(on?" on":""),label);b.type="button";b.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();fn()});return b}
+function btn(label,on,fn){const b=h("button","btn"+(on?" on":""),label);b.type="button";let last=0;b.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();const t=Date.now();if(t-last<450)return;last=t;buzz();fn()});return b}
 
-let TAB=(function(){try{return localStorage.getItem("tab:"+pathTok)||"dash"}catch(e){return "dash"}})();
-function setTab(t){TAB=t;try{localStorage.setItem("tab:"+pathTok,t)}catch(e){}render()}
+let TAB=(function(){try{return LS.g("tab:"+pathTok)||"dash"}catch(e){return "dash"}})();
+function setTab(t){TAB=t;try{LS.s("tab:"+pathTok,t)}catch(e){}render()}
 function openQuestions(){return (STATE.questions||[]).filter(c=>!(loc().answers||{})[c.id])}
 function answerCard(c,choice){
   const x=loc();x.answers=x.answers||{};x.answers[c.id]=choice;saveLoc(x);
@@ -659,14 +912,14 @@ function events(now,which,tomorrow){
   const p=parts(now);let ymd=p.ymd;
   if(tomorrow){ymd=parts(addMin(now,24*60)).ymd}
   const out=[];
-  for(const src of which){for(const e of (STATE.events[src]||[])){
+  for(const src of which){for(const e of (src==="personal"?personalWithPend(STATE.events.personal||[]):(STATE.events[src]||[]))){
     if(e.allDay){ if((e.start||"").slice(0,10)<=ymd && ymd<(e.end||e.start).slice(0,10)||e.start.slice(0,10)===ymd) out.push({...e,src,sort:-1}); continue}
     const s=new Date(e.start),en=evEnd(e);
     if(parts(s).ymd!==ymd)continue; if(!tomorrow&&en<=now)continue; out.push({...e,src,s,en,sort:s.getTime()})
   }}
   out.sort((a,b)=>a.sort-b.sort);return out;
 }
-function evRows(list,now,limit,showSrc){
+function evRows(list,now,limit,showSrc,plan){
   const k=[];let marked=false;
   list.slice(0,limit).forEach(e=>{
     let cls="row",tag=null;
@@ -674,10 +927,14 @@ function evRows(list,now,limit,showSrc){
       else if(!marked){cls+=" next";tag=h("span","tag next","Next");marked=true} }
     const t=e.allDay?"All day":t12(e.s).replace(" AM","a").replace(" PM","p");
     const sub=e.location?e.location.split(",")[0]:"";
-    const meta=h("div","meta",null,[tag,showSrc&&e.src==="work"?h("span","tag work","Work"):null,sub?h("span","s",sub):null]);
-    k.push(h("div",cls,null,[h("div","t",t),h("div","n",e.title,[meta])]));
+    const meta=h("div","meta",null,[tag,showSrc&&e.src==="work"?h("span","tag work","Work"):null,e._pend?h("span","tag next","Updating"):null,sub?h("span","s",sub):null]);
+    const row=h("div",cls+" evtap",null,[h("div","t",t),h("div","n",e.title,[meta])]);
+    row.setAttribute("role","button"); row.setAttribute("aria-label","Open "+(e.title||"event"));
+    row.addEventListener("click",ev=>{ev.preventDefault();openEventFromRow(e)});
+    k.push(row);
   });
   if(list.length>limit)k.push(h("div","s",`+${list.length-limit} more`));
+  if(plan&&list.length){ const r=afterWorkRow(now); if(r) k.push(r) }
   return k;
 }
 function dueInfo(due,now){ if(!due)return{txt:"",cls:"",n:99}; const a=new Date(due+"T12:00:00-06:00"),b=new Date(parts(now).ymd+"T12:00:00-06:00");const n=Math.round((a-b)/864e5);
@@ -705,32 +962,113 @@ function gymCard(now){
   else if(!STATE.weekend){kids.push(h("div","empty","Rest day"))}
   (g.events||[]).forEach(e=>{if(!e.allDay&&new Date(e.start)>=addMin(now,-60))kids.push(h("div","lead",e.title+" · "+t12(new Date(e.start))))});
   const gstat=(loc().gym||{})[parts(now).ymd];
+  const awp=dayPlan("after_work");
+  if(awp&&!STATE.weekend) kids.unshift(h("div","lead",null,[h("b",null,awp.kind==="home"?"Going home today":awp.kind==="office"?"Back to the office after work":"After work: "+planDest(awp))]));
   if(!STATE.weekend){
     kids.push(h("div","acts",null,[
+      btn("After work: "+planDest(awp),!!awp,()=>openDayPlan("after_work")),
       btn(gstat==="gym_up"?"Noted":"Looks good", gstat==="gym_up", ()=>onTap("gym_up",{day:dayName(now),line:td.line||""})),
       btn(gstat==="gym_skip"?"Skipped":"Skip today", gstat==="gym_skip", ()=>onTap("gym_skip",{day:dayName(now),line:td.line||""}))
     ]));
   }
   kids.push(h("div","sp"));
   kids.push(h("div","lead",null,[h("b",null,g.name),h("br"),document.createTextNode((g.hours||""))]));
-  return card("Gym",kids);
+  const gcard=card("Gym",kids); gcard.classList.add("gymcard"); return gcard;
+}
+function newTodoId(){return "t_"+b64e(crypto.getRandomValues(new Uint8Array(9)))}
+function mergeTodos(){
+  const L=loc(), n=nowD();
+  const server=STATE.todo||[];
+  const have=new Set(server.map(t=>(t.id||"")+"|"+_normTitle(t.title)));
+  const added=(L.added||[]).filter(t=>{
+    if((L.snooze||{})[t.title] && new Date((L.snooze||{})[t.title])>n) return false;
+    const key=(t.id||"")+"|"+_normTitle(t.title);
+    const hit=server.some(s=>(t.id&&s.id&&s.id===t.id)||_normTitle(s.title)===_normTitle(t.title));
+    return !hit;
+  });
+  const open=server.filter(t=>{
+    const u=(L.snooze||{})[t.title];
+    return !(u&&new Date(u)>n);
+  });
+  return added.map(t=>Object.assign({pending:true},t)).concat(open);
+}
+function _normTitle(s){return String(s||"").replace(/\s+/g," ").trim().toLowerCase()}
+function openTodoAdd(){
+  closeOverlay();
+  const ov=h("div","ov sheet");
+  const box=h("div","sheetbox");
+  const bar=h("div","ovbar");
+  bar.appendChild(h("h3",null,"Add a to-do"));
+  const x=h("button","ovx","\u00d7");
+  x.type="button"; x.setAttribute("aria-label","Close");
+  x.addEventListener("click",e=>{e.preventDefault();closeOverlay()});
+  bar.appendChild(x);
+  const body=h("div","ovbody");
+  const title=field("To-do","text","","title");
+  title.input.placeholder="What needs doing?";
+  title.input.setAttribute("enterkeyhint","done");
+  title.input.autocapitalize="sentences";
+  const due=field("Due (optional)","date","","due");
+  body.appendChild(title.wrap);
+  body.appendChild(due.wrap);
+  const msg=h("div","ovmsg","");
+  const acts=h("div","ovacts");
+  acts.appendChild(btn("Cancel",false,()=>closeOverlay()));
+  const addBtn=btn("Add",true,async()=>{
+    const ttl=(title.input.value||"").replace(/\s+/g," ").trim().slice(0,200);
+    const d=(due.input.value||"").trim();
+    if(!ttl){msg.className="ovmsg bad"; msg.textContent="Add a title first."; return}
+    if(d && !/^\d{4}-\d{2}-\d{2}$/.test(d)){msg.className="ovmsg bad"; msg.textContent="Use a real date, or leave due blank."; return}
+    const id=newTodoId();
+    const item={id, title:ttl, due:d||undefined, pending:true, ts:Date.now()};
+    const L=loc(); L.added=L.added||[]; L.added.push(item); L.err=""; saveLoc(L);
+    closeOverlay(); renderSoon();
+    let ok=false;
+    try{
+      const payload={action:"todo_add", title:ttl, id};
+      if(d) payload.due=d;
+      ok=await sendTapRetry(payload);
+    }catch(e){ ok=false }
+    if(!ok){ const x=loc(); x.added=(x.added||[]).filter(t=>t.id!==id); saveLoc(x); setErr("To-do not sent. Try again") }
+  });
+  acts.appendChild(addBtn);
+  body.appendChild(acts);
+  body.appendChild(msg);
+  box.appendChild(bar); box.appendChild(body);
+  ov.appendChild(box);
+  ov.addEventListener("click",e=>{if(e.target===ov)closeOverlay()});
+  document.body.appendChild(ov);
+  document.addEventListener("keydown",_ovEsc);
+  _ov=ov;
+  title.input.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();addBtn.click()}});
+  setTimeout(()=>{try{title.input.focus()}catch(e){}},80);
 }
 function todoCard(){
-  const L=loc(),n=nowD();
-  const items=(STATE.todo||[]).filter(t=>{const u=(L.snooze||{})[t.title];return !(u&&new Date(u)>n)});
-  const k=items.slice(0,5).map((t,i)=>{
+  const L=loc(), n=nowD();
+  const items=mergeTodos();
+  const k=items.slice(0,6).map((t,i)=>{
     const did=!!((L.done||{})[t.title]||t.done);
-    return h("div","todo"+(did?" did":""),null,[
+    const di=dueInfo(t.due,n);
+    const kids=[
       h("i",null,String(i+1)),
-      h("span",null,t.title),
-      h("div","acts",null,[
-        btn("Done",did,()=>onTap(did?"todo_undone":"todo_done",{title:t.title})),
-        did?null:btn("Snooze",false,()=>onTap("todo_snooze",{title:t.title}))
-      ])
-    ]);
+      h("span",null,t.title)
+    ];
+    if(t.pending) kids.push(h("em","pend",(t.ts&&Date.now()-t.ts>180000)?"Not confirmed":"Sending"));
+    if(di.txt) kids.push(h("span","tag due "+di.cls,di.txt));
+    kids.push(h("div","acts",null,[
+      btn("Done",did,()=>onTap(did?"todo_undone":"todo_done",{title:t.title})),
+      did?null:btn("Snooze",false,()=>onTap("todo_snooze",{title:t.title}))
+    ]));
+    return h("div","todo"+(did?" did":"")+(t.pending?" pending":""),null,kids);
   });
   if(!k.length)k.push(h("div","empty","Nothing open"));
-  return card("To do",k);
+  const c=card("To do",k);
+  const h2=c.querySelector("h2");
+  const add=h("button","todo-add","Add");
+  add.type="button"; add.title="Add a to-do"; add.setAttribute("aria-label","Add a to-do");
+  add.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();openTodoAdd()});
+  h2.appendChild(add);
+  return c;
 }
 function bidsCard(now){
   const w=STATE.work,k=[];
@@ -796,16 +1134,268 @@ function hudRing(pct, center, col, target){
   w.appendChild(s);w.appendChild(h("b",null,center));return w;
 }
 function chargeRing(car,now){
-  if(!car||car.battery==null)return h("div","chip",null,[hudRing(null,"—","#4ec8ff",null),h("div","sm",null,[h("div","lbl","Charge"),h("div",null,"No data")])]);
-  const pct=car.battery,target=(STATE.cfg&&STATE.cfg.charge_target)||70,lim=car.charge_limit||target;
-  const plugged=car.plugged===true||/^(charg|complete)/i.test(car.charging_state||"");
-  const charging=/^charg/i.test(car.charging_state||"");
-  const col=charging?"#30d158":pct<20?"#c41212":pct<target?"#ffd60a":"#4ec8ff";
-  const stale=(now-new Date(car.ts))/60000>30;
-  let sub=(charging?"Charging":plugged?"Plugged in":"Unplugged")+" · target "+target+"%";
-  if(car.range_mi) sub+=" · "+car.range_mi+" mi";
-  if(stale) sub+=" · as of "+t12(new Date(car.ts));
-  return h("div","chip",null,[hudRing(pct,pct+"%",col,target),h("div","sm",null,[h("div","lbl","Charge"),h("div",null,sub)])]);
+  let el;
+  if(!car||car.battery==null){
+    el=h("div","chip tap",null,[hudRing(null,"—","#4ec8ff",null),h("div","sm",null,[h("div","lbl","Charge"),h("div",null,"No data · tap to plan")])]);
+  }else{
+    const pct=car.battery,target=(STATE.cfg&&STATE.cfg.charge_target)||70,lim=car.charge_limit||target;
+    const plugged=car.plugged===true||/^(charg|complete)/i.test(car.charging_state||"");
+    const charging=/^charg/i.test(car.charging_state||"");
+    const col=charging?"#30d158":pct<20?"#c41212":pct<target?"#ffd60a":"#4ec8ff";
+    const stale=(now-new Date(car.ts))/60000>30;
+    let sub=(charging?"Charging":plugged?"Plugged in":"Unplugged")+" · target "+target+"%";
+    if(car.range_mi) sub+=" · "+car.range_mi+" mi";
+    if(stale) sub+=" · as of "+t12(new Date(car.ts));
+    el=h("div","chip tap",null,[hudRing(pct,pct+"%",col,target),h("div","sm",null,[h("div","lbl","Charge"),h("div",null,sub)])]);
+  }
+  el.setAttribute("role","button");
+  el.setAttribute("aria-label","Plan charging for an event");
+  el.addEventListener("click",e=>{e.preventDefault();openChargeEvent()});
+  return el;
+}
+const SUDDEN_EVENTS=[
+  {id:"leaving_soon", label:"Leaving now / soon", hint:"In 5, 15, 30, or 60 minutes", field:"minutes"},
+  {id:"long_drive", label:"Unexpected long drive", hint:"Rough miles or a destination", field:"place"},
+  {id:"max_range", label:"Emergency or need max range", hint:"Plan for as much range as you can", instant:true},
+  {id:"custom", label:"Custom", hint:"Describe what's going on", field:"custom"}
+];
+function chargePlanCard(){
+  const L=loc(), st=STATE&&STATE.charge_plan, pend=L.chargePend;
+  let status=null, label="", text="";
+  const stTs=st&&st.updated?Date.parse(st.updated):0;
+  const pendNewer=pend&&pend.ts&&(!stTs||pend.ts>stTs);
+  if(pendNewer){ status="pending"; label=pend.label||"Charging plan"; text="Waiting on Jarvis"; }
+  else if(st&&st.status==="ready"&&st.text){ status="ready"; label=st.label||"Charging plan"; text=st.text; }
+  else if(st&&(st.status==="pending"||st.event||st.kind)){ status="pending"; label=st.label||"Charging plan"; text=st.text||"Waiting on Jarvis"; }
+  else return null;
+  const c=h("div","card chargeplan");
+  const h2=h("h2",null,"Charging plan");
+  if(status==="pending") h2.appendChild(h("em",null,"Pending"));
+  c.appendChild(h2);
+  if(label) c.appendChild(h("div","s",label));
+  c.appendChild(h("div","lead",text));
+  c.appendChild(h("div","note","Plan only — nothing is sent to the car. Use the Tesla app to change charging."));
+  return c;
+}
+function chipsBlock(kids){
+  const col=h("div","chipcol");
+  col.appendChild(h("div","chips",null,kids));
+  const nv=navCard(); if(nv) col.appendChild(nv);
+  const plan=chargePlanCard();
+  if(plan) col.appendChild(plan);
+  return col;
+}
+function chargeSheet(title){
+  closeOverlay();
+  const ov=h("div","ov sheet");
+  const box=h("div","sheetbox");
+  const bar=h("div","ovbar");
+  bar.appendChild(h("h3",null,title));
+  const x=h("button","ovx","\u00d7");
+  x.type="button"; x.setAttribute("aria-label","Close");
+  x.addEventListener("click",e=>{e.preventDefault();closeOverlay()});
+  bar.appendChild(x);
+  const body=h("div","ovbody");
+  box.appendChild(bar); box.appendChild(body);
+  ov.appendChild(box);
+  ov.addEventListener("click",e=>{if(e.target===ov)closeOverlay()});
+  document.body.appendChild(ov);
+  document.addEventListener("keydown",_ovEsc);
+  _ov=ov;
+  return {ov, body};
+}
+async function sendCharge(payload, label, after){
+  const id=payload.id||newTodoId();
+  payload.id=id;
+  const item=Object.assign({ts:Date.now(), label:label||payload.label}, payload);
+  const L=loc(); L.chargePend=item; L.err=""; saveLoc(L);
+  if(after){ renderSoon(); try{after()}catch(e){} } else { closeOverlay(); renderSoon(); }
+  let ok=false;
+  try{ ok=await sendTapRetry(payload) }catch(e){ ok=false }
+  if(!ok){ const x=loc(); if(x.chargePend&&x.chargePend.id===id) delete x.chargePend; saveLoc(x); setErr("Plan not sent. Try again") }
+}
+/* ---- Where to? destination card (after "leaving in X min") ---- */
+function navRank(items){
+  items=items.slice();
+  const n=nowD(),p=parts(n),hr=p.h+p.mi/60,wk=["Sat","Sun"].includes(p.wd);
+  const order=wk?["home","gym","office"]:(hr>=15.5&&hr<17)?["gym","home","office"]:hr<11?["office","home","gym"]:hr<15.5?["office","gym","home"]:["home","gym","office"];
+  const slot=hr<11?"morning":"after_work", pl=dayPlan(slot);
+  if(pl&&!items.some(i=>i.plan)){
+    const known=items.find(i=>i.kind===pl.kind&&!i.plan)||{};
+    items=[{label:planDest(pl),sub:"Today's plan",kind:pl.kind,text:pl.kind==="other"?(pl.text||pl.label):(known.text||null),home_ok:known.home_ok,plan:true,letter:"A"}].concat(items.filter(i=>!(i.kind===pl.kind&&pl.kind!=="other")));
+  }
+  const cal=items.filter(i=>i.plan||i.kind==="calendar"), rest=items.filter(i=>!i.plan&&i.kind!=="calendar");
+  rest.sort((a,b)=>{const x=order.indexOf(a.kind),y=order.indexOf(b.kind);return (x<0?9:x)-(y<0?9:y)});
+  return cal.concat(rest).slice(0,3).map((i,k)=>Object.assign({},i,{letter:"ABC"[k]}));
+}
+function sendNav(item,minutes){
+  const id="n_"+b64e(crypto.getRandomValues(new Uint8Array(9)));
+  const label=String(item.label||"").slice(0,80), text=String(item.text||"").slice(0,200);
+  const payload={action:"nav_dest", id, letter:item.letter, label, text, kind:item.kind||"", minutes};
+  const L=loc(); L.navPend={id,letter:item.letter,label,minutes,ts:Date.now()}; delete L.navHide; L.err=""; saveLoc(L);
+  closeOverlay(); renderSoon();
+  (async()=>{
+    let ok=false;
+    try{ ok=await sendTapRetry(payload) }catch(e){ ok=false }
+    if(!ok){ const x=loc(); if(x.navPend&&x.navPend.id===id) delete x.navPend; saveLoc(x); setErr("Destination not sent. Try again") }
+  })();
+}
+function navTile(letter,label,sub,fn){
+  const b=h("button","navopt");
+  b.type="button";
+  b.appendChild(h("span","nl",letter));
+  b.appendChild(h("span","nt",null,[h("b",null,label),h("small",null,sub||"")]));
+  let last=0; b.addEventListener("click",e=>{e.preventDefault();const t=Date.now();if(t-last<450)return;last=t;buzz();fn()});
+  return b;
+}
+function openNavPicker(minutes){
+  const {body}=chargeSheet("Where to?");
+  body.appendChild(h("div","note","Leaving in "+minutes+" min. Pick where, and Jarvis sends it to the car."));
+  const grid=h("div","navgrid");
+  const msg=h("div","ovmsg","");
+  const items=navRank(((STATE&&STATE.nav_suggest)||[]).filter(i=>i&&i.label));
+  const fill=["Office","Home","Gym"];
+  items.forEach(it=>{
+    grid.appendChild(navTile(it.letter,it.label,it.kind==="home"&&!it.home_ok?"Use Home on the car screen":(it.sub||""),()=>{
+      if((it.kind==="home"&&!it.home_ok)||(it.kind!=="home"&&!it.text)){ msg.className="ovmsg"; msg.textContent="Home can't be sent from here yet. Tap Home on the car's screen."; return }
+      sendNav(it,minutes);
+    }));
+  });
+  const dl=h("div","navopt navwrite");
+  dl.appendChild(h("span","nl","D"));
+  const inp=document.createElement("input");
+  inp.type="text"; inp.placeholder="Place or address"; inp.autocomplete="off"; inp.autocapitalize="words"; inp.setAttribute("enterkeyhint","send"); inp.maxLength=200; inp.setAttribute("aria-label","Write in a destination");
+  const go=btn("Send",true,()=>{
+    const v=(inp.value||"").replace(/\s+/g," ").trim().slice(0,200);
+    if(!v){ msg.className="ovmsg bad"; msg.textContent="Type a destination first."; try{inp.focus()}catch(e){} return }
+    sendNav({letter:"D",label:v.slice(0,60),text:v,kind:""},minutes);
+  });
+  inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();go.click()}});
+  dl.appendChild(inp); dl.appendChild(go);
+  grid.appendChild(dl);
+  body.appendChild(grid); body.appendChild(msg);
+  const acts=h("div","ovacts");
+  acts.appendChild(btn("Skip",false,()=>closeOverlay()));
+  body.appendChild(acts);
+}
+function navCard(){
+  const L=loc(), st=STATE&&STATE.nav, pend=L.navPend, nowMs=Date.now();
+  let status=null, who=null;
+  const stOk=st&&st.ts&&(nowMs-Date.parse(st.ts))<3*3600e3;
+  if(pend&&!(stOk&&st.id===pend.id)&&nowMs-pend.ts<20*60e3){ status=(nowMs-pend.ts<5*60e3)?"pending":"queued"; who=pend; }
+  else if(stOk&&L.navHide!==st.id){ status=st.status; who=st; }
+  else return null;
+  const when=who.minutes?" \u00b7 leaving in "+who.minutes+" min":"";
+  let head, cls="nav-"+status;
+  if(status==="pending") head="Sending to car\u2026";
+  else if(status==="queued") head="Sent to Jarvis. The car result shows on the next update";
+  else if(status==="sent") head="Sent to car \u2713";
+  else if(status==="dry_run") head="Test only. Nothing was sent";
+  else if(status==="not_sent") head=who.reason||"Not sent";
+  else head="Failed: "+(who.reason||"unknown");
+  const c=h("div","card navstat "+cls);
+  c.appendChild(h("h2",null,"Navigation"));
+  c.appendChild(h("div","lead",head));
+  c.appendChild(h("div","s",(who.letter?who.letter+" \u00b7 ":"")+(who.label||"")+when));
+  if(status!=="pending"){ c.classList.add("tap"); c.setAttribute("role","button"); c.setAttribute("aria-label","Dismiss"); c.addEventListener("click",e=>{e.preventDefault();const x=loc();x.navHide=(st&&st.id)||(pend&&pend.id);if(pend)delete x.navPend;saveLoc(x);renderSoon()}) }
+  return c;
+}
+function openChargeEvent(preset){
+  if(preset&&preset.instant){
+    sendCharge({action:"charge_event", kind:"sudden", event:preset.id, label:preset.label}, preset.label);
+    return;
+  }
+  const title=preset?(preset.id==="scheduled"?"Scheduled event":preset.label):"Need a plan now?";
+  const {body}=chargeSheet(title);
+  body.appendChild(h("div","note","Jarvis will write a charging plan from the time, weather, and situation. Nothing is sent to the car — you apply it in the Tesla app."));
+  if(!preset){
+    const list=h("div","evpick");
+    SUDDEN_EVENTS.forEach(ev=>{
+      const b=h("button","btn");
+      b.type="button";
+      b.appendChild(document.createTextNode(ev.label));
+      const sm=document.createElement("small"); sm.textContent=ev.hint; b.appendChild(sm);
+      b.addEventListener("click",e=>{e.preventDefault();openChargeEvent(ev)});
+      list.appendChild(b);
+    });
+    body.appendChild(list);
+    const acts=h("div","ovacts");
+    acts.appendChild(btn("Scheduled event",false,()=>openChargeEvent({id:"scheduled", label:"Scheduled event"})));
+    body.appendChild(acts);
+    return;
+  }
+  if(preset.id==="scheduled"){
+    const n=nowD();
+    const titleF=field("Title","text","","title");
+    titleF.input.placeholder="What's planned?";
+    titleF.input.setAttribute("enterkeyhint","next");
+    const date=field("Date","date",parts(n).ymd,"date");
+    const time=field("Time","time","","time");
+    const place=field("Destination or miles (optional)","text","","place");
+    place.input.placeholder="e.g. Atlanta, or 180 miles";
+    const notes=field("Notes (optional)","text","","notes");
+    notes.input.placeholder="Anything Jarvis should factor in";
+    [titleF,date,time,place,notes].forEach(f=>body.appendChild(f.wrap));
+    const msg=h("div","ovmsg","");
+    const acts=h("div","ovacts");
+    acts.appendChild(btn("Back",false,()=>openChargeEvent()));
+    acts.appendChild(btn("Send to Jarvis",true,()=>{
+      const ttl=(titleF.input.value||"").replace(/\s+/g," ").trim().slice(0,200);
+      const d=(date.input.value||"").trim();
+      const tm=(time.input.value||"").trim();
+      const pl=(place.input.value||"").replace(/\s+/g," ").trim().slice(0,200);
+      const note=(notes.input.value||"").replace(/\s+/g," ").trim().slice(0,400);
+      if(!ttl){msg.className="ovmsg bad"; msg.textContent="Add a title first."; return}
+      if(!d || !/^\d{4}-\d{2}-\d{2}$/.test(d)){msg.className="ovmsg bad"; msg.textContent="Pick a date."; return}
+      const payload={action:"charge_event", kind:"scheduled", event:"scheduled", label:ttl, title:ttl, date:d};
+      if(tm) payload.time=tm;
+      const miles=pl.match(/^(\d+(?:\.\d+)?)\s*(mi|miles)?$/i);
+      if(miles) payload.miles=Number(miles[1]);
+      else if(pl) payload.destination=pl;
+      if(note) payload.notes=note;
+      sendCharge(payload, ttl);
+    }));
+    body.appendChild(acts); body.appendChild(msg);
+    setTimeout(()=>{try{titleF.input.focus()}catch(e){}},80);
+    return;
+  }
+  if(preset.field==="minutes"){
+    body.appendChild(h("div","s","When are you leaving?"));
+    const row=h("div","mins");
+    ;[5,15,30,60].forEach(m=>{
+      row.appendChild(btn(m+" min",false,()=>sendCharge({action:"charge_event", kind:"sudden", event:preset.id, label:preset.label, minutes:m}, preset.label+" in "+m+" min", ()=>openNavPicker(m))));
+    });
+    body.appendChild(row);
+    const acts=h("div","ovacts");
+    acts.appendChild(btn("Back",false,()=>openChargeEvent()));
+    body.appendChild(acts);
+    return;
+  }
+  const isPlace=preset.field==="place";
+  const isCustom=preset.field==="custom";
+  const f=field(isPlace?"Miles or destination":"What's going on?","text","",isPlace?"place":"notes");
+  f.input.placeholder=isPlace?"e.g. 180 miles, or Destin":"A short description";
+  f.input.setAttribute("enterkeyhint","send");
+  f.input.autocapitalize="sentences";
+  body.appendChild(f.wrap);
+  const msg=h("div","ovmsg","");
+  const acts=h("div","ovacts");
+  acts.appendChild(btn("Back",false,()=>openChargeEvent()));
+  const send=btn("Send to Jarvis",true,()=>{
+    const v=(f.input.value||"").replace(/\s+/g," ").trim().slice(0,400);
+    if(isCustom&&!v){msg.className="ovmsg bad"; msg.textContent="Describe what's going on first."; return}
+    const payload={action:"charge_event", kind:"sudden", event:preset.id, label:preset.label};
+    if(isPlace&&v){
+      const miles=v.match(/^(\d+(?:\.\d+)?)\s*(mi|miles)?$/i);
+      if(miles) payload.miles=Number(miles[1]);
+      else payload.destination=v;
+    }else if(v) payload.notes=v;
+    sendCharge(payload, preset.label);
+  });
+  acts.appendChild(send);
+  body.appendChild(acts); body.appendChild(msg);
+  f.input.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();send.click()}});
+  setTimeout(()=>{try{f.input.focus()}catch(e){}},80);
 }
 function wxChip(w){
   let el;
@@ -916,6 +1506,10 @@ function jarvisSays(now){
     const lv=todayAt(now,7,15), m=Math.max(0,Math.round((lv-now)/60000));
     return m===0?"Time to leave for the office.":("Leave for the office in "+m+" min.");
   }
+  if(wd && hr>=15.5 && hr<16.05 && planAway()){
+    const pl=dayPlan("after_work");
+    return "Heading "+(pl.kind==="home"?"home":"to "+planDest(pl))+" after work today.";
+  }
   if(wd && hr>=15.5 && hr<16.05){
     const lv=todayAt(now,16,0), m=Math.max(0,Math.round((lv-now)/60000));
     return m===0?"Time to leave for the gym.":("Leave for the gym in "+m+" min.");
@@ -931,14 +1525,14 @@ function jarvisSays(now){
 }
 function setTab(t){
   if(TAB===t) return;
-  TAB=t; try{localStorage.setItem("tab:"+pathTok,t)}catch(e){}
+  TAB=t; try{LS.s("tab:"+pathTok,t)}catch(e){}
   const pane=$("#app")&&$("#app").querySelector(".pane");
   const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if(pane && !reduce){
     tabSwitch=true;
     pane.style.opacity="0";
     pane.style.transform=t==="q"?"translateX(-1rem)":"translateX(1rem)";
-    setTimeout(()=>{render();tabSwitch=false;},200);
+    setTimeout(()=>{render();tabSwitch=false;},120);
   } else render();
 }
 function answerCard(c,choice){
@@ -1001,8 +1595,8 @@ function driveStrip(title,d,leaveAt,now,fromTxt,toTxt){
 /* ================= DRIVE_V2 ================= */
 const BUILD="v5", BUILD_AT="9:25 AM";
 let RENDER_ERR=0, GEO_FAST=false, WL=null, FAILS=0, FETCHING=false, retryT=null;
-function drvPref(){try{const o=JSON.parse(localStorage.getItem("dm:"+pathTok)||"null");if(o&&Date.now()-o.t<3*3600e3)return o.v}catch(e){}return null}
-function setDrvPref(v){try{localStorage.setItem("dm:"+pathTok,JSON.stringify({v,t:Date.now()}))}catch(e){}}
+function drvPref(){try{const o=JSON.parse(LS.g("dm:"+pathTok)||"null");if(o&&Date.now()-o.t<3*3600e3)return o.v}catch(e){}return null}
+function setDrvPref(v){try{LS.s("dm:"+pathTok,JSON.stringify({v,t:Date.now()}))}catch(e){}}
 /* Drive layout: auto during commute windows, or when the car browser reports movement (only if location is already allowed); tap the strip to flip. */
 function driveOn(now,wd,hr){
   const p=drvPref(); if(p!==null) return !!p;
@@ -1019,8 +1613,8 @@ function etaInfo(now){
   if(d.from==="car"&&STATE.now){ base=new Date(STATE.now); }
   else{
     let dep=null;
-    try{const o=JSON.parse(localStorage.getItem("dep:"+pathTok+":"+k)||"null"); if(o&&now-o.t<3*3600e3&&now>=o.t) dep=new Date(o.t)}catch(e){}
-    if(!dep){ dep=new Date(now); try{localStorage.setItem("dep:"+pathTok+":"+k,JSON.stringify({t:+dep}))}catch(e){} }
+    try{const o=JSON.parse(LS.g("dep:"+pathTok+":"+k)||"null"); if(o&&now-o.t<3*3600e3&&now>=o.t) dep=new Date(o.t)}catch(e){}
+    if(!dep){ dep=new Date(now); try{LS.s("dep:"+pathTok+":"+k,JSON.stringify({t:+dep}))}catch(e){} }
     base=dep;
   }
   const arr=addMin(base,d.min), left=Math.round((arr-now)/60000);
@@ -1040,7 +1634,7 @@ function driveStrip2(now){
   st.addEventListener("click",ev=>{ev.preventDefault();ev.stopPropagation();toggleDrive()});
   return st;
 }
-function wordmark(){return h("div","wm",null,[h("span","core",""),h("span",null,"J.A.R.V.I.S.")])}
+function wordmark(){return h("div","wm",null,[h("span","core",""),h("span",null,"Jarvis")])}
 function sirLine(now){
   const p=parts(now),hr=p.h+p.mi/60;
   const hi=hr<12?"Good morning, sir.":hr<17?"Good afternoon, sir.":"Good evening, sir.";
@@ -1303,6 +1897,125 @@ function chicagoIso(ymd,hm,allDay){
 function ymdOf(d){return parts(d).ymd}
 function hmOf(d){const p=parts(d); return String(p.h).padStart(2,"0")+":"+String(p.mi).padStart(2,"0")}
 
+/* ---- calendar: pending edits/deletes/adds applied optimistically (expire so stale taps never mask real data) ---- */
+function calPendActive(){
+  const t=Date.now();
+  return (loc().calPend||[]).filter(p=>p&&p.status!=="done"&&p.ts&&t-p.ts<(p.action==="cal_add"?6:24)*3600e3);
+}
+function personalWithPend(evs){
+  const pend=calPendActive();
+  if(!pend.length) return evs;
+  const hidden=new Set(pend.filter(p=>p.action==="cal_delete"&&p.id).map(p=>String(p.id)));
+  const out=[];
+  evs.forEach(e=>{
+    if(e.id&&hidden.has(String(e.id))) return;
+    const edit=pend.filter(p=>p.action==="cal_edit"&&p.id&&String(p.id)===String(e.id)).pop();
+    if(!edit){ out.push(e); return }
+    const ev=Object.assign({},e);
+    if(edit.title) ev.title=edit.title;
+    if(edit.start) ev.start=edit.start;
+    if(edit.end) ev.end=edit.end;
+    if(edit.allDay!=null) ev.allDay=!!edit.allDay;
+    ev._pend="Updating";
+    out.push(ev);
+  });
+  pend.filter(p=>p.action==="cal_add").forEach(p=>{
+    if(evs.some(e=>(e.title||"")===(p.title||"")&&String(e.start||"").slice(0,16)===String(p.start||"").slice(0,16))) return;
+    out.push({title:p.title||"New event",start:p.start,end:p.end,allDay:!!p.allDay,cal:"personal",_pend:"Sending"});
+  });
+  return out;
+}
+function openEventFromRow(e){
+  if(e.src==="work") return openCalInfo(e,"Work calendar, view only");
+  if(!e.id) return openCalInfo(e,e._pend?"Just added. It becomes editable once it lands on your calendar.":"This event has no calendar id, so it can't be changed from the dash. Edit it in Google Calendar.");
+  openCalendarForm(e,{card:true});
+}
+function openCalInfo(e,msg){
+  const {body}=chargeSheet(msg.indexOf("Work")===0?"Work calendar":"Event");
+  body.appendChild(h("div","calinfo-t",e.title||"(no title)"));
+  body.appendChild(h("div","calinfo-w",evWhenLabel(e,nowD())));
+  if(e.location) body.appendChild(h("div","calinfo-w",e.location));
+  body.appendChild(h("div","note",msg));
+  const acts=h("div","ovacts"); acts.appendChild(btn("Close",true,()=>closeOverlay())); body.appendChild(acts);
+}
+/* ---- per-day plan: "after work: Home today" ---- */
+function dayPlan(slot,ymd){
+  const y=ymd||parts(nowD()).ymd;
+  const dp=STATE&&STATE.day_plan;
+  let p=dp&&dp.plans&&dp.plans[y]&&dp.plans[y][slot]||null;
+  const L=loc().dayPend;
+  if(L&&L.date===y&&L.slot===slot&&Date.now()-L.ts<12*3600e3&&(!p||p.id!==L.id)&&(!p||L.ts>Date.parse(p.set_at||0))) p=L.plan;
+  return (p&&p.kind&&p.kind!=="default"&&p.kind!=="gym")?p:null;
+}
+function planAway(){ return !!dayPlan("after_work") }
+function planDest(p){ return !p?"Gym":p.kind==="home"?"Home":p.kind==="office"?"Office":(p.label||p.text||"Other") }
+function afterWorkRow(now){
+  const pp=parts(now); if(["Sat","Sun"].includes(pp.wd)) return null;
+  const hr=pp.h+pp.mi/60, plan=dayPlan("after_work"), cfg=STATE.cfg||{};
+  if(hr>=18.5) return null;
+  if(!plan&&!(cfg.leave_office&&hr<16)) return null;
+  let tt;
+  if(plan&&plan.time){ const [a,b]=plan.time.split(":"); tt=t12(todayAt(now,+a,+b)) }
+  else tt=plan?"After work":t12(todayAt(now,16,0));
+  const meta=h("div","meta",null,[plan?h("span","tag next","Today's plan"):null]);
+  const row=h("div","row evtap",null,[h("div","t",tt),h("div","n","Leave office \u2192 "+planDest(plan),[meta])]);
+  row.setAttribute("role","button"); row.setAttribute("aria-label","Change where you go after work");
+  row.addEventListener("click",e=>{e.preventDefault();openDayPlan("after_work")});
+  return row;
+}
+function afterWorkCard(plan){
+  const now=nowD();
+  const c=h("div","card afterwork");
+  c.appendChild(h("h2",null,"After work"));
+  c.appendChild(h("div","hero sm",planDest(plan)));
+  const when=plan.time?"Leaving "+(()=>{const [a,b]=plan.time.split(":");return t12(todayAt(now,+a,+b))})():"Leaving when you finish";
+  c.appendChild(h("div","lead",plan.kind==="home"?"Going home today. "+when+".":when+"."));
+  c.appendChild(h("div","acts",null,[btn("Change",false,()=>openDayPlan("after_work")),btn("Back to gym",false,()=>sendDayPlan("after_work","default","","",""))]));
+  return c;
+}
+function sendDayPlan(slot,kind,label,text,time){
+  const id="d_"+b64e(crypto.getRandomValues(new Uint8Array(9)));
+  const date=parts(nowD()).ymd;
+  const payload={action:"day_plan",id,date,slot,kind,label:String(label||"").slice(0,80),text:String(text||"").slice(0,200)};
+  if(time) payload.time=time;
+  const plan={id,date,slot,kind,label:planDest({kind,label,text}),text:kind==="other"?(text||label):null,time:time||null,set_at:new Date().toISOString()};
+  const L=loc(); L.dayPend={date,slot,id,ts:Date.now(),plan}; L.err=""; saveLoc(L);
+  closeOverlay(); renderSoon();
+  (async()=>{
+    let ok=false;
+    try{ ok=await sendTapRetry(payload) }catch(e){ ok=false }
+    if(!ok){ const x=loc(); if(x.dayPend&&x.dayPend.id===id) delete x.dayPend; saveLoc(x); setErr("Plan not sent. Try again") }
+  })();
+}
+function openDayPlan(slot){
+  const {body}=chargeSheet(slot==="morning"?"This morning":"After work");
+  const cur=dayPlan(slot);
+  body.appendChild(h("div","note","Where are you going "+(slot==="morning"?"this morning":"after work")+" today? Jarvis uses this for today's plan and for the car."));
+  const tf=field("Leave time (optional)","time",cur&&cur.time||"","time");
+  const grid=h("div","navgrid");
+  const get=()=>{const v=(tf.input.value||"").trim();return /^([01]\d|2[0-3]):[0-5]\d$/.test(v)?v:""};
+  grid.appendChild(navTile("1","Gym",!cur?"Default":"",()=>sendDayPlan(slot,"gym","","",get())));
+  grid.appendChild(navTile("2","Home",cur&&cur.kind==="home"?"Current plan":"",()=>sendDayPlan(slot,"home","","",get())));
+  const dl=h("div","navopt navwrite");
+  dl.appendChild(h("span","nl","3"));
+  const inp=document.createElement("input");
+  inp.type="text"; inp.placeholder="Other place"; inp.autocomplete="off"; inp.autocapitalize="words"; inp.setAttribute("enterkeyhint","done"); inp.maxLength=200; inp.setAttribute("aria-label","Write in a place");
+  const msg=h("div","ovmsg","");
+  const go=btn("Set",true,()=>{
+    const v=(inp.value||"").replace(/\s+/g," ").trim().slice(0,200);
+    if(!v){ msg.className="ovmsg bad"; msg.textContent="Type a place first."; try{inp.focus()}catch(e){} return }
+    sendDayPlan(slot,"other",v.slice(0,60),v,get());
+  });
+  inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();go.click()}});
+  dl.appendChild(inp); dl.appendChild(go); grid.appendChild(dl);
+  body.appendChild(grid);
+  const tw=h("div","navtime"); tw.appendChild(tf.wrap); body.appendChild(tw);
+  body.appendChild(msg);
+  const acts=h("div","ovacts");
+  acts.appendChild(btn("Close",false,()=>closeOverlay()));
+  body.appendChild(acts);
+}
+
 function openCalendar(editEv){
   const ov=overlayShell("Calendar");
   const body=h("div","ovbody");
@@ -1347,62 +2060,76 @@ function field(label,type,value,name){
   return {wrap:w, input:inp};
 }
 
-function openCalendarForm(ev){
+function openCalendarForm(ev,opts){
+  opts=opts||{};
+  const goBack=()=>{ if(opts.card) closeOverlay(); else openCalendar() };
   const ov=overlayShell(ev&&ev.id?"Edit event":"Add event");
   const body=h("div","ovbody");
   ov.appendChild(body);
   const now=nowD();
+  const defDate=opts.date||ymdOf(now);
   const start=ev&&ev.start?new Date(ev.start):addMin(now,60);
   const end=ev&&ev.end?new Date(ev.end):addMin(isNaN(+start)?now:start,30);
   const all0=!!(ev&&ev.allDay);
   const title=field("Title","text",(ev&&ev.title)||"","title");
-  const date=field("Date","date", ev&&ev.allDay?String(ev.start||"").slice(0,10):(isNaN(+start)?ymdOf(now):ymdOf(start)),"date");
+  const date=field("Date","date", ev&&ev.allDay?String(ev.start||"").slice(0,10):(ev&&ev.start&&!isNaN(+start)?ymdOf(start):defDate),"date");
   const st=field("Starts","time", all0?"":(isNaN(+start)?"09:00":hmOf(start)),"start");
   const en=field("Ends","time", all0?"":(isNaN(+end)?"09:30":hmOf(end)),"end");
-  body.appendChild(title.wrap);
-  body.appendChild(date.wrap);
-  body.appendChild(st.wrap);
-  body.appendChild(en.wrap);
+  const ad=h("label","chkrow");
+  const adc=document.createElement("input"); adc.type="checkbox"; adc.checked=all0;
+  ad.appendChild(adc); ad.appendChild(document.createTextNode("All day"));
+  const times=h("div","timesrow",null,[st.wrap,en.wrap]);
+  const syncAd=()=>{times.style.display=adc.checked?"none":""};
+  adc.addEventListener("change",syncAd); syncAd();
+  const fields=h("div","calform",null,[title.wrap,date.wrap,ad,times]);
+  body.appendChild(fields);
   const msg=h("div","ovmsg","");
   const acts=h("div","ovacts");
-  acts.appendChild(btn("Cancel",false,()=>openCalendar()));
+  acts.appendChild(btn("Cancel",false,goBack));
   acts.appendChild(btn(ev&&ev.id?"Save":"Add",true,async()=>{
     const ttl=(title.input.value||"").trim();
     const ymd=date.input.value;
+    const allDay=adc.checked;
     const hs=st.input.value||"09:00";
     const he=en.input.value||"";
     if(!ttl){msg.className="ovmsg bad"; msg.textContent="Add a title first."; return}
     if(!ymd){msg.className="ovmsg bad"; msg.textContent="Pick a date."; return}
-    const startIso=chicagoIso(ymd,hs,false);
-    let endIso;
-    if(he) endIso=chicagoIso(ymd,he,false);
-    else {
-      const d=new Date(startIso); endIso=new Date(d.getTime()+30*60000).toISOString();
-      /* convert back to chicago iso via the same helper if possible */
-      endIso=chicagoIso(ymdOf(new Date(startIso))+/*fallback*/"", hmOf(new Date(+new Date(startIso)+30*60000)), false);
-      const sD=new Date(startIso); const eD=new Date(+sD+30*60000); endIso=chicagoIso(ymdOf(eD),hmOf(eD),false);
+    let startIso,endIso;
+    if(allDay){
+      startIso=ymd; endIso=ymdOf(new Date(new Date(ymd+"T12:00:00-06:00").getTime()+864e5));
+    }else{
+      startIso=chicagoIso(ymd,hs,false);
+      if(he) endIso=chicagoIso(ymd,he,false);
+      else { const sD=new Date(startIso); const eD=new Date(+sD+30*60000); endIso=chicagoIso(ymdOf(eD),hmOf(eD),false); }
+      if(new Date(endIso)<=new Date(startIso)){msg.className="ovmsg bad"; msg.textContent="End time needs to be after the start."; return}
     }
-    if(new Date(endIso)<=new Date(startIso)){msg.className="ovmsg bad"; msg.textContent="End time needs to be after the start."; return}
     const payload=ev&&ev.id
-      ? {action:"cal_edit", id:String(ev.id), title:ttl, start:startIso, end:endIso, allDay:false}
-      : {action:"cal_add", title:ttl, start:startIso, end:endIso, allDay:false};
+      ? {action:"cal_edit", id:String(ev.id), title:ttl, start:startIso, end:endIso, allDay}
+      : {action:"cal_add", title:ttl, start:startIso, end:endIso, allDay};
     msg.className="ovmsg"; msg.textContent="Sending\u2026";
-    try{
-      const ok=await sendTap(payload);
-      if(!ok){msg.className="ovmsg bad"; msg.textContent="Couldn't send. Try again."; return}
-      const x=loc(); x.calPend=x.calPend||[];
-      x.calPend.push(Object.assign({status:"queued", ts:Date.now()}, payload));
-      x.err=""; saveLoc(x);
-      msg.className="ovmsg"; msg.textContent="Sent \u2014 it'll land on your calendar shortly.";
-      setTimeout(()=>openCalendar(),600);
-    }catch(e){msg.className="ovmsg bad"; msg.textContent="Couldn't send. Try again."}
+    let ok=false;
+    try{ ok=await sendTapRetry(payload) }catch(e){ ok=false }
+    if(!ok){msg.className="ovmsg bad"; msg.textContent="Couldn't send. Try again."; return}
+    const x=loc(); x.calPend=(x.calPend||[]).slice(-30);
+    x.calPend.push(Object.assign({status:"queued", ts:Date.now()}, payload));
+    x.err=""; saveLoc(x);
+    msg.className="ovmsg"; msg.textContent="Sent. It'll land on your calendar shortly.";
+    renderSoon();
+    setTimeout(()=>{ if(opts.card) closeOverlay(); else openCalendar() },500);
   }));
+  if(ev&&ev.id){
+    const del=btn("Delete",false,()=>openCalDelete(ev,opts.card));
+    del.classList.add("danger");
+    acts.appendChild(del);
+  }
   body.appendChild(acts);
   body.appendChild(msg);
-  setTimeout(()=>{try{title.input.focus()}catch(e){}},80);
+  if(!opts.card) setTimeout(()=>{try{title.input.focus()}catch(e){}},80);
+  else if(!ev) setTimeout(()=>{try{title.input.focus()}catch(e){}},80);
 }
 
-function openCalDelete(ev){
+function openCalDelete(ev,card){
+  const back=()=>{ if(card) closeOverlay(); else openCalendar() };
   const ov=overlayShell("Delete event?");
   const body=h("div","ovbody");
   ov.appendChild(body);
@@ -1411,21 +2138,20 @@ function openCalDelete(ev){
   body.appendChild(h("div","ovmsg","This removes it from your personal calendar. You can cancel if you didn't mean to."));
   const msg=h("div","ovmsg","");
   const acts=h("div","ovacts");
-  acts.appendChild(btn("Cancel",false,()=>openCalendar()));
+  acts.appendChild(btn("Cancel",false,back));
   const danger=btn("Delete",false,async()=>{
     msg.className="ovmsg"; msg.textContent="Sending\u2026";
-    try{
-      const ok=await sendTap({action:"cal_delete", id:String(ev.id), title:ev.title||""});
-      if(!ok){msg.className="ovmsg bad"; msg.textContent="Couldn't send. Try again."; return}
-      const x=loc(); x.calPend=x.calPend||[];
-      x.calPend.push({action:"cal_delete", id:String(ev.id), title:ev.title||"", status:"queued", ts:Date.now()});
-      x.err=""; saveLoc(x);
-      msg.className="ovmsg"; msg.textContent="Sent \u2014 it'll come off your calendar shortly.";
-      setTimeout(()=>openCalendar(),600);
-    }catch(e){msg.className="ovmsg bad"; msg.textContent="Couldn't send. Try again."}
+    let ok=false;
+    try{ ok=await sendTapRetry({action:"cal_delete", id:String(ev.id), title:ev.title||""}) }catch(e){ ok=false }
+    if(!ok){msg.className="ovmsg bad"; msg.textContent="Couldn't send. Try again."; return}
+    const x=loc(); x.calPend=(x.calPend||[]).slice(-30);
+    x.calPend.push({action:"cal_delete", id:String(ev.id), title:ev.title||"", status:"queued", ts:Date.now()});
+    x.err=""; saveLoc(x);
+    msg.className="ovmsg"; msg.textContent="Sent. It'll come off your calendar shortly.";
+    renderSoon();
+    setTimeout(()=>{ if(card) closeOverlay(); else openCalendar() },500);
   });
-  danger.style.background="rgba(196,18,18,.55)";
-  danger.style.color="#ffb4ae";
+  danger.classList.add("danger");
   acts.appendChild(danger);
   body.appendChild(acts);
   body.appendChild(msg);
@@ -1441,13 +2167,19 @@ function wireCalOpen(c){
   return c;
 }
 function todayNamedCard(title,kids){
-  return wireCalOpen(card(title,kids,null,"Calendar"));
+  const c=wireCalOpen(card(title,kids,null,"Calendar"));
+  const h2=c.querySelector("h2"), em=h2&&h2.querySelector("em");
+  const add=h("button","todo-add","+ Add");
+  add.type="button"; add.setAttribute("aria-label","Add event"+(title==="Tomorrow"?" tomorrow":" today"));
+  add.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();openCalendarForm(null,{card:true,date:title==="Tomorrow"?ymdOf(addMin(nowD(),1440)):ymdOf(nowD())})});
+  if(em) h2.insertBefore(add,em); else h2.appendChild(add);
+  return c;
 }
 
 function todayCard(now,wd,hr){
   const tom=wd&&(hr>=18.5||hr<5);
   const list=events(now,wd?["work","personal"]:["personal"],tom);
-  const rows=evRows(list,now,4,!!wd);
+  const rows=evRows(list,now,4,!!wd,!!wd&&!tom);
   const kids=rows.length?rows:emptyToday(now,tom);
   return todayNamedCard(tom?"Tomorrow":"Today",kids);
 }
@@ -1483,14 +2215,14 @@ function driveView(now,wd,hr){
   const p=parts(now), w=STATE.weather;
   const wrap=h("div","dm");
   const driveKind=(wd && hr>=15)?"to_gym":"to_office";
-  const chipsKids=[wxChip(w),chargeRing(STATE.car,now),wd?driveHud(driveKind,now):null,climateChip(),nextChip(now)].filter(Boolean);
+  const chipsKids=TAB==="q"?[]:[wxChip(w),chargeRing(STATE.car,now),wd?driveHud(driveKind,now):null,climateChip(),nextChip(now)].filter(Boolean);
   const left=h("div",null,null,[
     wordmark(),
     h("div","date",new Date(now).toLocaleDateString("en-US",{timeZone:TZ,weekday:"long",month:"long",day:"numeric"})),
     h("div","time",null,[document.createTextNode(String(p.h%12||12)+":"+String(p.mi).padStart(2,"0")),h("small",null,p.h<12?"AM":"PM")]),
     sirLine(now)
   ]);
-  wrap.appendChild(h("div","top",null,[left,h("div","chips",null,chipsKids)]));
+  wrap.appendChild(h("div","top",null,[left,chipsBlock(chipsKids)]));
   const cols=h("div","main c2");
   cols.appendChild(todayCard(now,wd,hr));
   cols.appendChild(todoCard());
@@ -1526,8 +2258,9 @@ function emptyToday(now,tom){
   const day=tom?parts(addMin(now,1440)):p;
   const dk=(Object.keys(g.by_day||{}).find(x=>x.toLowerCase()===String(day.wd).toLowerCase().slice(0,3)));
   const gl=dk&&g.by_day[dk]&&g.by_day[dk].line;
-  if(wd&&!tom&&cfg.leave_office&&hr<16) k.push(h("div","row",null,[h("div","t",t12(todayAt(now,16,0))),h("div","n","Leave office \u2192 gym")]));
-  if(gl) k.push(h("div","row",null,[h("div","t","Gym"),h("div","n",gl.replace(/^\w{3}:\s*/,""))]));
+  if(wd&&!tom){ const awr=afterWorkRow(now); if(awr) k.push(awr) }
+  if(gl&&(tom||!planAway())) k.push(h("div","row",null,[h("div","t","Gym"),h("div","n",gl.replace(/^\w{3}:\s*/,""))]));
+  else if(gl) k.push(h("div","row",null,[h("div","t","Gym"),h("div","n","Skipping today. "+planDest(dayPlan("after_work"))+" after work")]));
   const st=STATE.drive&&STATE.drive.to_office;
   if(wd&&!tom&&hr<9&&st&&st.min) k.push(h("div","row",null,[h("div","t","Drive"),h("div","n","Office \u00b7 "+st.min+" min")]));
   return k;
@@ -1540,24 +2273,26 @@ function renderMain(){
   const now=nowD(),p=parts(now),hr=p.h+p.mi/60;
   const wd=!["Sat","Sun"].includes(p.wd);
   const morning=wd&&hr>=5&&hr<12,gymTime=hr>=15,afternoon=wd&&hr>=15&&hr<18.5,evening=hr>=18.5||hr<5;
-  document.body.className=(isStandalone()?"standalone ":"")+(wd?"":"weekend")+(afternoon?" afternoon":"")+(evening&&wd?" evening":"")+(innerWidth<1100?" compact":"")+(driveOn(now,wd,hr)?" drive":"");
+  document.body.className=(isStandalone()?"standalone ":"")+(wd?"":"weekend")+(afternoon?" afternoon":"")+(evening&&wd?" evening":"")+(innerWidth<1100?" compact":"")+envCls()+(driveOn(now,wd,hr)?" drive":"");
   const w=STATE.weather,main=h("div","main");
   let greet="";
   if(wd){ greet=morning?"Good morning, Riley":hr<15?"Good afternoon, Riley":hr<18.5?"Heading out soon":"Good evening, Riley"; } else greet=hr<12?"Good morning, Riley":hr<18?"Good afternoon, Riley":"Good evening, Riley";
   const driveKind=(wd && gymTime)?"to_gym":"to_office";
-  const chipsKids=[wxChip(w),chargeRing(STATE.car,now),wd?driveHud(driveKind,now):null,climateChip(),nextChip(now)].filter(Boolean);
+  const awayPlan=wd&&hr>=15&&planAway();
+  const chipsKids=TAB==="q"?[]:[wxChip(w),chargeRing(STATE.car,now),(wd&&!awayPlan)?driveHud(driveKind,now):null,climateChip(),nextChip(now)].filter(Boolean);
   if(OFFLINE||CACHED||!navigator.onLine) chipsKids.unshift(h("span","pill off","Offline"));
   const leftHead=h("div",null,null,[wordmark(),h("div","date",new Date(now).toLocaleDateString("en-US",{timeZone:TZ,weekday:"long",month:"long",day:"numeric"})),
       h("div","time",null,[document.createTextNode(String(p.h%12||12)+":"+String(p.mi).padStart(2,"0")),h("small",null,p.h<12?"AM":"PM")]),
       sirLine(now)]);
   const top=TAB==="q"
     ? h("div","top",null,[leftHead])
-    : h("div","top",null,[leftHead,h("div","chips",null,chipsKids)]);
+    : h("div","top",null,[leftHead,chipsBlock(chipsKids)]);
+  if(TAB!=="q"){
   if(wd){
     const tom=evening;
     const list=events(now,["work","personal"],tom);
     if(morning){
-      const rows=evRows(list,now,4,true);
+      const rows=evRows(list,now,4,true,!tom);
       main.classList.add("c2");
       main.appendChild(todayNamedCard(tom?"Tomorrow":"Today",rows.length?rows:emptyToday(now,tom)));
       main.appendChild(todoCard());
@@ -1566,16 +2301,23 @@ function renderMain(){
       main.classList.add("c2");
       const left=h("div",null,null,[]);left.style.cssText="display:flex;flex-direction:column;gap:calc(var(--u)*2.2);min-height:0";
       const gc=gymCard(now);gc.style.cssText="flex:0 1 auto;min-height:9rem;max-height:52%;overflow:auto";left.appendChild(gc);
-      const rc=recapCard(); if(rc){rc.style.cssText="flex:1 1 auto;min-height:9rem;overflow:auto";left.appendChild(rc)}
-      const lc=list.length?todayNamedCard("Rest of today",evRows(list,now,3,true)):null;if(lc)left.appendChild(lc);
+      const rc=/tesla/.test(envCls())?null:recapCard(); if(rc){rc.style.cssText="flex:1 1 auto;min-height:9rem;overflow:auto";left.appendChild(rc)}
+      const lc=list.length?todayNamedCard("Rest of today",evRows(list,now,6,true,!tom)):null;if(lc)left.appendChild(lc);
       main.appendChild(left);
       const lv=todayAt(now,16,0);
+      const awp=dayPlan("after_work");
+      const rc2=h("div",null,null,[]);rc2.style.cssText="display:flex;flex-direction:column;gap:calc(var(--u)*2.2);min-height:0";
+      if(awp){ rc2.appendChild(afterWorkCard(awp)); }
+      else{
       const dc=driveCard("Drive to gym",STATE.drive&&STATE.drive.to_gym,lv,now,"Office",STATE.cfg.gym.replace("Panama City Beach","PCB"));
       if(hr<16){const mins=Math.max(0,Math.round((lv-now)/60000));dc.insertBefore(h("div","lead",null,[h("b",null,"Leaving in "+mins+" min")]),dc.children[1])}
-      main.appendChild(dc);
+      rc2.appendChild(dc);
+      }
+      const tcA=todoCard(); tcA.style.flex="0 0 auto"; rc2.appendChild(tcA);
+      main.appendChild(rc2);
     }else{
       main.classList.add("c2");
-      main.appendChild(todayNamedCard(tom?"Tomorrow":"Today",evRows(list,now,4,true).length?evRows(list,now,4,true):emptyToday(now,tom)));
+      main.appendChild(todayNamedCard(tom?"Tomorrow":"Today",evRows(list,now,4,true,!tom).length?evRows(list,now,4,true,!tom):emptyToday(now,tom)));
       const col=h("div",null,null,[]);col.style.cssText="display:flex;flex-direction:column;gap:calc(var(--u)*2.2);min-height:0";
       if(gymTime){const gc=gymCard(now);gc.style.cssText="flex:0 0 auto;min-height:min-content;overflow:visible";col.appendChild(gc)}
       const tc=todoCard();tc.style.flex=gymTime?"0 0 auto":"1";col.appendChild(tc);main.appendChild(col);
@@ -1592,6 +2334,7 @@ function renderMain(){
     const wc=card("Weather",[h("div","hero",String(w&&w.temp!=null?w.temp:"—"),[h("small",null,"°  "+((w&&w.text)||""))]),h("div","lead",null,w?[h("b",null,"Feels "+w.feels+"°"),document.createTextNode(" · wind "+w.wind+" mph · "+w.pop_max+"% rain today")]:[]),h("div","sp"),spark(w,now),h("div","lead","Next 18 hours")],"rel");
     wc.insertBefore(orb(),wc.firstChild); wc.classList.add("tap"); wc.style.cursor="pointer"; wc.setAttribute("role","button"); wc.addEventListener("click",e=>{e.preventDefault();openWeather()}); main.appendChild(wc);
     if(gymTime&&STATE.gym&&STATE.gym.events&&STATE.gym.events.length){ left.appendChild(gymCard(now))}
+  }
   }
   const age=(Date.now()-LAST_OK)/1000,stale=age>180;
   const L=loc(), pinged=L.pingAt&&(Date.now()-L.pingAt<120000);
@@ -1613,9 +2356,19 @@ function renderMain(){
 }
 /* DRIVE_V2: replace the DOM only when something changed (no flash, no reload) */
 function commit(app,kids){
-  const tmp=document.createElement("div"); kids.forEach(k=>k&&tmp.appendChild(k));
-  if(!tabSwitch && tmp.innerHTML===app.innerHTML) return;
-  app.replaceChildren(...Array.from(tmp.childNodes));
+  kids=kids.filter(Boolean);
+  const cur=app.children;
+  if(tabSwitch||cur.length!==kids.length){ app.replaceChildren(...kids); return }
+  for(let i=0;i<kids.length;i++){
+    const a=cur[i],b=kids[i];
+    if(a.className===b.className&&a.outerHTML===b.outerHTML) continue;
+    if(a.className===b.className&&a.classList.contains("pane")&&a.children.length===b.children.length){
+      const bk=Array.from(b.children);
+      for(let j=0;j<bk.length;j++){ const c=a.children[j]; if(c.outerHTML!==bk[j].outerHTML) c.replaceWith(bk[j]) }
+      continue;
+    }
+    a.replaceWith(b);
+  }
 }
 function render(){ try{ renderMain(); RENDER_ERR=0 }catch(e){ RENDER_ERR++; try{console.error(e)}catch(_){ } } try{ syncV4() }catch(_){ } }
 /* ---- clock tick (cheap) ---- */
@@ -1665,7 +2418,9 @@ function syncV4(){ try{ syncDock() }catch(_){ }
   if(st&&tx){ const bad=!!(OFFLINE||CACHED||!navigator.onLine||ERR&&!STATE); st.classList.toggle("warn",bad); const t=bad?"J.A.R.V.I.S. link degraded":(THEATER?"J.A.R.V.I.S. link secure \u00b7 seamless":"J.A.R.V.I.S. link secure"); if(tx.textContent!==t) tx.textContent=t }
 }
 document.getElementById("sl").addEventListener("click",seamlessGo);
-if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}
+try{ if("serviceWorker" in navigator&&!IS_TESLA&&location.protocol==="https:") navigator.serviceWorker.register("sw.js").catch(function(){}) }catch(e){}
+/* Cache-first boot: paint the last decrypted state at once, then refresh in the background. */
+(function(){ try{ const c=loadCachedState(); if(c&&typeof c==="object"){ STATE=c; LAST_OK=+(LS.g("stt:"+pathTok)||0)||0; SKEW=0; render() } }catch(e){} })();
 fetchState();
 
 </script></body></html>
