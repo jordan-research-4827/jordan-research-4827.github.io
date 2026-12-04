@@ -370,6 +370,23 @@ body.drive #sl{opacity:.6;bottom:calc(var(--u)*.7);right:calc(var(--u)*1.4);min-
 body.compact #sl,body.standalone #sl,body.locked #sl,body.theater #sl{display:none}
 .tmsg{position:fixed;left:50%;bottom:calc(var(--u)*7);transform:translateX(-50%);z-index:8;max-width:70vw;padding:calc(var(--u)*1) calc(var(--u)*2);background:rgba(5,14,26,.92);border:1px solid var(--gold);color:var(--tx);font-size:calc(var(--u)*1.6);text-align:center;box-shadow:0 0 18px rgba(201,162,39,.35)}
 @media (prefers-reduced-motion:reduce){#rx::before,#rx::after,#rx b,.wm .core,.wm .core::after,#hud .dl::after,#hud .st i,.card h2::after{animation:none!important}}
+
+/* V5_DECISIONS ---- pending cards on the dash itself, same questions/taps pipeline. Layout stays v4 unless a card is open. ---- */
+#app > .dblock, .dm > .dblock{flex:0 0 auto!important;height:auto!important;max-height:40vh;overflow:auto;min-height:0!important;margin:0 0 calc(var(--u)*1.2);padding:calc(var(--u)*1.3) calc(var(--u)*2.2)}
+.dblock{display:flex;flex-direction:column;gap:calc(var(--u)*1.1)}
+.dblock .dunit{position:relative;flex:0 0 auto;padding:calc(var(--u)*.8) 0 calc(var(--u)*1);border-top:1px solid rgba(78,200,255,.14)}
+.dblock .dunit:first-of-type{border-top:0;padding-top:0}
+.dblock .qprompt{font-size:calc(var(--u)*2.05);font-weight:650;letter-spacing:-.01em;line-height:1.3}
+.dblock .qwhen{font-family:var(--mono);font-size:calc(var(--u)*1.15);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:calc(var(--u)*.15) 0 calc(var(--u)*.45)}
+.dblock .qopts{display:flex;flex-direction:row;flex-wrap:wrap;align-items:stretch;gap:calc(var(--u)*.7);flex:0 0 auto}
+.dblock .qopts .btn{width:auto;flex:0 1 auto;min-width:calc(var(--u)*14);max-width:100%;height:auto;min-height:calc(var(--u)*4.6);justify-content:center;text-align:center;font-size:calc(var(--u)*1.65);padding:.35em .9em}
+.dblock .custom{margin-top:calc(var(--u)*.45);flex:0 0 auto}
+body.drive #app > .dblock, body.drive .dm > .dblock{max-height:28vh}
+body.drive .dblock .qprompt{font-size:calc(var(--u)*2.15)}
+body.drive .dblock .qopts .btn{min-height:calc(var(--u)*5.2);font-size:calc(var(--u)*1.9)}
+body.drive .dblock .custom{display:none}
+body.compact #app > .dblock{max-height:none}
+body.compact .dblock .qopts .btn{flex:1 1 calc(50% - var(--u)*.7)}
 </style></head>
 <body><div id="bg"><div class="b b1"></div><div class="b b2"></div><div class="b b3"></div></div><div id="grid"></div><div id="scan"></div><canvas id="wx"></canvas><div id="rx"><i></i><i></i><i></i><i></i><b></b></div>
 <div id="hud"><span class="k tl"></span><span class="k tr"></span><span class="k bl"></span><span class="k br"></span><span class="rl l"></span><span class="rl r"></span><span class="dl"></span><div class="st" id="hudst"><i></i><span id="hudtx">J.A.R.V.I.S. link secure</span></div></div><div id="app"></div><div class="fs" id="fs">&#x2922;</div><button id="sl" type="button" hidden aria-label="Open seamless, no address bar"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>Seamless</span></button>
@@ -542,7 +559,7 @@ function ensureTabs(){
   if(!bar){bar=h("div","tabs");bar.id="tabs";document.body.appendChild(bar)}
   const n=STATE?openQuestions().length:0;
   const a=h("button","tab"+(TAB==="dash"?" on":""),"Dash");a.type="button";a.addEventListener("click",()=>setTab("dash"));
-  const b=h("button","tab"+(TAB==="q"?" on":""),"Questions"+(n?" · "+n:""));b.type="button";b.addEventListener("click",()=>setTab("q"));
+  const b=h("button","tab"+(TAB==="q"?" on":""),"Decisions"+(n?" · "+n:""));b.type="button";b.addEventListener("click",()=>setTab("q"));
   bar.replaceChildren(a,b);
 }
 /* ---- Chicago time helpers ---- */
@@ -866,7 +883,7 @@ function answerCard(c,choice){
 }
 function questionsView(){
   const open=openQuestions(), kids=[];
-  if(!open.length) kids.push(h("div","card qcard",null,[h("div","qprompt","All clear"),h("div","empty","No open questions.")]));
+  if(!open.length) kids.push(h("div","card qcard",null,[h("div","qprompt","All clear"),h("div","empty","No open decisions.")]));
   open.forEach(c=>{
     const opts=h("div","qopts",null,(c.options||[]).map(o=>btn(o,false,()=>answerCard(c,o))));
     const box=h("div","card qcard",null,[
@@ -895,7 +912,7 @@ function ensureTabs(){
   bar.style.display="";
   const n=STATE?openQuestions().length:0;
   const a=h("button","tab"+(TAB==="dash"?" on":""),"Dash");a.type="button";a.addEventListener("click",()=>setTab("dash"));
-  const b=h("button","tab"+(TAB==="q"?" on":""),"Questions"+(n?" · "+n:""));b.type="button";b.addEventListener("click",()=>setTab("q"));
+  const b=h("button","tab"+(TAB==="q"?" on":""),"Decisions"+(n?" · "+n:""));b.type="button";b.addEventListener("click",()=>setTab("q"));
   const r=h("button","tab refresh","Sync");r.type="button";r.title="Refresh";r.setAttribute("aria-label","Refresh");r.addEventListener("click",()=>fetchState());
   bar.replaceChildren(a,b,r);
 }
@@ -911,7 +928,7 @@ function driveStrip(title,d,leaveAt,now,fromTxt,toTxt){
 }
 
 /* ================= DRIVE_V2 ================= */
-const BUILD="v4", BUILD_AT="9:10 AM";
+const BUILD="v5", BUILD_AT="9:16 AM";
 let RENDER_ERR=0, GEO_FAST=false, WL=null, FAILS=0, FETCHING=false, retryT=null;
 function drvPref(){try{const o=JSON.parse(localStorage.getItem("dm:"+pathTok)||"null");if(o&&Date.now()-o.t<3*3600e3)return o.v}catch(e){}return null}
 function setDrvPref(v){try{localStorage.setItem("dm:"+pathTok,JSON.stringify({v,t:Date.now()}))}catch(e){}}
@@ -966,6 +983,34 @@ function todayCard(now,wd,hr){
   const kids=rows.length?rows:emptyToday(now,tom);
   return card(tom?"Tomorrow":"Today",kids);
 }
+
+function whenLabel(iso){
+  if(!iso) return "";
+  const d=new Date(iso); if(isNaN(+d)) return "";
+  const n=nowD(), p=parts(d), pn=parts(n);
+  if(p.ymd===pn.ymd) return t12(d);
+  const y=parts(new Date(+n-864e5));
+  if(p.ymd===y.ymd) return "Yesterday · "+t12(d);
+  return d.toLocaleDateString("en-US",{timeZone:TZ,month:"short",day:"numeric"})+" · "+t12(d);
+}
+function decisionUnit(c, compact){
+  const opts=h("div","qopts",null,(c.options||[]).map(o=>btn(o,false,()=>answerCard(c,o))));
+  const kids=[c.sample?h("span","tag","Sample"):null,h("div","qprompt",c.prompt),c.created?h("div","qwhen",whenLabel(c.created)):null,opts];
+  const box=h("div","qcard dunit",null,kids);
+  box.setAttribute("data-qid",c.id||"");
+  return box;
+}
+
+function decisionsBlock(compact){
+  const open=openQuestions();
+  if(!open.length) return null;
+  const list=compact?open.slice(0,2):open;
+  const more=open.length-list.length;
+  const right=(open.length>1?String(open.length):null);
+  const units=list.map(c=>decisionUnit(c,!!compact));
+  if(more>0) units.push(h("div","qwhen","+"+more+" more in Decisions"));
+  return card("Decisions",units,"dblock",right);
+}
 function driveView(now,wd,hr){
   const p=parts(now), w=STATE.weather;
   const wrap=h("div","dm");
@@ -978,6 +1023,8 @@ function driveView(now,wd,hr){
     sirLine(now)
   ]);
   wrap.appendChild(h("div","top",null,[left,h("div","chips",null,chipsKids)]));
+  const dec=decisionsBlock(true);
+  if(dec) wrap.appendChild(dec);
   const cols=h("div","main c2");
   cols.appendChild(todayCard(now,wd,hr));
   cols.appendChild(todoCard());
@@ -1094,7 +1141,8 @@ function renderMain(){
   }
   ensureTabs();
   if(driveOn(now,wd,hr)){ commit(app,[driveView(now,wd,hr)]); return; }
-  commit(app,[top,body,foot]);
+  const dec=(TAB==="dash")?decisionsBlock(false):null;
+  commit(app,[top,dec,body,foot].filter(Boolean));
 }
 /* DRIVE_V2: replace the DOM only when something changed (no flash, no reload) */
 function commit(app,kids){
