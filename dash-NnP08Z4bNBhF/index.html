@@ -542,19 +542,34 @@ async function sendTap(payload){
   const ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},KEY,new TextEncoder().encode(JSON.stringify(body))));
   const msg=b64e(concat(iv,ct));
   const r=await fetch(t.host+"/"+encodeURIComponent(t.topic),{method:"POST",body:msg,headers:{"Content-Type":"text/plain"}});
-  if(r.ok) nudgeWake();
+  if(r.ok) nudgeWake(payload.action==="ping"||payload.action==="answer");
   return r.ok;
 }
-let wakeBusy=null, lastWakeStatus=0;
-function nudgeWake(){
+let wakeT=null, wakeFirst=0, wakePending=false, lastWakeStatus=0;
+function fireWake(){
+  const w=STATE&&STATE.wake;
+  if(wakeT){clearTimeout(wakeT); wakeT=null}
+  wakePending=false;
+  if(!w||!w.url||!w.secret) return;
+  fetch(w.url,{method:"POST",keepalive:true,headers:{"Content-Type":"application/json","Authorization":"Bearer "+w.secret},body:JSON.stringify({nudge:1})})
+    .then(r=>{lastWakeStatus=r.status; try{window.__wakeStatus=r.status}catch(e){} })
+    .catch(()=>{lastWakeStatus=0; try{window.__wakeStatus=0}catch(e){}});
+}
+/* One nudge per burst. Normal taps wait for a quiet gap (6s after the last tap, never more than 20s after the
+   first). Ping/answer taps fire at once. A pending nudge is sent immediately if the page is hidden or closed. */
+function nudgeWake(urgent){
   const w=STATE&&STATE.wake;
   if(!w||!w.url||!w.secret) return;
-  if(wakeBusy) return;                         // leading-edge debounce: first tap wakes now, a burst shares that one nudge
-  wakeBusy=fetch(w.url,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+w.secret},body:JSON.stringify({nudge:1})})
-    .then(r=>{lastWakeStatus=r.status; try{window.__wakeStatus=r.status}catch(e){} })
-    .catch(()=>{lastWakeStatus=0; try{window.__wakeStatus=0}catch(e){}})
-    .finally(()=>{setTimeout(()=>{wakeBusy=null},3000)});
+  const t=Date.now();
+  if(urgent){ fireWake(); wakeFirst=0; return }
+  if(!wakePending||!wakeFirst) wakeFirst=t;
+  if(wakeT){clearTimeout(wakeT); wakeT=null}
+  wakePending=true;
+  wakeT=setTimeout(()=>{wakeFirst=0;fireWake()},Math.max(0,Math.min(6000,20000-(t-wakeFirst))));
 }
+function flushWake(){ if(wakePending){ wakeFirst=0; fireWake() } }
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="hidden") flushWake() });
+window.addEventListener("pagehide",flushWake);
 async function onTap(kind,extra){
   const x=loc();
   if(kind==="todo_done"){x.done=x.done||{};x.done[extra.title]=true;if(x.snooze)delete x.snooze[extra.title]}
