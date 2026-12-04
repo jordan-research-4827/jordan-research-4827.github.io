@@ -278,6 +278,43 @@ body:not(.drive) .time{font-size:calc(var(--u)*6.4)}
 .todo .acts{flex-wrap:nowrap;width:auto;padding:0}
 .todo .btn{min-height:calc(var(--u)*3.6);min-width:calc(var(--u)*6.5);font-size:calc(var(--u)*1.25)}
 @media (max-width:700px){.todo{flex-wrap:wrap}.todo .acts{width:100%}.main{flex:0 0 auto;min-height:auto}.main .card{overflow:visible}}
+
+/* V3_HUD ---- no banner, cards cannot collapse, JARVIS wordmark, brackets, static scan ---- */
+.dbanner,.dstrip{display:none!important}
+.main{grid-auto-rows:minmax(min-content,1fr)!important;align-items:stretch;flex:1 1 auto;min-height:0}
+.main .card{overflow:auto;min-height:min-content!important;flex:1 1 auto}
+.card,.chip,.dm-eta,.dm-cell{clip-path:none!important;border-radius:2px}
+.card{position:relative}
+.card::before,.card::after{content:"";position:absolute;width:calc(var(--u)*2.2);height:calc(var(--u)*2.2);border:2px solid var(--acc);pointer-events:none;z-index:2;box-shadow:0 0 10px rgba(78,200,255,.55)}
+.card::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
+.card::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.wm{font-family:var(--mono);font-weight:800;letter-spacing:.46em;text-transform:uppercase;font-size:calc(var(--u)*2.15);color:var(--acc);text-shadow:0 0 16px rgba(78,200,255,.85),0 0 2px #fff;display:flex;align-items:center;gap:calc(var(--u)*.8);line-height:1}
+.wm i{font-style:normal;color:var(--gold);text-shadow:0 0 12px rgba(201,162,39,.95);letter-spacing:.46em}
+.wm .core{width:calc(var(--u)*1.8);height:calc(var(--u)*1.8);border-radius:50%;flex:0 0 auto;background:radial-gradient(circle at 35% 30%,#fff,#4ec8ff 45%,#0a4a8a 78%);box-shadow:0 0 14px 4px rgba(78,200,255,.55);letter-spacing:0}
+.sir{margin-top:calc(var(--u)*.5);font-size:calc(var(--u)*2.05);color:var(--tx);line-height:1.35;max-width:54rem}
+.sir b{font-family:var(--mono);font-size:.78em;letter-spacing:.18em;color:var(--gold);font-weight:700;margin-right:.55em;text-shadow:0 0 8px rgba(201,162,39,.7)}
+#rx{left:50%;top:62%;right:auto;bottom:auto;width:62vh;height:62vh;margin-left:0;transform:translate(-50%,-50%);opacity:.32}
+body.drive #rx{opacity:.22}
+body.drive #rx i{animation:none!important}
+body.drive #scan{display:block;opacity:.12}
+body.drive #scan::after{display:none}
+body.drive #grid{display:block;opacity:.2}
+body.drive #wx{display:none}
+body.drive .tabs,body.drive .fs{display:none}
+body.drive #app{padding-bottom:calc(var(--u)*2 + env(safe-area-inset-bottom,0px));overflow:hidden}
+body.drive .time{font-size:calc(var(--u)*6.2);text-shadow:0 0 22px rgba(78,200,255,.55)}
+body.drive .main{gap:calc(var(--u)*1.6)}
+body.drive .todo .acts{display:none}
+body.drive .row .n,body.drive .todo span{font-size:calc(var(--u)*2.5);line-height:1.2}
+body.drive .card h2{font-size:calc(var(--u)*1.7)}
+.top .greet{display:none}
+#scan{opacity:.16}
+@media (prefers-reduced-motion:reduce){#rx i,#bg .b,#scan::after,.orb svg{animation:none!important}}
+@media (max-width:700px){
+  .main{flex:0 0 auto;min-height:auto;grid-auto-rows:auto!important}
+  .main .card{overflow:visible;min-height:min-content}
+  body.drive #app{overflow:auto}
+}
 </style></head>
 <body><div id="bg"><div class="b b1"></div><div class="b b2"></div><div class="b b3"></div></div><div id="grid"></div><div id="scan"></div><canvas id="wx"></canvas><div id="rx"><i></i><i></i><i></i><i></i><b></b></div>
 <div id="app"></div><div class="fs" id="fs">&#x2922;</div>
@@ -860,27 +897,36 @@ function driveStrip2(now){
   st.addEventListener("click",ev=>{ev.preventDefault();ev.stopPropagation();toggleDrive()});
   return st;
 }
+function wordmark(){return h("div","wm",null,[h("span","core",""),h("span",null,"J.A.R.V.I.S.")])}
+function sirLine(now){
+  const p=parts(now),hr=p.h+p.mi/60;
+  const hi=hr<12?"Good morning, sir.":hr<17?"Good afternoon, sir.":"Good evening, sir.";
+  const line=(jarvisSays(now)||"").trim();
+  return h("div","sir",null,[h("b",null,"J.A.R.V.I.S."),document.createTextNode(hi+(line?" "+line:""))]);
+}
+function todayCard(now,wd,hr){
+  const tom=wd&&(hr>=18.5||hr<5);
+  const list=events(now,wd?["work","personal"]:["personal"],tom);
+  const rows=evRows(list,now,4,!!wd);
+  const kids=rows.length?rows:emptyToday(now,tom);
+  return card(tom?"Tomorrow":"Today",kids);
+}
 function driveView(now,wd,hr){
-  const p=parts(now), w=STATE.weather||{}, car=STATE.car||{}, e=etaInfo(now);
+  const p=parts(now), w=STATE.weather;
   const wrap=h("div","dm");
-  wrap.appendChild(h("div","dm-top",null,[
-    h("div","dm-time",null,[document.createTextNode(String(p.h%12||12)+":"+String(p.mi).padStart(2,"0")),h("small",null,p.h<12?"AM":"PM")]),
-    h("div","dm-date",null,[h("div",null,new Date(now).toLocaleDateString("en-US",{timeZone:TZ,weekday:"long"})),h("div",null,new Date(now).toLocaleDateString("en-US",{timeZone:TZ,month:"long",day:"numeric"}))])
-  ]));
-  if(e){
-    const dl=e.d.traffic&&e.d.free_min?e.d.min-e.d.free_min:0;
-    wrap.appendChild(h("div","dm-eta",null,[
-      h("div",null,null,[h("div","lbl","ETA \u00b7 "+e.to),h("div","big",e.left>0?t12(e.arr).replace(/ (AM|PM)/,""):"Here",[e.left>0?h("small",null,/PM/.test(t12(e.arr))?"PM":"AM"):null])]),
-      h("div","sub",null,[h("b",null,e.left>0?e.left+" min left":"Arriving"),h("br"),document.createTextNode((e.d.miles?e.d.miles+" mi \u00b7 ":"")+(e.d.traffic?(dl>=4?"+"+dl+" min traffic":"clear roads"):"no-traffic estimate"))])
-    ]));
-  }
-  const cells=[];
-  cells.push(h("div","dm-cell",null,[h("div","lbl","Weather"),h("div","v",w.temp!=null?w.temp+"\u00b0":"\u2014"),h("div","d",(w.text||"")+(w.pop_max!=null?" \u00b7 "+w.pop_max+"% rain":""))]));
-  const ne=nextEventInfo(now);
-  cells.push(h("div","dm-cell",null,[h("div","lbl","Next"),h("div","v",ne?t12(ne.s):"\u2014"),h("div","d",ne?ne.title:"Nothing scheduled")]));
-  cells.push(h("div","dm-cell",null,[h("div","lbl","Battery"),h("div","v",car.battery!=null?car.battery+"%":"\u2014"),h("div","d",car.plugged?"plugged in":(car.charging_state&&/charg/i.test(car.charging_state)?"charging":"unplugged"))]));
-  wrap.appendChild(h("div","dm-row",null,cells));
-  wrap.appendChild(h("div","dm-says",null,[h("b",null,"JARVIS"),document.createTextNode(jarvisSays(now))]));
+  const driveKind=(wd && hr>=15)?"to_gym":"to_office";
+  const chipsKids=[wxChip(w),chargeRing(STATE.car,now),wd?driveHud(driveKind,now):null,climateChip(),nextChip(now)].filter(Boolean);
+  const left=h("div",null,null,[
+    wordmark(),
+    h("div","date",new Date(now).toLocaleDateString("en-US",{timeZone:TZ,weekday:"long",month:"long",day:"numeric"})),
+    h("div","time",null,[document.createTextNode(String(p.h%12||12)+":"+String(p.mi).padStart(2,"0")),h("small",null,p.h<12?"AM":"PM")]),
+    sirLine(now)
+  ]);
+  wrap.appendChild(h("div","top",null,[left,h("div","chips",null,chipsKids)]));
+  const cols=h("div","main c2");
+  cols.appendChild(todayCard(now,wd,hr));
+  cols.appendChild(todoCard());
+  wrap.appendChild(cols);
   return wrap;
 }
 async function wake(){
@@ -932,10 +978,9 @@ function renderMain(){
   const driveKind=(wd && gymTime)?"to_gym":"to_office";
   const chipsKids=[wxChip(w),chargeRing(STATE.car,now),wd?driveHud(driveKind,now):null,climateChip(),nextChip(now)].filter(Boolean);
   if(OFFLINE||CACHED||!navigator.onLine) chipsKids.unshift(h("span","pill off","Offline"));
-  const says=h("div","says",null,[h("b",null,"Jarvis"),document.createTextNode(jarvisSays(now))]);
-  const leftHead=h("div",null,null,[h("div","date",new Date(now).toLocaleDateString("en-US",{timeZone:TZ,weekday:"long",month:"long",day:"numeric"})),
+  const leftHead=h("div",null,null,[wordmark(),h("div","date",new Date(now).toLocaleDateString("en-US",{timeZone:TZ,weekday:"long",month:"long",day:"numeric"})),
       h("div","time",null,[document.createTextNode(String(p.h%12||12)+":"+String(p.mi).padStart(2,"0")),h("small",null,p.h<12?"AM":"PM")]),
-      h("div","greet",greet),says]);
+      sirLine(now)]);
   const top=TAB==="q"
     ? h("div","top",null,[leftHead])
     : h("div","top",null,[leftHead,h("div","chips",null,chipsKids)]);
@@ -947,7 +992,7 @@ function renderMain(){
       main.classList.add("c2");
       main.appendChild(card(tom?"Tomorrow":"Today",rows.length?rows:emptyToday(now,tom)));
       main.appendChild(todoCard());
-      main.classList.add("withstrip");
+      
     }else if(afternoon){
       main.classList.add("c2");
       const left=h("div",null,null,[]);left.style.cssText="display:flex;flex-direction:column;gap:calc(var(--u)*2.2);min-height:0";
@@ -986,17 +1031,15 @@ function renderMain(){
   const upd=h("span",null,"Updated "+(LAST_OK?t12(new Date(LAST_OK+SKEW)):"—"));
   upd.style.cursor="pointer"; upd.title="Refresh"; upd.addEventListener("click",()=>fetchState());
   const foot=h("div","foot"+(stale||OFFLINE?" stale":""),null,[ping,h("span",null,status),h("span","sp"),upd]);
-  let body=main;
-  if(main.classList.contains("withstrip")){const wrap=h("div","col pane",null,[main]);wrap.style.cssText="flex:1;min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*2.2)";main.style.flex="1";const st=driveStrip("Drive",STATE.drive&&STATE.drive.to_office,todayAt(now,7,15),now,STATE.drive&&STATE.drive.to_office&&STATE.drive.to_office.from==="car"?"Here":"Home","Office");if(st)wrap.appendChild(st);body=wrap}
-  else { main.classList.add("pane"); }
+  let body=main; main.classList.add("pane");
   if(TAB==="q") body=questionsView();
   if(tabSwitch && body.classList.contains("pane")){
     body.style.opacity="0"; body.style.transform="translateX(1rem)";
     requestAnimationFrame(()=>{body.style.opacity="1";body.style.transform="none"});
   }
   ensureTabs();
-  if(driveOn(now,wd,hr)){ commit(app,[banner(),driveView(now,wd,hr),driveStrip2(now)]); return; }
-  commit(app,[banner(),top,body,foot]);
+  if(driveOn(now,wd,hr)){ commit(app,[driveView(now,wd,hr)]); return; }
+  commit(app,[top,body,foot]);
 }
 /* DRIVE_V2: replace the DOM only when something changed (no flash, no reload) */
 function commit(app,kids){
