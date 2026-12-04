@@ -1,5 +1,5 @@
 /* Cache the shell only. Never cache state.enc (live ciphertext). */
-const CACHE = "dash-shell-v2";
+const CACHE = "dash-shell-v3";
 const SHELL = ["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png","icon-maskable-192.png","icon-maskable-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -15,13 +15,17 @@ self.addEventListener("fetch", e => {
     return;
   }
   if (u.origin !== location.origin) return;
+  /* network first, but never wait long: fall back to the cached shell so a reopen is instant */
   e.respondWith(
-    fetch(e.request).then(r => {
-      if (r.ok && SHELL.some(s => u.pathname.endsWith(s.replace("./","")) || u.pathname.endsWith("/"))) {
-        const copy = r.clone();
-        caches.open(CACHE).then(c => c.put(e.request, copy));
-      }
-      return r;
-    }).catch(() => caches.match(e.request))
+    Promise.race([
+      fetch(e.request).then(r => {
+        if (r.ok && SHELL.some(s => u.pathname.endsWith(s.replace("./","")) || u.pathname.endsWith("/"))) {
+          const copy = r.clone();
+          caches.open(CACHE).then(c => c.put(e.request, copy));
+        }
+        return r;
+      }),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("slow")), 2500))
+    ]).catch(() => caches.match(e.request).then(m => m || caches.match("index.html") || fetch(e.request)))
   );
 });

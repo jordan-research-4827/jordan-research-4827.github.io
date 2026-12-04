@@ -205,8 +205,81 @@ body.compact .chips .chip:nth-child(n+5){display:none}
   .card{overflow:auto}
 }
 
+
+/* DRIVE_V2 ---- drive mode: glanceable, no hover, no flashing ---- */
+.dstrip{flex:0 0 auto;display:flex;align-items:center;gap:calc(var(--u)*2);padding:calc(var(--u)*1) calc(var(--u)*2);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:calc(var(--u)*.8);background:rgba(8,18,32,.78);font-family:var(--mono);font-size:calc(var(--u)*1.7);letter-spacing:.06em;color:var(--dim);cursor:pointer}
+.dstrip b{color:var(--tx);font-weight:700}
+.dstrip .tag{font-size:calc(var(--u)*1.3)}
+.dstrip .ver{margin-left:auto;color:var(--acc);font-weight:700}
+.dm{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between;gap:calc(var(--u)*2)}
+.dm-top{display:flex;align-items:flex-end;justify-content:space-between;gap:calc(var(--u)*3)}
+.dm-time{font-family:var(--mono);font-weight:700;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;font-size:calc(var(--u)*16)}
+.dm-time small{font-size:.32em;color:var(--dim);margin-left:.2em;letter-spacing:0}
+.dm-date{font-family:var(--mono);font-size:calc(var(--u)*2.2);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);text-align:right;line-height:1.4}
+.dm-eta{display:flex;align-items:center;gap:calc(var(--u)*4);padding:calc(var(--u)*2.4) calc(var(--u)*3.2);border:1px solid var(--line);border-radius:calc(var(--u)*1.4);background:rgba(8,18,32,.78);position:relative}
+.dm-eta .lbl,.dm-cell .lbl{font-family:var(--mono);letter-spacing:.16em;text-transform:uppercase;font-size:calc(var(--u)*1.7);color:var(--acc);font-weight:700}
+.dm-eta .big{font-family:var(--mono);font-weight:700;font-size:calc(var(--u)*11);letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.dm-eta .big small{font-size:.3em;color:var(--dim);margin-left:.15em}
+.dm-eta .sub{font-size:calc(var(--u)*3);color:var(--dim);line-height:1.3}
+.dm-eta .sub b{color:var(--tx)}
+.dm-row{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*2)}
+.dm-cell{padding:calc(var(--u)*2) calc(var(--u)*2.4);border:1px solid var(--line);border-radius:calc(var(--u)*1.2);background:rgba(8,18,32,.78);min-width:0}
+.dm-cell .v{font-size:calc(var(--u)*4.6);font-weight:700;letter-spacing:-.02em;line-height:1.1;margin-top:calc(var(--u)*.6);font-family:var(--mono);overflow-wrap:anywhere}
+.dm-cell .d{font-size:calc(var(--u)*2.4);color:var(--dim);margin-top:calc(var(--u)*.5);line-height:1.25}
+.dm-says{font-size:calc(var(--u)*3);line-height:1.3}
+.dm-says b{font-family:var(--mono);font-size:.7em;letter-spacing:.16em;color:var(--gold);margin-right:.6em}
+body.drive #scan,body.drive #grid,body.drive #wx{display:none}
+body.drive #bg .b{animation:none;filter:none;opacity:.22}
+body.drive .card,body.drive .chip,body.drive .dm-eta,body.drive .dm-cell{backdrop-filter:none;-webkit-backdrop-filter:none;animation:none}
+body.drive .tabs,body.drive .fs{display:none}
+body.drive #app{padding-bottom:calc(var(--u)*2.4 + env(safe-area-inset-bottom,0px))}
+.dbanner{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*3);width:100%;padding:calc(var(--u)*1.3) calc(var(--u)*2);border:2px solid var(--gold);border-radius:calc(var(--u)*.6);background:linear-gradient(90deg,rgba(78,200,255,.30),rgba(201,162,39,.38),rgba(78,200,255,.30));font-family:var(--mono);font-weight:800;letter-spacing:.22em;text-transform:uppercase;font-size:calc(var(--u)*4.4);line-height:1;color:#fff;text-shadow:0 0 10px rgba(78,200,255,.8);box-shadow:0 0 0 1px rgba(78,200,255,.5) inset}
+.dbanner .v{color:var(--gold);text-shadow:0 0 10px rgba(201,162,39,.8)}
+.dbanner small{font-size:.38em;letter-spacing:.14em;color:#cfe9ff;font-weight:700;text-shadow:none}
+body.dstale .dstrip .tag.sync{background:var(--warn);color:#241c00}
+
+/* FLAIR_V2 ---- holographic Iron Man HUD: glow, angled panels, reactor rings. Transform-only slow motion. ---- */
+#grid{opacity:.26}
+.card,.chip{clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));box-shadow:inset 0 0 28px rgba(78,200,255,.08),inset 0 0 0 1px rgba(78,200,255,.18)}
+.card{border-color:rgba(78,200,255,.30)}
+.card h2{color:#9fdcff;text-shadow:0 0 10px rgba(78,200,255,.65)}
+.card h2::before{content:"";display:inline-block;width:.55em;height:.55em;margin-right:.7em;background:var(--gold);transform:rotate(45deg);box-shadow:0 0 8px var(--gold);flex:0 0 auto}
+.card h2{justify-content:flex-start}.card h2 em{margin-left:auto}
+.time{text-shadow:0 0 22px rgba(78,200,255,.55),0 0 2px rgba(255,255,255,.6)}
+.hero,.chip .big,.strip .big,.dm-eta .big,.dm-time{text-shadow:0 0 18px rgba(78,200,255,.45)}
+.chip .lbl,.dm-eta .lbl,.dm-cell .lbl{text-shadow:0 0 8px rgba(78,200,255,.6)}
+.dm-eta,.dm-cell{clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px));box-shadow:inset 0 0 30px rgba(78,200,255,.10),inset 0 0 0 1px rgba(78,200,255,.28);border-color:rgba(78,200,255,.34)}
+.dm-eta{border-left:3px solid var(--gold)}
+.dbanner{box-shadow:0 0 0 1px rgba(78,200,255,.55) inset,0 0 26px rgba(78,200,255,.35),0 0 44px rgba(201,162,39,.22);clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,18px 100%,0 50%)}
+body:not(.drive) .dbanner{font-size:calc(var(--u)*3.2);padding:calc(var(--u)*.9) calc(var(--u)*2)}
+#rx{position:fixed;right:-14vh;bottom:-16vh;width:74vh;height:74vh;z-index:0;pointer-events:none;opacity:.42}
+#rx i,#rx b{position:absolute;border-radius:50%}
+#rx i:nth-child(1){inset:0;border:2px dashed rgba(78,200,255,.55);animation:rxs 180s linear infinite}
+#rx i:nth-child(2){inset:9%;border:3px solid transparent;border-top-color:var(--acc);border-bottom-color:rgba(201,162,39,.7);animation:rxs 120s linear infinite reverse;box-shadow:0 0 22px rgba(78,200,255,.25)}
+#rx i:nth-child(3){inset:20%;border:1px dotted rgba(201,162,39,.7);animation:rxs 240s linear infinite}
+#rx i:nth-child(4){inset:30%;border:2px solid rgba(78,200,255,.35);box-shadow:0 0 30px rgba(78,200,255,.25) inset}
+#rx b{inset:41%;background:radial-gradient(circle,rgba(232,247,255,.9),rgba(78,200,255,.55) 45%,rgba(13,99,181,.0) 72%);box-shadow:0 0 50px 12px rgba(78,200,255,.3)}
+@keyframes rxs{to{transform:rotate(360deg)}}
+body.drive #rx{opacity:.28}
+body.drive #rx i{animation:none!important}
+@media (prefers-reduced-motion:reduce){#rx i{animation:none!important}}
+.main{grid-auto-rows:minmax(calc(var(--u)*17),auto)}
+.main{flex:1 0 auto}
+#app{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+.main .card{min-height:calc(var(--u)*17)}
+.main{grid-auto-rows:auto!important;align-items:start}
+.main .card{overflow:visible;min-height:calc(var(--u)*17)}
+body:not(.drive) .top .greet{display:none}
+body:not(.drive) .time{font-size:calc(var(--u)*6.4)}
+.todo{padding:calc(var(--u)*.5) 0}
+.main{grid-auto-rows:minmax(0,1fr)!important;align-items:stretch;flex:1 1 auto;min-height:0}
+.main .card{overflow:auto;min-height:0}
+.todo{flex-wrap:nowrap}.todo span{flex:1;min-width:0}
+.todo .acts{flex-wrap:nowrap;width:auto;padding:0}
+.todo .btn{min-height:calc(var(--u)*3.6);min-width:calc(var(--u)*6.5);font-size:calc(var(--u)*1.25)}
+@media (max-width:700px){.todo{flex-wrap:wrap}.todo .acts{width:100%}.main{flex:0 0 auto;min-height:auto}.main .card{overflow:visible}}
 </style></head>
-<body><div id="bg"><div class="b b1"></div><div class="b b2"></div><div class="b b3"></div></div><div id="grid"></div><div id="scan"></div><canvas id="wx"></canvas>
+<body><div id="bg"><div class="b b1"></div><div class="b b2"></div><div class="b b3"></div></div><div id="grid"></div><div id="scan"></div><canvas id="wx"></canvas><div id="rx"><i></i><i></i><i></i><i></i><b></b></div>
 <div id="app"></div><div class="fs" id="fs">&#x2922;</div>
 <script>
 
@@ -243,14 +316,16 @@ async function loadKey(fromPaste){
 function saveCachedState(st){try{localStorage.setItem("st:"+pathTok,JSON.stringify(st));localStorage.setItem("stt:"+pathTok,String(Date.now()))}catch(e){}}
 function loadCachedState(){try{const s=localStorage.getItem("st:"+pathTok);return s?JSON.parse(s):null}catch(e){return null}}
 async function fetchState(){
+  if(FETCHING) return; FETCHING=true;
   try{
     if(!KEY) await loadKey();
-    const r=await fetch("state.enc?"+Date.now(),{cache:"no-store"});
+    const ac=(typeof AbortController!=="undefined")?new AbortController():null; const to=ac?setTimeout(()=>ac.abort(),12000):null;
+    let r; try{ r=await fetch("state.enc?"+Date.now(),{cache:"no-store",signal:ac?ac.signal:undefined}) } finally { if(to) clearTimeout(to) }
     if(r.status===404||r.status===410){ERR="Session ended";OFFLINE=false;return}
     if(!r.ok) throw Object.assign(new Error("http "+r.status),{code:"http"});
     const raw=b64u((await r.text()).trim());
     const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:raw.slice(0,12)},KEY,raw.slice(12));
-    STATE=JSON.parse(new TextDecoder().decode(pt)); LAST_OK=Date.now(); ERR=""; OFFLINE=false; CACHED=false; NEED_KEY=false;
+    STATE=JSON.parse(new TextDecoder().decode(pt)); FAILS=0; LAST_OK=Date.now(); ERR=""; OFFLINE=false; CACHED=false; NEED_KEY=false;
     saveCachedState(STATE);
     SKEW=STATE.static?0:new Date(STATE.now).getTime()-Date.now();
   }catch(e){
@@ -259,7 +334,8 @@ async function fetchState(){
       ERR="That link didn't unlock this dash";
       if(!STATE) NEED_KEY=true;
     }else{
-      OFFLINE=(!navigator.onLine)||(e&&(e.code==="http"||e.name==="TypeError"));
+      OFFLINE=(!navigator.onLine)||(e&&(e.code==="http"||e.name==="TypeError"||e.name==="AbortError"));
+      FAILS++; if(retryT) clearTimeout(retryT); retryT=setTimeout(()=>{retryT=null;fetchState()},Math.min(30000,4000*Math.pow(2,Math.min(FAILS,4))));
       if(!STATE){ const cached=loadCachedState(); if(cached){ STATE=cached; CACHED=true; LAST_OK=+(localStorage.getItem("stt:"+pathTok)||0)||0; } }
       if(!NEED_KEY){
         if(!STATE) ERR = OFFLINE ? "Can't reach the dash" : (ERR||"Reconnecting…");
@@ -267,6 +343,7 @@ async function fetchState(){
       }
     }
   }
+  FETCHING=false;
   render();
 }
 async function tryUnlock(s){
@@ -740,7 +817,107 @@ function driveStrip(title,d,leaveAt,now,fromTxt,toTxt){
     h("span","pill"+(delay>=8?" bad":delay>=4?" warn":""),d.traffic?(delay>0?"+"+delay+" min traffic":"Clear roads"):"No-traffic estimate")]);
   return c;
 }
-function render(){
+
+/* ================= DRIVE_V2 ================= */
+const BUILD="v2", BUILD_AT="8:27 AM";
+let RENDER_ERR=0, GEO_FAST=false, WL=null, FAILS=0, FETCHING=false, retryT=null;
+function drvPref(){try{const o=JSON.parse(localStorage.getItem("dm:"+pathTok)||"null");if(o&&Date.now()-o.t<3*3600e3)return o.v}catch(e){}return null}
+function setDrvPref(v){try{localStorage.setItem("dm:"+pathTok,JSON.stringify({v,t:Date.now()}))}catch(e){}}
+/* Drive layout: auto during commute windows, or when the car browser reports movement (only if location is already allowed); tap the strip to flip. */
+function driveOn(now,wd,hr){
+  const p=drvPref(); if(p!==null) return !!p;
+  if(GEO_FAST) return true;
+  return !!wd && ((hr>=6.5&&hr<9.5)||(hr>=15.5&&hr<18));
+}
+function toggleDrive(){ const now=nowD(),p=parts(now),hr=p.h+p.mi/60,wd=!["Sat","Sun"].includes(p.wd); setDrvPref(!driveOn(now,wd,hr)); render(); }
+function driveKindNow(now){const p=parts(now),wd=!["Sat","Sun"].includes(p.wd);return (wd&&p.h>=14)?"to_gym":"to_office"}
+function etaInfo(now){
+  const kind=driveKindNow(now); const d=STATE&&STATE.drive&&(STATE.drive[kind]||STATE.drive.to_office);
+  if(!d||!d.min) return null;
+  const k=STATE.drive[kind]?kind:"to_office";
+  let base;
+  if(d.from==="car"&&STATE.now){ base=new Date(STATE.now); }
+  else{
+    let dep=null;
+    try{const o=JSON.parse(localStorage.getItem("dep:"+pathTok+":"+k)||"null"); if(o&&now-o.t<3*3600e3&&now>=o.t) dep=new Date(o.t)}catch(e){}
+    if(!dep){ dep=new Date(now); try{localStorage.setItem("dep:"+pathTok+":"+k,JSON.stringify({t:+dep}))}catch(e){} }
+    base=dep;
+  }
+  const arr=addMin(base,d.min), left=Math.round((arr-now)/60000);
+  return {kind,d,arr,left,to:k==="to_gym"?"Gym":"Office"};
+}
+function banner(){return h("div","dbanner",null,[h("span",null,"DRIVE MODE"),h("span","v",BUILD),h("small",null,"updated "+BUILD_AT)])}
+function driveStrip2(now){
+  const age=(Date.now()-LAST_OK)/1000, stale=age>600||OFFLINE||CACHED;
+  const e=etaInfo(now);
+  const st=h("div","dstrip",null,[
+    h("span","tag next","Drive mode"),
+    h("span",null,"",[h("b",null,t12(now))]),
+    e?h("span",null,"ETA "+e.to+" ",[h("b",null,e.left>0?t12(e.arr)+" ("+e.left+" min)":"arriving")]):null,
+    h("span","tag sync"+(stale?" warn":""),stale?"data "+(LAST_OK?t12(new Date(LAST_OK)):"—"):"synced"),
+    h("span","ver",BUILD+" \u00b7 updated "+BUILD_AT)
+  ]);
+  st.addEventListener("click",ev=>{ev.preventDefault();ev.stopPropagation();toggleDrive()});
+  return st;
+}
+function driveView(now,wd,hr){
+  const p=parts(now), w=STATE.weather||{}, car=STATE.car||{}, e=etaInfo(now);
+  const wrap=h("div","dm");
+  wrap.appendChild(h("div","dm-top",null,[
+    h("div","dm-time",null,[document.createTextNode(String(p.h%12||12)+":"+String(p.mi).padStart(2,"0")),h("small",null,p.h<12?"AM":"PM")]),
+    h("div","dm-date",null,[h("div",null,new Date(now).toLocaleDateString("en-US",{timeZone:TZ,weekday:"long"})),h("div",null,new Date(now).toLocaleDateString("en-US",{timeZone:TZ,month:"long",day:"numeric"}))])
+  ]));
+  if(e){
+    const dl=e.d.traffic&&e.d.free_min?e.d.min-e.d.free_min:0;
+    wrap.appendChild(h("div","dm-eta",null,[
+      h("div",null,null,[h("div","lbl","ETA \u00b7 "+e.to),h("div","big",e.left>0?t12(e.arr).replace(/ (AM|PM)/,""):"Here",[e.left>0?h("small",null,/PM/.test(t12(e.arr))?"PM":"AM"):null])]),
+      h("div","sub",null,[h("b",null,e.left>0?e.left+" min left":"Arriving"),h("br"),document.createTextNode((e.d.miles?e.d.miles+" mi \u00b7 ":"")+(e.d.traffic?(dl>=4?"+"+dl+" min traffic":"clear roads"):"no-traffic estimate"))])
+    ]));
+  }
+  const cells=[];
+  cells.push(h("div","dm-cell",null,[h("div","lbl","Weather"),h("div","v",w.temp!=null?w.temp+"\u00b0":"\u2014"),h("div","d",(w.text||"")+(w.pop_max!=null?" \u00b7 "+w.pop_max+"% rain":""))]));
+  const ne=nextEventInfo(now);
+  cells.push(h("div","dm-cell",null,[h("div","lbl","Next"),h("div","v",ne?t12(ne.s):"\u2014"),h("div","d",ne?ne.title:"Nothing scheduled")]));
+  cells.push(h("div","dm-cell",null,[h("div","lbl","Battery"),h("div","v",car.battery!=null?car.battery+"%":"\u2014"),h("div","d",car.plugged?"plugged in":(car.charging_state&&/charg/i.test(car.charging_state)?"charging":"unplugged"))]));
+  wrap.appendChild(h("div","dm-row",null,cells));
+  wrap.appendChild(h("div","dm-says",null,[h("b",null,"JARVIS"),document.createTextNode(jarvisSays(now))]));
+  return wrap;
+}
+async function wake(){
+  try{
+    if(!navigator.wakeLock||document.visibilityState!=="visible"||(WL&&!WL.released)) return;
+    WL=await navigator.wakeLock.request("screen");
+    WL.addEventListener("release",()=>{WL=null});
+  }catch(e){ WL=null }
+}
+function resume(){
+  if(document.visibilityState!=="visible") return;
+  wake(); render();
+  if(Date.now()-LAST_OK>20000) fetchState();
+}
+document.addEventListener("visibilitychange",resume);
+addEventListener("pageshow",resume); addEventListener("focus",resume);
+addEventListener("online",()=>{FAILS=0;fetchState()});
+document.addEventListener("pointerdown",wake,{passive:true});
+setInterval(wake,30000);
+/* movement hint, never prompts: only used if location is already allowed for this site */
+try{ if(navigator.permissions&&navigator.geolocation){ navigator.permissions.query({name:"geolocation"}).then(r=>{ if(r.state==="granted"){ navigator.geolocation.watchPosition(pos=>{const v=pos.coords.speed; const was=GEO_FAST; GEO_FAST=(v!=null&&v>=2.2); if(was!==GEO_FAST) render()},()=>{},{maximumAge:15000,timeout:20000}); } }).catch(()=>{}) } }catch(e){}
+
+
+function emptyToday(now,tom){
+  const p=parts(now), wd=!["Sat","Sun"].includes(p.wd), hr=p.h+p.mi/60, k=[];
+  k.push(h("div","lead","Calendars are clear \u2014 nothing scheduled "+(tom?"tomorrow":"today")+"."));
+  const cfg=STATE.cfg||{}, g=STATE.gym||{};
+  const day=tom?parts(addMin(now,1440)):p;
+  const dk=(Object.keys(g.by_day||{}).find(x=>x.toLowerCase()===String(day.wd).toLowerCase().slice(0,3)));
+  const gl=dk&&g.by_day[dk]&&g.by_day[dk].line;
+  if(wd&&!tom&&cfg.leave_office&&hr<16) k.push(h("div","row",null,[h("div","t",t12(todayAt(now,16,0))),h("div","n","Leave office \u2192 gym")]));
+  if(gl) k.push(h("div","row",null,[h("div","t","Gym"),h("div","n",gl.replace(/^\w{3}:\s*/,""))]));
+  const st=STATE.drive&&STATE.drive.to_office;
+  if(wd&&!tom&&hr<9&&st&&st.min) k.push(h("div","row",null,[h("div","t","Drive"),h("div","n","Office \u00b7 "+st.min+" min")]));
+  return k;
+}
+function renderMain(){
   const app=$("#app");if(!app)return;
   if(NEED_KEY && !STATE){ document.body.classList.add("locked"); ensureTabs(); app.replaceChildren(unlockView()); return; }
   document.body.classList.remove("locked");
@@ -748,7 +925,7 @@ function render(){
   const now=nowD(),p=parts(now),hr=p.h+p.mi/60;
   const wd=!["Sat","Sun"].includes(p.wd);
   const morning=wd&&hr>=5&&hr<12,gymTime=hr>=15,afternoon=wd&&hr>=15&&hr<18.5,evening=hr>=18.5||hr<5;
-  document.body.className=(isStandalone()?"standalone ":"")+(wd?"":"weekend")+(afternoon?" afternoon":"")+(evening&&wd?" evening":"")+(innerWidth<1100?" compact":"");
+  document.body.className=(isStandalone()?"standalone ":"")+(wd?"":"weekend")+(afternoon?" afternoon":"")+(evening&&wd?" evening":"")+(innerWidth<1100?" compact":"")+(driveOn(now,wd,hr)?" drive":"");
   const w=STATE.weather,main=h("div","main");
   let greet="";
   if(wd){ greet=morning?"Good morning, Riley":hr<15?"Good afternoon, Riley":hr<18.5?"Heading out soon":"Good evening, Riley"; } else greet=hr<12?"Good morning, Riley":hr<18?"Good afternoon, Riley":"Good evening, Riley";
@@ -768,7 +945,7 @@ function render(){
     if(morning){
       const rows=evRows(list,now,4,true);
       main.classList.add("c2");
-      main.appendChild(card(tom?"Tomorrow":"Today",rows.length?rows:[h("div","empty","No meetings today")]));
+      main.appendChild(card(tom?"Tomorrow":"Today",rows.length?rows:emptyToday(now,tom)));
       main.appendChild(todoCard());
       main.classList.add("withstrip");
     }else if(afternoon){
@@ -784,7 +961,7 @@ function render(){
       main.appendChild(dc);
     }else{
       main.classList.add("c2");
-      main.appendChild(card(tom?"Tomorrow":"Today",evRows(list,now,4,true).length?evRows(list,now,4,true):[h("div","empty","Nothing scheduled")]));
+      main.appendChild(card(tom?"Tomorrow":"Today",evRows(list,now,4,true).length?evRows(list,now,4,true):emptyToday(now,tom)));
       const col=h("div",null,null,[]);col.style.cssText="display:flex;flex-direction:column;gap:calc(var(--u)*2.2);min-height:0";
       if(gymTime){const gc=gymCard(now);gc.style.cssText="flex:0 0 auto;min-height:min-content;overflow:visible";col.appendChild(gc)}
       const tc=todoCard();tc.style.flex=gymTime?"0 0 auto":"1";col.appendChild(tc);main.appendChild(col);
@@ -818,8 +995,16 @@ function render(){
     requestAnimationFrame(()=>{body.style.opacity="1";body.style.transform="none"});
   }
   ensureTabs();
-  app.replaceChildren(top,body,foot);
+  if(driveOn(now,wd,hr)){ commit(app,[banner(),driveView(now,wd,hr),driveStrip2(now)]); return; }
+  commit(app,[banner(),top,body,foot]);
 }
+/* DRIVE_V2: replace the DOM only when something changed (no flash, no reload) */
+function commit(app,kids){
+  const tmp=document.createElement("div"); kids.forEach(k=>k&&tmp.appendChild(k));
+  if(!tabSwitch && tmp.innerHTML===app.innerHTML) return;
+  app.replaceChildren(...Array.from(tmp.childNodes));
+}
+function render(){ try{ renderMain(); RENDER_ERR=0 }catch(e){ RENDER_ERR++; try{console.error(e)}catch(_){ } } }
 /* ---- clock tick (cheap) ---- */
 setInterval(()=>{ if(!STATE)return; const t=document.querySelector(".time");if(!t)return; const now=nowD(),p=parts(now);t.firstChild.nodeValue=String(p.h%12||12)+":"+String(p.mi).padStart(2,"0"); t.lastChild.textContent=p.h<12?"AM":"PM"},1000);
 setInterval(render,15000);
