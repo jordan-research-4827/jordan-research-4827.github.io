@@ -1,15 +1,16 @@
 {
-  "name": "Dash",
-  "short_name": "Dash",
-  "description": "Riley's schedule, to-dos, and questions",
-  "start_url": "./",
-  "scope": "./",
+  "name": "Jarvis",
+  "short_name": "Jarvis",
+  "description": "Riley's dash",
   "display": "standalone",
-  "background_color": "#05060a",
-  "theme_color": "#05060a",
+  "background_color": "#05070c",
+  "theme_color": "#05070c",
   "orientation": "any",
+  "scope": "./",
   "icons": [
-    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ]
 }
