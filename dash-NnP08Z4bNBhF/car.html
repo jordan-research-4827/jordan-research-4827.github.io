@@ -17,12 +17,22 @@ ul{margin:0;padding-left:24px}li{margin:6px 0}#msg{padding:22px;color:#ffb454}
 <div class="c"><h2>To-do</h2><ul id="td"></ul></div>
 </div>
 <script>
-window.onerror=function(m,u,l){var e=document.getElementById("msg");if(e){e.style.display="block";e.textContent="Error: "+m+(l?" (line "+l+")":"")}};
+window.onerror=function(m,u,l){var e=document.getElementById("msg");if(e){e.style.display="block";e.textContent="Error: "+m+(l?" (line "+l+")":"")}if(window.__carerr)window.__carerr("js: "+m+" @"+l)};
 (function(){
 var $=function(i){return document.getElementById(i)};
-function msg(s){$("msg").style.display="block";$("msg").textContent=s}
+function msg(s){if(/^(Error|Couldn|Offline|Browser)/.test(s)&&window.__carerr)window.__carerr(s);$("msg").style.display="block";$("msg").textContent=s}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function b64(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";var r=atob(s),a=new Uint8Array(r.length);for(var i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a}
+var KEY=null,TAPS=null,Q=[],T0=Date.now(),LASTVIS=document.visibilityState;
+function b64e(a){var s="";for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function beacon(ev,extra){var o={v:1,action:"car_load",event:ev,ts:Math.floor(Date.now()/1000),ms:Date.now()-T0,nonce:b64e(crypto.getRandomValues(new Uint8Array(12))),
+ ua:navigator.userAgent,vw:innerWidth,vh:innerHeight,dpr:window.devicePixelRatio||1,vis:document.visibilityState,focus:document.hasFocus?document.hasFocus():null,page:location.pathname.split("/").pop()};
+ if(extra)for(var k in extra)o[k]=String(extra[k]).slice(0,300);Q.push(o);flush()}
+function flush(){if(!KEY||!TAPS||!TAPS.host||!TAPS.topic)return;while(Q.length){(function(o){var iv=crypto.getRandomValues(new Uint8Array(12));
+ crypto.subtle.encrypt({name:"AES-GCM",iv:iv},KEY,new TextEncoder().encode(JSON.stringify(o))).then(function(ct){var c=new Uint8Array(ct),a=new Uint8Array(12+c.length);a.set(iv);a.set(c,12);
+  var x=new XMLHttpRequest();x.open("POST",TAPS.host+"/"+encodeURIComponent(TAPS.topic),true);x.setRequestHeader("Content-Type","text/plain");x.send(b64e(a))})["catch"](function(){})})(Q.shift())}}
+document.addEventListener("visibilitychange",function(){var v=document.visibilityState;beacon("visibility",{from:LASTVIS,to:v});LASTVIS=v});
+window.__carerr=function(m){beacon("error",{err:m})};
 function clock(){var n=new Date(),h=n.getHours(),m=n.getMinutes();$("t").textContent=((h%12)||12)+":"+(m<10?"0":"")+m+(h<12?" AM":" PM");
  $("d").textContent=n.toLocaleDateString("en-US",{weekday:"long",month:"short",day:"numeric"})}
 function render(s){
@@ -41,10 +51,10 @@ function load(){
  var x=new XMLHttpRequest();x.open("GET","state.enc?"+Date.now(),true);x.timeout=15000;
  x.onload=function(){if(x.status!==200){msg("Offline ("+x.status+")");return}
   var raw=b64(x.responseText.replace(/\s/g,""));
-  crypto.subtle.importKey("raw",b64(m[1]),{name:"AES-GCM"},false,["decrypt"]).then(function(k){
+  crypto.subtle.importKey("raw",b64(m[1]),{name:"AES-GCM"},false,["decrypt","encrypt"]).then(function(k){KEY=k;
    return crypto.subtle.decrypt({name:"AES-GCM",iv:raw.slice(0,12)},k,raw.slice(12))}).then(function(p){
-   render(JSON.parse(new TextDecoder().decode(p)))})["catch"](function(err){msg("Couldn't unlock the dash: "+(err&&arguments[0].message||err||"decrypt failed"))})};
+   var st=JSON.parse(new TextDecoder().decode(p));TAPS=st.taps||null;render(st);if(!window.__rendered){window.__rendered=1;beacon("rendered")}flush()})["catch"](function(err){msg("Couldn't unlock the dash: "+(err&&arguments[0].message||err||"decrypt failed"))})};
  x.onerror=x.ontimeout=function(){msg("Offline, retrying…")};x.send()}
-clock();setInterval(clock,10000);load();setInterval(load,120000);
+beacon("loaded");clock();setInterval(clock,10000);load();setInterval(load,120000);
 })();
 </script></body></html>
