@@ -1,0 +1,50 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-store"><title>Jarvis</title>
+<style>
+body{margin:0;background:#05080d;color:#e8f1ff;font:22px/1.35 -apple-system,Segoe UI,Roboto,Arial,sans-serif}
+.w{display:flex;flex-wrap:wrap;gap:18px;padding:22px}
+.c{flex:1 1 380px;background:#0e1622;border:1px solid #1f3247;border-radius:16px;padding:20px 24px}
+h2{margin:0 0 8px;font-size:18px;letter-spacing:2px;color:#6fc3ff;text-transform:uppercase}
+.big{font-size:64px;font-weight:600;line-height:1.1}.sub{color:#9fb3c8}
+.bar{height:16px;background:#1c2a3a;border-radius:8px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:#3ddc84}
+ul{margin:0;padding-left:24px}li{margin:6px 0}#msg{padding:22px;color:#ffb454}
+</style></head><body>
+<div id="msg">Loading Jarvis dash…</div>
+<div class="w" id="w" style="display:none">
+<div class="c"><h2>Time</h2><div class="big" id="t"></div><div class="sub" id="d"></div></div>
+<div class="c"><h2>Weather</h2><div class="big" id="wt"></div><div class="sub" id="wx"></div></div>
+<div class="c"><h2>Charge</h2><div class="big" id="cb"></div><div class="bar"><i id="cbar"></i></div><div class="sub" id="cx"></div></div>
+<div class="c"><h2>To-do</h2><ul id="td"></ul></div>
+</div>
+<script>
+window.onerror=function(m,u,l){var e=document.getElementById("msg");if(e){e.style.display="block";e.textContent="Error: "+m+(l?" (line "+l+")":"")}};
+(function(){
+var $=function(i){return document.getElementById(i)};
+function msg(s){$("msg").style.display="block";$("msg").textContent=s}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function b64(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";var r=atob(s),a=new Uint8Array(r.length);for(var i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a}
+function clock(){var n=new Date(),h=n.getHours(),m=n.getMinutes();$("t").textContent=((h%12)||12)+":"+(m<10?"0":"")+m+(h<12?" AM":" PM");
+ $("d").textContent=n.toLocaleDateString("en-US",{weekday:"long",month:"short",day:"numeric"})}
+function render(s){
+ var w=s.weather||{},c=s.car||{},t=s.todo||[];
+ $("wt").textContent=(w.temp!=null?w.temp+"°":"--");
+ $("wx").textContent=(w.text||"")+(w.hi!=null?" · H "+w.hi+"° L "+w.lo+"°":"")+(w.wind!=null?" · wind "+w.wind+" mph":"")+(w.pop_max!=null?" · rain "+w.pop_max+"%":"");
+ $("cb").textContent=(c.battery!=null?c.battery+"%":"--");
+ $("cbar").style.width=(c.battery||0)+"%";
+ $("cx").textContent=(c.range_mi!=null?c.range_mi+" mi":"")+(c.charging_state?" · "+c.charging_state:"")+(c.charge_limit?" · limit "+c.charge_limit+"%":"");
+ var h="";for(var i=0;i<t.length&&i<8;i++)h+="<li>"+esc(t[i].title||t[i].text||t[i])+"</li>";
+ $("td").innerHTML=h||"<li>Nothing open</li>";
+ $("msg").style.display="none";$("w").style.display="flex"}
+function load(){
+ var m=/[#&]k=([^&]+)/.exec(location.hash);if(!m){msg("Open with your private link");return}
+ if(!window.crypto||!crypto.subtle){msg("Browser can't decrypt");return}
+ var x=new XMLHttpRequest();x.open("GET","state.enc?"+Date.now(),true);x.timeout=15000;
+ x.onload=function(){if(x.status!==200){msg("Offline ("+x.status+")");return}
+  var raw=b64(x.responseText.replace(/\s/g,""));
+  crypto.subtle.importKey("raw",b64(m[1]),{name:"AES-GCM"},false,["decrypt"]).then(function(k){
+   return crypto.subtle.decrypt({name:"AES-GCM",iv:raw.slice(0,12)},k,raw.slice(12))}).then(function(p){
+   render(JSON.parse(new TextDecoder().decode(p)))})["catch"](function(err){msg("Couldn't unlock the dash: "+(err&&arguments[0].message||err||"decrypt failed"))})};
+ x.onerror=x.ontimeout=function(){msg("Offline, retrying…")};x.send()}
+clock();setInterval(clock,10000);load();setInterval(load,120000);
+})();
+</script></body></html>
