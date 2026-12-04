@@ -395,6 +395,40 @@ body.drive .dblock.empty{max-height:none}
 body.compact #app{padding-bottom:calc(var(--u)*8.4 + env(safe-area-inset-bottom,0px) + var(--dblock-h, 5.6rem) + var(--u)*1.2)}
 body.compact #app > .dblock{position:fixed;left:0;right:0;bottom:calc(var(--u)*6.2 + env(safe-area-inset-bottom,0px));z-index:5;max-height:42vh;margin:0;padding:calc(var(--u)*1.2) calc(var(--u)*2) calc(var(--u)*1.2) calc(var(--u)*2);border-radius:0;border-left:0;border-right:0;border-bottom:0;box-shadow:0 -10px 28px rgba(0,0,0,.4),0 -1px 0 rgba(78,200,255,.2)}
 body.compact .dblock .qopts .btn{flex:1 1 calc(50% - var(--u)*.7)}
+
+.ov{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;background:rgba(4,8,16,.78);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);color:#e8f4ff}
+.ov .ovbar{display:flex;align-items:center;gap:calc(var(--u)*1.4);padding:calc(var(--u)*1.8) calc(var(--u)*2.2) calc(var(--u)*1.2);padding-top:max(calc(var(--u)*1.8),env(safe-area-inset-top,0px));flex:0 0 auto}
+.ov .ovbar h3{margin:0;font-size:calc(var(--u)*2.2);font-weight:650;letter-spacing:.02em;flex:1}
+.ov .ovx{appearance:none;border:0;border-radius:calc(var(--u)*1.4);min-width:calc(var(--u)*7.2);min-height:calc(var(--u)*7.2);padding:0;background:rgba(255,255,255,.08);color:#fff;font-size:calc(var(--u)*3.2);line-height:1;cursor:pointer}
+.ov .ovx:active{background:rgba(255,255,255,.18)}
+.ov .ovban{flex:0 0 auto;margin:0 calc(var(--u)*2.2) calc(var(--u)*1.2);padding:calc(var(--u)*1.4) calc(var(--u)*1.8);border-radius:calc(var(--u)*1.2);background:rgba(78,200,255,.14);border:1px solid rgba(78,200,255,.3);font-size:calc(var(--u)*1.7);line-height:1.35}
+.ov .ovban.warn{background:rgba(196,18,18,.4);border-color:rgba(255,80,80,.45)}
+.ov .ovban.watch{background:rgba(255,214,10,.16);border-color:rgba(255,214,10,.35);color:#ffe8a0}
+.ov .ovban.info{background:rgba(78,200,255,.14);border-color:rgba(78,200,255,.3)}
+.ov .ovmeta{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:calc(var(--u)*1.6);margin:0 calc(var(--u)*2.2) calc(var(--u)*1.2);font-family:var(--mono);font-size:calc(var(--u)*1.35);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.ov .ovmeta b{color:#e8f4ff;font-weight:600}
+.ov .ovmap{flex:1 1 auto;min-height:42vh;margin:0 calc(var(--u)*1.4) calc(var(--u)*1.8);border-radius:calc(var(--u)*1.4);overflow:hidden;border:1px solid rgba(78,200,255,.22);background:rgba(0,0,0,.35)}
+.ov .ovbody{flex:1 1 auto;overflow:auto;-webkit-overflow-scrolling:touch;padding:0 calc(var(--u)*2.2) calc(var(--u)*2.4)}
+.ov .evlist{display:flex;flex-direction:column;gap:calc(var(--u)*.8)}
+.ov .ev{display:flex;align-items:stretch;gap:calc(var(--u)*1);padding:calc(var(--u)*1.2);border-radius:calc(var(--u)*1.2);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.06)}
+.ov .ev .evmain{flex:1;min-width:0;cursor:pointer}
+.ov .ev .t,.ov .ovbody > .t{font-size:calc(var(--u)*1.9);font-weight:600;line-height:1.25}
+.ov .ev .w,.ov .ovbody > .w{font-family:var(--mono);font-size:calc(var(--u)*1.25);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-top:.2em}
+.ov .ev .pend{color:#ffd60a;font-size:calc(var(--u)*1.25);margin-top:.25em}
+.ov .ev .xbtn{appearance:none;border:0;border-radius:calc(var(--u)*1.1);min-width:calc(var(--u)*7.2);min-height:calc(var(--u)*6.6);padding:0 calc(var(--u)*1.2);background:rgba(196,18,18,.25);color:#ff8a80;font-size:calc(var(--u)*1.45);font-weight:650;cursor:pointer}
+.ov .fld{display:flex;flex-direction:column;gap:calc(var(--u)*.4);margin:0 0 calc(var(--u)*1.4)}
+.ov .fld label{font-family:var(--mono);font-size:calc(var(--u)*1.2);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.ov .fld input{appearance:none;border:1px solid rgba(78,200,255,.25);border-radius:calc(var(--u)*1.1);background:rgba(0,0,0,.35);color:#fff;font:inherit;font-size:calc(var(--u)*2);padding:calc(var(--u)*1.4) calc(var(--u)*1.6);min-height:calc(var(--u)*6.2);width:100%;box-sizing:border-box}
+.ov .ovacts{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.8);margin-top:calc(var(--u)*1.4)}
+.ov .ovacts .btn{min-height:calc(var(--u)*6.6);min-width:calc(var(--u)*14);font-size:calc(var(--u)*1.85)}
+.ov .ovmsg{margin-top:calc(var(--u)*1);font-size:calc(var(--u)*1.55);color:#9be7ff}
+.ov .ovmsg.bad{color:#ff8a80}
+.ov .sec{font-family:var(--mono);font-size:calc(var(--u)*1.2);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:calc(var(--u)*.4) 0 calc(var(--u)*.9)}
+.chip.tap{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.chip.tap:active{transform:scale(.985)}
+body.compact .ov .ovx, body.drive .ov .ovx{min-width:calc(var(--u)*8);min-height:calc(var(--u)*8)}
+.leaflet-container{background:#0b1522;font:inherit;height:100%;width:100%}
+
 </style></head>
 <body><div id="bg"><div class="b b1"></div><div class="b b2"></div><div class="b b3"></div></div><div id="grid"></div><div id="scan"></div><canvas id="wx"></canvas><div id="rx"><i></i><i></i><i></i><i></i><b></b></div>
 <div id="hud"><span class="k tl"></span><span class="k tr"></span><span class="k bl"></span><span class="k br"></span><span class="rl l"></span><span class="rl r"></span><span class="dl"></span><div class="st" id="hudst"><i></i><span id="hudtx">J.A.R.V.I.S. link secure</span></div></div><div id="app"></div><div class="fs" id="fs">&#x2922;</div><button id="sl" type="button" hidden aria-label="Open seamless, no address bar"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>Seamless</span></button>
@@ -759,10 +793,20 @@ function chargeRing(car,now){
   return h("div","chip",null,[hudRing(pct,pct+"%",col,target),h("div","sm",null,[h("div","lbl","Charge"),h("div",null,sub)])]);
 }
 function wxChip(w){
-  if(!w) return h("div","chip",null,[hudRing(null,"—","#4ec8ff"),h("div","sm",null,[h("div","lbl","Weather"),h("div",null,"No data")])]);
-  const lo=(w.lo!=null?w.lo:w.temp-10), hi=(w.hi!=null?w.hi:w.temp+10);
-  const span=Math.max(1,hi-lo), pct=Math.max(0,Math.min(100,((w.temp-lo)/span)*100));
-  return h("div","chip",null,[hudRing(pct,w.temp+"°","#4ec8ff"),h("div","sm",null,[h("div","lbl","Weather"),h("div",null,(w.text||"")+" · H "+w.hi+"° · L "+w.lo+"°"+(w.pop_max!=null?" · "+w.pop_max+"% rain":""))])]);
+  let el;
+  if(!w){
+    el=h("div","chip tap",null,[hudRing(null,"—","#4ec8ff"),h("div","sm",null,[h("div","lbl","Weather"),h("div",null,"No data")])]);
+  }else{
+    const lo=(w.lo!=null?w.lo:w.temp-10), hi=(w.hi!=null?w.hi:w.temp+10);
+    const span=Math.max(1,hi-lo), pct=Math.max(0,Math.min(100,((w.temp-lo)/span)*100));
+    const alert=((w.alerts||[])[0]);
+    const line=(w.text||"")+" · H "+w.hi+"° · L "+w.lo+"°"+(w.pop_max!=null?" · "+w.pop_max+"% rain":"");
+    el=h("div","chip tap",null,[hudRing(pct,w.temp+"°","#4ec8ff"),h("div","sm",null,[h("div","lbl","Weather"),h("div",null,alert?alert.event+" · tap for map":line)])]);
+  }
+  el.setAttribute("role","button");
+  el.setAttribute("aria-label","Open weather map");
+  el.addEventListener("click",e=>{e.preventDefault();openWeather()});
+  return el;
 }
 function climateChip(){
   const cl=STATE.climate||{};
@@ -784,7 +828,11 @@ function nextChip(now){
   const mins=Math.max(0,Math.round((e.s-now)/60000));
   const pct=Math.max(0,Math.min(100, mins>=24*60?0:(1-mins/(12*60))*100));
   const center=mins>=60?Math.floor(mins/60)+"h":mins+"m";
-  return h("div","chip",null,[hudRing(pct,center,"#4ec8ff"),h("div","sm",null,[h("div","lbl","Next"),h("div",null,e.title+" · "+t12(e.s))])]);
+  const el=h("div","chip tap",null,[hudRing(pct,center,"#4ec8ff"),h("div","sm",null,[h("div","lbl","Next"),h("div",null,e.title+" · "+t12(e.s))])]);
+  el.setAttribute("role","button");
+  el.setAttribute("aria-label","Open calendar");
+  el.addEventListener("click",evv=>{evv.preventDefault();openCalendar()});
+  return el;
 }
 function driveHud(kind,now){
   const d=STATE.drive&&STATE.drive[kind];
@@ -984,12 +1032,409 @@ function sirLine(now){
   const line=(jarvisSays(now)||"").trim();
   return h("div","sir",null,[h("b",null,"J.A.R.V.I.S."),document.createTextNode(hi+(line?" "+line:""))]);
 }
+/* Weather map + personal calendar overlays. Live on document.body so #app commit() does not wipe them. */
+let _ov=null, _wxMap=null, _wxTimer=null, _wxFrames=[], _wxFi=0, _wxLayer=null, _leafletP=null;
+
+function closeOverlay(){
+  if(_wxTimer){clearInterval(_wxTimer);_wxTimer=null}
+  if(_wxMap){try{_wxMap.remove()}catch(e){} _wxMap=null;_wxLayer=null}
+  if(_ov&&_ov.parentNode) _ov.parentNode.removeChild(_ov);
+  _ov=null;
+  document.removeEventListener("keydown",_ovEsc);
+}
+function _ovEsc(e){if(e.key==="Escape"){e.preventDefault();closeOverlay()}}
+function overlayShell(title){
+  closeOverlay();
+  const ov=h("div","ov");
+  const bar=h("div","ovbar");
+  bar.appendChild(h("h3",null,title));
+  const x=h("button","ovx","\u00d7");
+  x.type="button"; x.setAttribute("aria-label","Close");
+  x.addEventListener("click",e=>{e.preventDefault();closeOverlay()});
+  bar.appendChild(x);
+  ov.appendChild(bar);
+  document.body.appendChild(ov);
+  document.addEventListener("keydown",_ovEsc);
+  _ov=ov;
+  return ov;
+}
+
+function wxCenter(){
+  const car=STATE&&STATE.car||{};
+  const w=STATE&&STATE.weather||{};
+  let lat=car.lat, lon=car.lon, label="Last known location";
+  if(lat==null||lon==null||!isFinite(+lat)||!isFinite(+lon)){
+    lat=(w.lat!=null?w.lat:30.1766);
+    lon=(w.lon!=null?w.lon: -85.8055);
+    label=w.name||"Panama City Beach";
+  }
+  return {lat:+lat, lon:+lon, label};
+}
+function alertRank(a){
+  const ev=((a&&a.event)||"")+" "+((a&&a.headline)||"");
+  const sev=(a&&a.severity)||"";
+  if(/Extreme/i.test(sev)||/\bWarning\b/i.test(ev)) return 0;
+  if(/Severe/i.test(sev)||/\bWatch\b/i.test(ev)) return 1;
+  if(/Moderate/i.test(sev)||/\bAdvisory\b|\bStatement\b/i.test(ev)) return 2;
+  return 3;
+}
+function alertCls(a){const r=alertRank(a); return r===0?"warn":r===1?"watch":"info"}
+function fmtAlertWhen(iso){
+  if(!iso) return "";
+  const d=new Date(iso); if(isNaN(+d)) return "";
+  return d.toLocaleString("en-US",{timeZone:TZ,weekday:"short",hour:"numeric",minute:"2-digit"});
+}
+function rainSoon(w,now){
+  const hrs=(w&&w.hourly)||[];
+  for(const h of hrs){
+    if(!h||h.t==null) continue;
+    const t=new Date(/T/.test(h.t)?h.t:String(h.t).replace(" ","T"));
+    if(isNaN(+t)) continue;
+    const mins=(t-now)/60000;
+    if(mins<-10||mins>180) continue;
+    if((h.pop||0)>=50 || /rain|shower|thunder|drizzle/i.test(h.text||"")) return h;
+  }
+  return null;
+}
+function loadLeaflet(){
+  if(window.L) return Promise.resolve(window.L);
+  if(_leafletP) return _leafletP;
+  _leafletP=new Promise((resolve,reject)=>{
+    const css=document.createElement("link");
+    css.rel="stylesheet";
+    css.href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css";
+    document.head.appendChild(css);
+    const s=document.createElement("script");
+    s.src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js";
+    s.onload=()=>window.L?resolve(window.L):reject(new Error("leaflet"));
+    s.onerror=()=>reject(new Error("leaflet"));
+    document.head.appendChild(s);
+  });
+  return _leafletP;
+}
+async function fetchNwsAlerts(lat,lon){
+  try{
+    const r=await fetch("https://api.weather.gov/alerts/active?point="+lat.toFixed(4)+","+lon.toFixed(4),{headers:{Accept:"application/geo+json","User-Agent":"jarvis-car-dash"}});
+    if(!r.ok) throw new Error("nws");
+    const j=await r.json();
+    const feats=j.features||[];
+    const out=[];
+    feats.forEach(f=>{
+      const p=f.properties||{};
+      const ev=(p.event||"").trim();
+      if(!ev) return;
+      out.push({event:ev, headline:p.headline||ev, severity:p.severity||"", urgency:p.urgency||"", onset:p.onset||p.effective, ends:p.ends||p.expires, geometry:f.geometry||null});
+    });
+    out.sort((a,b)=>alertRank(a)-alertRank(b));
+    return out;
+  }catch(e){
+    return ((STATE&&STATE.weather&&STATE.weather.alerts)||[]).slice();
+  }
+}
+
+function openWeather(){
+  const ov=overlayShell("Weather");
+  const w=STATE&&STATE.weather||{};
+  const now=nowD();
+  const c=wxCenter();
+  const meta=h("div","ovmeta");
+  const bits=[];
+  if(w.temp!=null) bits.push(["Now", w.temp+"\u00b0"+(w.text? " "+w.text:"")]);
+  if(w.feels!=null) bits.push(["Feels", w.feels+"\u00b0"]);
+  if(w.wind!=null) bits.push(["Wind", w.wind+" mph"+(w.gust!=null?" \u00b7 gusts "+w.gust:"")]);
+  if(w.pop_max!=null) bits.push(["Rain today", w.pop_max+"%"]);
+  if(w.hi!=null) bits.push(["High / Low", w.hi+"\u00b0 / "+w.lo+"\u00b0"]);
+  bits.forEach(b=>{const s=h("span",null,b[0]+" "); s.appendChild(h("b",null,b[1])); meta.appendChild(s)});
+  ov.appendChild(meta);
+  const ban=h("div","ovban info","Loading the latest alerts\u2026");
+  ov.appendChild(ban);
+  const mapEl=h("div","ovmap"); mapEl.id="wxmap";
+  ov.appendChild(mapEl);
+
+  (async()=>{
+    const alerts=await fetchNwsAlerts(c.lat,c.lon);
+    const top=alerts[0];
+    const incoming=rainSoon(w,now);
+    if(top && alertRank(top)<=1){
+      ban.className="ovban "+alertCls(top);
+      let t=top.headline||top.event;
+      if(top.ends) t+=" \u00b7 until "+fmtAlertWhen(top.ends);
+      ban.textContent=t;
+    }else if(incoming){
+      ban.className="ovban watch";
+      const when=incoming.t?fmtAlertWhen(/T/.test(incoming.t)?incoming.t:incoming.t):"soon";
+      ban.textContent="Rain moving in"+(when?" \u00b7 "+when:"")+(incoming.pop!=null?" \u00b7 "+incoming.pop+"% chance":"");
+    }else if(top){
+      ban.className="ovban "+alertCls(top);
+      let t=top.headline||top.event;
+      if(top.ends) t+=" \u00b7 until "+fmtAlertWhen(top.ends);
+      ban.textContent=t;
+    }else{
+      ban.className="ovban info";
+      ban.textContent="No active warnings here. Live radar below.";
+    }
+    try{
+      const L=await loadLeaflet();
+      if(!_ov) return;
+      const map=L.map(mapEl,{zoomControl:true,attributionControl:true}).setView([c.lat,c.lon],7);
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:16,attribution:"Tiles \u00a9 Esri"}).addTo(map);
+      L.circleMarker([c.lat,c.lon],{radius:8,color:"#4ec8ff",weight:2,fillColor:"#4ec8ff",fillOpacity:.85}).addTo(map).bindPopup(c.label);
+      alerts.forEach(a=>{
+        if(!a.geometry) return;
+        try{
+          const col=alertRank(a)===0?"#ff453a":alertRank(a)===1?"#ffd60a":"#64d2ff";
+          L.geoJSON(a.geometry,{style:{color:col,weight:2,fillOpacity:.15}}).addTo(map);
+        }catch(e){}
+      });
+      _wxMap=map;
+      setTimeout(()=>{try{map.invalidateSize()}catch(e){}},80);
+      const rv=await fetch("https://api.rainviewer.com/public/weather-maps.json",{cache:"no-store"});
+      if(rv.ok){
+        const j=await rv.json();
+        const past=(j.radar&&j.radar.past)||[];
+        const next=(j.radar&&j.radar.nowcast)||[];
+        _wxFrames=past.concat(next);
+        if(_wxFrames.length){
+          const rvOpt={opacity:0.72,maxZoom:16,maxNativeZoom:7};
+          const mk=ts=>L.tileLayer("https://tilecache.rainviewer.com/v2/radar/"+ts+"/256/{z}/{x}/{y}/2/1_1.png",rvOpt);
+          /* Some frames use path instead of reconstructed v2 URL. Prefer path when present. */
+          const layerFor=f=>{
+            if(f.path) return L.tileLayer("https://tilecache.rainviewer.com"+f.path+"/256/{z}/{x}/{y}/2/1_1.png",rvOpt);
+            return mk(f.time);
+          };
+          _wxFi=Math.max(0,past.length-1);
+          _wxLayer=layerFor(_wxFrames[_wxFi]).addTo(map);
+          if(_wxTimer) clearInterval(_wxTimer);
+          _wxTimer=setInterval(()=>{
+            if(!_wxMap||!_wxFrames.length) return;
+            _wxFi=(_wxFi+1)%_wxFrames.length;
+            const nxt=layerFor(_wxFrames[_wxFi]);
+            nxt.addTo(_wxMap);
+            const old=_wxLayer; _wxLayer=nxt;
+            setTimeout(()=>{try{_wxMap.removeLayer(old)}catch(e){}},400);
+          },500);
+        }
+      }
+    }catch(e){
+      mapEl.appendChild(h("div","ovmsg bad","Map couldn't load. Alerts and conditions are still above."));
+    }
+  })();
+}
+
+function personalUpcoming(now){
+  const evs=((STATE&&STATE.events&&STATE.events.personal)||[]).slice();
+  const pend=(loc().calPend||[]).filter(p=>p&&p.status!=="done");
+  const hidden=new Set(pend.filter(p=>p.action==="cal_delete"&&p.id).map(p=>String(p.id)));
+  const out=[];
+  evs.forEach(e=>{
+    if(e.id&&hidden.has(String(e.id))) return;
+    const edit=pend.filter(p=>p.action==="cal_edit"&&p.id&&String(p.id)===String(e.id)).pop();
+    const ev=Object.assign({},e);
+    if(edit){
+      if(edit.title) ev.title=edit.title;
+      if(edit.start) ev.start=edit.start;
+      if(edit.end) ev.end=edit.end;
+      if(edit.allDay!=null) ev.allDay=!!edit.allDay;
+      ev._pend="Updating\u2026";
+    }
+    if(ev.allDay){
+      const end=(ev.end||ev.start||"").slice(0,10);
+      if(end && end<parts(now).ymd) return;
+    }else{
+      const en=ev.end?new Date(ev.end):addMin(new Date(ev.start),60);
+      if(!isNaN(+en)&&en<=now) return;
+    }
+    ev._s=ev.allDay?new Date((ev.start||"").slice(0,10)+"T00:00:00-06:00"):new Date(ev.start);
+    out.push(ev);
+  });
+  pend.filter(p=>p.action==="cal_add").forEach(p=>{
+    const ev={title:p.title||"New event",start:p.start,end:p.end,allDay:!!p.allDay,cal:"personal",_pend:"Sent \u2014 it'll land on your calendar shortly",_s:p.start?new Date(p.start):now};
+    out.push(ev);
+  });
+  out.sort((a,b)=>(+a._s||0)-(+b._s||0));
+  return out;
+}
+function evWhenLabel(e,now){
+  if(e.allDay){
+    const d=(e.start||"").slice(0,10);
+    if(!d) return "All day";
+    const p=parts(now);
+    if(d===p.ymd) return "Today \u00b7 All day";
+    const dte=new Date(d+"T12:00:00-06:00");
+    return dte.toLocaleDateString("en-US",{timeZone:TZ,weekday:"short",month:"short",day:"numeric"})+" \u00b7 All day";
+  }
+  const s=new Date(e.start); if(isNaN(+s)) return "";
+  const p=parts(s), pn=parts(now);
+  const t=t12(s);
+  const en=e.end?new Date(e.end):null;
+  const range=t+(en&&!isNaN(+en)?" \u2013 "+t12(en):"");
+  if(p.ymd===pn.ymd) return "Today \u00b7 "+range;
+  const tom=parts(addMin(now,24*60));
+  if(p.ymd===tom.ymd) return "Tomorrow \u00b7 "+range;
+  return s.toLocaleDateString("en-US",{timeZone:TZ,weekday:"short",month:"short",day:"numeric"})+" \u00b7 "+range;
+}
+function chicagoIso(ymd,hm,allDay){
+  if(allDay) return ymd;
+  const s=ymd+"T"+(hm||"09:00")+":00";
+  for(const off of ["-06:00","-05:00"]){
+    const d=new Date(s+off);
+    if(isNaN(+d)) continue;
+    const p=parts(d);
+    const got=String(p.h).padStart(2,"0")+":"+String(p.mi).padStart(2,"0");
+    if(p.ymd===ymd && got===(hm||"09:00")) return s+off;
+  }
+  return s+"-06:00";
+}
+function ymdOf(d){return parts(d).ymd}
+function hmOf(d){const p=parts(d); return String(p.h).padStart(2,"0")+":"+String(p.mi).padStart(2,"0")}
+
+function openCalendar(editEv){
+  const ov=overlayShell("Calendar");
+  const body=h("div","ovbody");
+  ov.appendChild(body);
+  const now=nowD();
+  const list=personalUpcoming(now);
+  body.appendChild(h("div","sec","Personal \u00b7 today and upcoming"));
+  if(!list.length) body.appendChild(h("div","ovmsg","Nothing upcoming on your personal calendar."));
+  const wrap=h("div","evlist");
+  list.forEach(e=>{
+    const row=h("div","ev");
+    const main=h("div","evmain");
+    main.appendChild(h("div","t",e.title||"(no title)"));
+    main.appendChild(h("div","w",evWhenLabel(e,now)));
+    if(e._pend) main.appendChild(h("div","pend",e._pend));
+    main.addEventListener("click",()=>openCalendarForm(e));
+    row.appendChild(main);
+    if(e.id){
+      const del=h("button","xbtn","Delete");
+      del.type="button";
+      del.addEventListener("click",evv=>{evv.preventDefault();evv.stopPropagation();openCalDelete(e)});
+      row.appendChild(del);
+    }
+    wrap.appendChild(row);
+  });
+  body.appendChild(wrap);
+  const acts=h("div","ovacts");
+  acts.appendChild(btn("Add event",false,()=>openCalendarForm(null)));
+  body.appendChild(acts);
+  if(editEv!==undefined){
+    /* after a refresh, stay on the list unless we passed a form request */
+  }
+}
+
+function field(label,type,value,name){
+  const w=h("div","fld");
+  const lab=h("label",null,label);
+  const inp=document.createElement("input");
+  inp.type=type; inp.value=value||""; if(name) inp.name=name;
+  inp.autocomplete="off";
+  w.appendChild(lab); w.appendChild(inp);
+  return {wrap:w, input:inp};
+}
+
+function openCalendarForm(ev){
+  const ov=overlayShell(ev&&ev.id?"Edit event":"Add event");
+  const body=h("div","ovbody");
+  ov.appendChild(body);
+  const now=nowD();
+  const start=ev&&ev.start?new Date(ev.start):addMin(now,60);
+  const end=ev&&ev.end?new Date(ev.end):addMin(isNaN(+start)?now:start,30);
+  const all0=!!(ev&&ev.allDay);
+  const title=field("Title","text",(ev&&ev.title)||"","title");
+  const date=field("Date","date", ev&&ev.allDay?String(ev.start||"").slice(0,10):(isNaN(+start)?ymdOf(now):ymdOf(start)),"date");
+  const st=field("Starts","time", all0?"":(isNaN(+start)?"09:00":hmOf(start)),"start");
+  const en=field("Ends","time", all0?"":(isNaN(+end)?"09:30":hmOf(end)),"end");
+  body.appendChild(title.wrap);
+  body.appendChild(date.wrap);
+  body.appendChild(st.wrap);
+  body.appendChild(en.wrap);
+  const msg=h("div","ovmsg","");
+  const acts=h("div","ovacts");
+  acts.appendChild(btn("Cancel",false,()=>openCalendar()));
+  acts.appendChild(btn(ev&&ev.id?"Save":"Add",true,async()=>{
+    const ttl=(title.input.value||"").trim();
+    const ymd=date.input.value;
+    const hs=st.input.value||"09:00";
+    const he=en.input.value||"";
+    if(!ttl){msg.className="ovmsg bad"; msg.textContent="Add a title first."; return}
+    if(!ymd){msg.className="ovmsg bad"; msg.textContent="Pick a date."; return}
+    const startIso=chicagoIso(ymd,hs,false);
+    let endIso;
+    if(he) endIso=chicagoIso(ymd,he,false);
+    else {
+      const d=new Date(startIso); endIso=new Date(d.getTime()+30*60000).toISOString();
+      /* convert back to chicago iso via the same helper if possible */
+      endIso=chicagoIso(ymdOf(new Date(startIso))+/*fallback*/"", hmOf(new Date(+new Date(startIso)+30*60000)), false);
+      const sD=new Date(startIso); const eD=new Date(+sD+30*60000); endIso=chicagoIso(ymdOf(eD),hmOf(eD),false);
+    }
+    if(new Date(endIso)<=new Date(startIso)){msg.className="ovmsg bad"; msg.textContent="End time needs to be after the start."; return}
+    const payload=ev&&ev.id
+      ? {action:"cal_edit", id:String(ev.id), title:ttl, start:startIso, end:endIso, allDay:false}
+      : {action:"cal_add", title:ttl, start:startIso, end:endIso, allDay:false};
+    msg.className="ovmsg"; msg.textContent="Sending\u2026";
+    try{
+      const ok=await sendTap(payload);
+      if(!ok){msg.className="ovmsg bad"; msg.textContent="Couldn't send. Try again."; return}
+      const x=loc(); x.calPend=x.calPend||[];
+      x.calPend.push(Object.assign({status:"queued", ts:Date.now()}, payload));
+      x.err=""; saveLoc(x);
+      msg.className="ovmsg"; msg.textContent="Sent \u2014 it'll land on your calendar shortly.";
+      setTimeout(()=>openCalendar(),600);
+    }catch(e){msg.className="ovmsg bad"; msg.textContent="Couldn't send. Try again."}
+  }));
+  body.appendChild(acts);
+  body.appendChild(msg);
+  setTimeout(()=>{try{title.input.focus()}catch(e){}},80);
+}
+
+function openCalDelete(ev){
+  const ov=overlayShell("Delete event?");
+  const body=h("div","ovbody");
+  ov.appendChild(body);
+  body.appendChild(h("div","t",ev.title||"(no title)"));
+  body.appendChild(h("div","w",evWhenLabel(ev,nowD())));
+  body.appendChild(h("div","ovmsg","This removes it from your personal calendar. You can cancel if you didn't mean to."));
+  const msg=h("div","ovmsg","");
+  const acts=h("div","ovacts");
+  acts.appendChild(btn("Cancel",false,()=>openCalendar()));
+  const danger=btn("Delete",false,async()=>{
+    msg.className="ovmsg"; msg.textContent="Sending\u2026";
+    try{
+      const ok=await sendTap({action:"cal_delete", id:String(ev.id), title:ev.title||""});
+      if(!ok){msg.className="ovmsg bad"; msg.textContent="Couldn't send. Try again."; return}
+      const x=loc(); x.calPend=x.calPend||[];
+      x.calPend.push({action:"cal_delete", id:String(ev.id), title:ev.title||"", status:"queued", ts:Date.now()});
+      x.err=""; saveLoc(x);
+      msg.className="ovmsg"; msg.textContent="Sent \u2014 it'll come off your calendar shortly.";
+      setTimeout(()=>openCalendar(),600);
+    }catch(e){msg.className="ovmsg bad"; msg.textContent="Couldn't send. Try again."}
+  });
+  danger.style.background="rgba(196,18,18,.55)";
+  danger.style.color="#ffb4ae";
+  acts.appendChild(danger);
+  body.appendChild(acts);
+  body.appendChild(msg);
+}
+
+function wireCalOpen(c){
+  const em=c.querySelector("h2 em");
+  if(em){
+    em.style.cursor="pointer";
+    em.title="Open calendar";
+    em.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();openCalendar()});
+  }
+  return c;
+}
+function todayNamedCard(title,kids){
+  return wireCalOpen(card(title,kids,null,"Calendar"));
+}
+
 function todayCard(now,wd,hr){
   const tom=wd&&(hr>=18.5||hr<5);
   const list=events(now,wd?["work","personal"]:["personal"],tom);
   const rows=evRows(list,now,4,!!wd);
   const kids=rows.length?rows:emptyToday(now,tom);
-  return card(tom?"Tomorrow":"Today",kids);
+  return todayNamedCard(tom?"Tomorrow":"Today",kids);
 }
 
 function whenLabel(iso){
@@ -1099,7 +1544,7 @@ function renderMain(){
     if(morning){
       const rows=evRows(list,now,4,true);
       main.classList.add("c2");
-      main.appendChild(card(tom?"Tomorrow":"Today",rows.length?rows:emptyToday(now,tom)));
+      main.appendChild(todayNamedCard(tom?"Tomorrow":"Today",rows.length?rows:emptyToday(now,tom)));
       main.appendChild(todoCard());
       
     }else if(afternoon){
@@ -1107,7 +1552,7 @@ function renderMain(){
       const left=h("div",null,null,[]);left.style.cssText="display:flex;flex-direction:column;gap:calc(var(--u)*2.2);min-height:0";
       const gc=gymCard(now);gc.style.cssText="flex:0 1 auto;min-height:9rem;max-height:52%;overflow:auto";left.appendChild(gc);
       const rc=recapCard(); if(rc){rc.style.cssText="flex:1 1 auto;min-height:9rem;overflow:auto";left.appendChild(rc)}
-      const lc=list.length?card("Rest of today",evRows(list,now,3,true)):null;if(lc)left.appendChild(lc);
+      const lc=list.length?todayNamedCard("Rest of today",evRows(list,now,3,true)):null;if(lc)left.appendChild(lc);
       main.appendChild(left);
       const lv=todayAt(now,16,0);
       const dc=driveCard("Drive to gym",STATE.drive&&STATE.drive.to_gym,lv,now,"Office",STATE.cfg.gym.replace("Panama City Beach","PCB"));
@@ -1115,7 +1560,7 @@ function renderMain(){
       main.appendChild(dc);
     }else{
       main.classList.add("c2");
-      main.appendChild(card(tom?"Tomorrow":"Today",evRows(list,now,4,true).length?evRows(list,now,4,true):emptyToday(now,tom)));
+      main.appendChild(todayNamedCard(tom?"Tomorrow":"Today",evRows(list,now,4,true).length?evRows(list,now,4,true):emptyToday(now,tom)));
       const col=h("div",null,null,[]);col.style.cssText="display:flex;flex-direction:column;gap:calc(var(--u)*2.2);min-height:0";
       if(gymTime){const gc=gymCard(now);gc.style.cssText="flex:0 0 auto;min-height:min-content;overflow:visible";col.appendChild(gc)}
       const tc=todoCard();tc.style.flex=gymTime?"0 0 auto":"1";col.appendChild(tc);main.appendChild(col);
@@ -1125,12 +1570,12 @@ function renderMain(){
     main.classList.add("c2");
     const list=events(now,["personal"],evening),tl=events(now,["personal"],true);
     const left=h("div",null,null,[]);left.style.cssText="display:flex;flex-direction:column;gap:calc(var(--u)*2.2);min-height:0";
-    const c1=card(evening?"Tomorrow":"Today",(evRows(list,now,5,false).length?evRows(list,now,5,false):[h("div","empty","Nothing planned. Enjoy it.")]));c1.style.flex="1";left.appendChild(c1);
+    const c1=todayNamedCard(evening?"Tomorrow":"Today",(evRows(list,now,5,false).length?evRows(list,now,5,false):[h("div","empty","Nothing planned. Enjoy it.")]));c1.style.flex="1";left.appendChild(c1);
     if(!evening&&tl.length){left.appendChild(card("Tomorrow",evRows(tl,now,2,false)))}
     left.appendChild(weekendStrip(now));
     main.appendChild(left);
     const wc=card("Weather",[h("div","hero",String(w&&w.temp!=null?w.temp:"—"),[h("small",null,"°  "+((w&&w.text)||""))]),h("div","lead",null,w?[h("b",null,"Feels "+w.feels+"°"),document.createTextNode(" · wind "+w.wind+" mph · "+w.pop_max+"% rain today")]:[]),h("div","sp"),spark(w,now),h("div","lead","Next 18 hours")],"rel");
-    wc.insertBefore(orb(),wc.firstChild);main.appendChild(wc);
+    wc.insertBefore(orb(),wc.firstChild); wc.classList.add("tap"); wc.style.cursor="pointer"; wc.setAttribute("role","button"); wc.addEventListener("click",e=>{e.preventDefault();openWeather()}); main.appendChild(wc);
     if(gymTime&&STATE.gym&&STATE.gym.events&&STATE.gym.events.length){ left.appendChild(gymCard(now))}
   }
   const age=(Date.now()-LAST_OK)/1000,stale=age>180;
