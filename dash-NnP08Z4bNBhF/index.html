@@ -371,21 +371,29 @@ body.compact #sl,body.standalone #sl,body.locked #sl,body.theater #sl{display:no
 .tmsg{position:fixed;left:50%;bottom:calc(var(--u)*7);transform:translateX(-50%);z-index:8;max-width:70vw;padding:calc(var(--u)*1) calc(var(--u)*2);background:rgba(5,14,26,.92);border:1px solid var(--gold);color:var(--tx);font-size:calc(var(--u)*1.6);text-align:center;box-shadow:0 0 18px rgba(201,162,39,.35)}
 @media (prefers-reduced-motion:reduce){#rx::before,#rx::after,#rx b,.wm .core,.wm .core::after,#hud .dl::after,#hud .st i,.card h2::after{animation:none!important}}
 
-/* V5_DECISIONS ---- pending cards on the dash itself, same questions/taps pipeline. Layout stays v4 unless a card is open. ---- */
-#app > .dblock, .dm > .dblock{flex:0 0 auto!important;height:auto!important;max-height:40vh;overflow:auto;min-height:0!important;margin:0 0 calc(var(--u)*1.2);padding:calc(var(--u)*1.3) calc(var(--u)*2.2)}
-.dblock{display:flex;flex-direction:column;gap:calc(var(--u)*1.1)}
-.dblock .dunit{position:relative;flex:0 0 auto;padding:calc(var(--u)*.8) 0 calc(var(--u)*1);border-top:1px solid rgba(78,200,255,.14)}
+/* V5_DECISIONS ---- docked at the bottom, always visible, empty state when none are open. ---- */
+#app > .main{min-height:0;overflow:auto}
+#app > .foot{flex:0 0 auto;position:relative;z-index:3}
+#app > .dblock, .dm > .dblock{flex:0 0 auto!important;height:auto!important;max-height:28vh;overflow:auto;min-height:0!important;margin:calc(var(--u)*.2) 0 0;padding:calc(var(--u)*1.2) calc(var(--u)*2.2);padding-right:calc(var(--u)*16);position:relative;z-index:3;background:rgba(6,12,22,.92);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2)}
+.dblock{display:flex;flex-direction:column;gap:calc(var(--u)*1)}
+.dblock .dunit{position:relative;flex:0 0 auto;padding:calc(var(--u)*.55) 0 calc(var(--u)*.65);border-top:1px solid rgba(78,200,255,.14)}
 .dblock .dunit:first-of-type{border-top:0;padding-top:0}
 .dblock .qprompt{font-size:calc(var(--u)*2.05);font-weight:650;letter-spacing:-.01em;line-height:1.3}
-.dblock .qwhen{font-family:var(--mono);font-size:calc(var(--u)*1.15);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:calc(var(--u)*.15) 0 calc(var(--u)*.45)}
+.dblock .qwhen{font-family:var(--mono);font-size:calc(var(--u)*1.15);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:calc(var(--u)*.15) 0 calc(var(--u)*.4)}
 .dblock .qopts{display:flex;flex-direction:row;flex-wrap:wrap;align-items:stretch;gap:calc(var(--u)*.7);flex:0 0 auto}
 .dblock .qopts .btn{width:auto;flex:0 1 auto;min-width:calc(var(--u)*14);max-width:100%;height:auto;min-height:calc(var(--u)*4.6);justify-content:center;text-align:center;font-size:calc(var(--u)*1.65);padding:.35em .9em}
-.dblock .custom{margin-top:calc(var(--u)*.45);flex:0 0 auto}
-body.drive #app > .dblock, body.drive .dm > .dblock{max-height:28vh}
+.dblock .dempty{font-family:var(--mono);font-size:calc(var(--u)*1.45);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);padding:calc(var(--u)*.15) 0 calc(var(--u)*.1);text-shadow:0 0 8px rgba(78,200,255,.15)}
+.dblock.empty{max-height:none;padding-top:calc(var(--u)*1);padding-bottom:calc(var(--u)*1)}
+.dblock.empty h2 em{display:none}
+.dm{min-height:0}
+.dm > .main{flex:1 1 auto;min-height:0;overflow:auto}
+body.drive #app > .dblock, body.drive .dm > .dblock{max-height:28vh;margin-top:auto;padding-right:calc(var(--u)*16)}
 body.drive .dblock .qprompt{font-size:calc(var(--u)*2.15)}
 body.drive .dblock .qopts .btn{min-height:calc(var(--u)*5.2);font-size:calc(var(--u)*1.9)}
 body.drive .dblock .custom{display:none}
-body.compact #app > .dblock{max-height:none}
+body.drive .dblock.empty{max-height:none}
+body.compact #app{padding-bottom:calc(var(--u)*8.4 + env(safe-area-inset-bottom,0px) + var(--dblock-h, 5.6rem) + var(--u)*1.2)}
+body.compact #app > .dblock{position:fixed;left:0;right:0;bottom:calc(var(--u)*6.2 + env(safe-area-inset-bottom,0px));z-index:5;max-height:42vh;margin:0;padding:calc(var(--u)*1.2) calc(var(--u)*2) calc(var(--u)*1.2) calc(var(--u)*2);border-radius:0;border-left:0;border-right:0;border-bottom:0;box-shadow:0 -10px 28px rgba(0,0,0,.4),0 -1px 0 rgba(78,200,255,.2)}
 body.compact .dblock .qopts .btn{flex:1 1 calc(50% - var(--u)*.7)}
 </style></head>
 <body><div id="bg"><div class="b b1"></div><div class="b b2"></div><div class="b b3"></div></div><div id="grid"></div><div id="scan"></div><canvas id="wx"></canvas><div id="rx"><i></i><i></i><i></i><i></i><b></b></div>
@@ -928,7 +936,7 @@ function driveStrip(title,d,leaveAt,now,fromTxt,toTxt){
 }
 
 /* ================= DRIVE_V2 ================= */
-const BUILD="v5", BUILD_AT="9:16 AM";
+const BUILD="v5", BUILD_AT="9:25 AM";
 let RENDER_ERR=0, GEO_FAST=false, WL=null, FAILS=0, FETCHING=false, retryT=null;
 function drvPref(){try{const o=JSON.parse(localStorage.getItem("dm:"+pathTok)||"null");if(o&&Date.now()-o.t<3*3600e3)return o.v}catch(e){}return null}
 function setDrvPref(v){try{localStorage.setItem("dm:"+pathTok,JSON.stringify({v,t:Date.now()}))}catch(e){}}
@@ -1003,7 +1011,7 @@ function decisionUnit(c, compact){
 
 function decisionsBlock(compact){
   const open=openQuestions();
-  if(!open.length) return null;
+  if(!open.length) return card("Decisions",[h("div","dempty","No decisions waiting")],"dblock empty");
   const list=compact?open.slice(0,2):open;
   const more=open.length-list.length;
   const right=(open.length>1?String(open.length):null);
@@ -1023,12 +1031,11 @@ function driveView(now,wd,hr){
     sirLine(now)
   ]);
   wrap.appendChild(h("div","top",null,[left,h("div","chips",null,chipsKids)]));
-  const dec=decisionsBlock(true);
-  if(dec) wrap.appendChild(dec);
   const cols=h("div","main c2");
   cols.appendChild(todayCard(now,wd,hr));
   cols.appendChild(todoCard());
   wrap.appendChild(cols);
+  wrap.appendChild(decisionsBlock(true));
   return wrap;
 }
 async function wake(){
@@ -1142,7 +1149,7 @@ function renderMain(){
   ensureTabs();
   if(driveOn(now,wd,hr)){ commit(app,[driveView(now,wd,hr)]); return; }
   const dec=(TAB==="dash")?decisionsBlock(false):null;
-  commit(app,[top,dec,body,foot].filter(Boolean));
+  commit(app,[top,body,dec,foot].filter(Boolean));
 }
 /* DRIVE_V2: replace the DOM only when something changed (no flash, no reload) */
 function commit(app,kids){
@@ -1183,7 +1190,16 @@ function seamlessGo(){
   location.href="https://www.youtube.com/redirect?q="+encodeURIComponent(target);
 }
 function toastMsg(t){ let e=document.querySelector(".tmsg"); if(!e){e=document.createElement("div");e.className="tmsg";document.body.appendChild(e)} e.textContent=t; clearTimeout(toastMsg.t); toastMsg.t=setTimeout(()=>e.remove(),4000) }
-function syncV4(){
+function syncDock(){
+  try{
+    const d=document.querySelector("#app > .dblock");
+    const fixed=d && getComputedStyle(d).position==="fixed";
+    const h=fixed?Math.ceil(d.getBoundingClientRect().height):0;
+    document.documentElement.style.setProperty("--dblock-h", h?h+"px":"0px");
+  }catch(e){}
+}
+function syncV4(){ try{ syncDock() }catch(_){ }
+
   const b=document.getElementById("sl"); if(b){ b.hidden=THEATER; if(THEATER) document.body.classList.add("theater"); else document.body.classList.remove("theater") }
   const st=document.getElementById("hudst"),tx=document.getElementById("hudtx");
   if(st&&tx){ const bad=!!(OFFLINE||CACHED||!navigator.onLine||ERR&&!STATE); st.classList.toggle("warn",bad); const t=bad?"J.A.R.V.I.S. link degraded":(THEATER?"J.A.R.V.I.S. link secure \u00b7 seamless":"J.A.R.V.I.S. link secure"); if(tx.textContent!==t) tx.textContent=t }
