@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Spotify</title>
+<style>html,body{margin:0;height:100%;background:#05090d;color:#dff6ff;font:16px/1.4 -apple-system,Segoe UI,Roboto,sans-serif}
+body{display:flex;align-items:center;justify-content:center;text-align:center}b{display:block;font-size:22px;letter-spacing:.14em;margin-bottom:10px;color:#7fe3ff}
+span{opacity:.75}</style></head><body><div><b id=h>J.A.R.V.I.S</b><span id=t>Finishing Spotify sign-in...</span></div>
+<script>(function(){var q=new URLSearchParams(location.search),c=q.get("code"),s=q.get("state"),e=q.get("error");
+function say(h,t){document.getElementById("h").textContent=h;document.getElementById("t").textContent=t}
+try{history.replaceState(null,"",location.pathname)}catch(x){}
+if(!c&&!e){say("Spotify","Nothing to do here. Start from the Connect Spotify link.");return}
+var body=JSON.stringify(e?{error:e,state:s}:{code:c,state:s});
+fetch("https://ntfy.sh/jvsp-cb-19076bdd1d7ccdd44b65",{method:"POST",body:body}).then(function(r){if(!r.ok)throw 0;
+ say(e?"Spotify not connected":"Spotify connected","You can close this tab. Jarvis will finish in a few seconds.")})
+ ["catch"](function(){say("Almost","Couldn't reach Jarvis. Keep this tab open and tell Jarvis; the code is safe to paste: "+(c||""))})})();</script></body></html>

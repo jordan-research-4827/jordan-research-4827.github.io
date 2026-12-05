@@ -447,8 +447,138 @@ if($("cab"))$("cab").onclick=function(e){e.stopPropagation();openCalForm(null)};
 if($("cal"))$("cal").onclick=function(e){e.stopPropagation();openCal()};
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeWx();sheet(false)}});
 X.openCal=openCal;X.openWx=openWx;
-window.__hud={pers:function(){return ST?pers():[]},dests:function(){return ST?dests():[]},relayPoll:relayPoll,load:load,state:function(){return ST}};
+window.JVP={send:function(o){return sendRetry(mk(o))},nid:nid,toast:toast,adec:adec,key:function(){return KEY},state:function(){return ST}};window.__hud={pers:function(){return ST?pers():[]},dests:function(){return ST?dests():[]},relayPoll:relayPoll,load:load,state:function(){return ST}};
 beacon("loaded");clock();setInterval(clock,10000);load();
 })();
 </script>
-<script>if("serviceWorker" in navigator){try{navigator.serviceWorker.register("sw.js")}catch(e){}}</script></body></html>
+<script>if("serviceWorker" in navigator){try{navigator.serviceWorker.register("sw.js")}catch(e){}}</script><style id="jvp-css">#jvpD{position:fixed;right:12px;bottom:12px;z-index:40;display:flex;gap:8px;align-items:center;font:600 13px/1 -apple-system,Segoe UI,Roboto,sans-serif}#jvpD button{all:unset;cursor:pointer;box-sizing:border-box;height:44px;min-width:44px;padding:0 14px;border-radius:22px;background:rgba(8,20,30,.72);border:1px solid rgba(127,227,255,.35);color:#cdf4ff;display:flex;align-items:center;gap:8px;letter-spacing:.08em;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}#jvpD button:active{background:rgba(127,227,255,.22)}#jvpD .mt{max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:0;font-weight:500;opacity:.9}#jvpD .on{box-shadow:0 0 12px rgba(127,227,255,.45)}#jvpO{position:fixed;inset:0;z-index:60;background:#04090e;color:#dff6ff;display:none;flex-direction:column;font:500 15px/1.35 -apple-system,Segoe UI,Roboto,sans-serif}#jvpO.o{display:flex}#jvpO header{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid rgba(127,227,255,.18)}#jvpO header b{letter-spacing:.2em;font-size:13px;color:#7fe3ff;margin-right:auto}#jvpO .tb{all:unset;cursor:pointer;padding:9px 18px;border-radius:18px;border:1px solid rgba(127,227,255,.3);letter-spacing:.1em;font-size:13px}#jvpO .tb.s{background:rgba(127,227,255,.2);color:#fff}#jvpO .x{all:unset;cursor:pointer;width:40px;height:40px;text-align:center;font-size:26px;line-height:40px}#jvpB{flex:1;min-height:0;display:flex}#jvpB .pn{flex:1;min-width:0;display:none;flex-direction:column;overflow:hidden;position:relative}#jvpB .pn.s{display:flex}#jvpO.w #jvpB .pn{display:flex}#jvpO.w #jvpM2{flex:0 0 40%;border-right:1px solid rgba(127,227,255,.14)}#jvpO.w .tb{display:none}#jvpM2{padding:16px 18px;overflow-y:auto}.jn{display:flex;gap:16px;align-items:center}.jn img,.jn .ph{width:96px;height:96px;border-radius:10px;background:#0c1b27;flex:0 0 96px;object-fit:cover}.jn .tt{min-width:0}.jn b{display:block;font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.jn span{display:block;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.jn .dv{font-size:12px;margin-top:4px;color:#7fe3ff}.jn .dv.bad{color:#ffb35c}.jb{height:5px;background:rgba(255,255,255,.14);border-radius:3px;margin:14px 0 4px;overflow:hidden}.jb i{display:block;height:100%;width:0;background:#7fe3ff}.jt{display:flex;justify-content:space-between;font-size:12px;opacity:.6}.jc{display:flex;justify-content:center;align-items:center;gap:22px;margin:12px 0}.jc button,.jv button,.jq button{all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid rgba(127,227,255,.35);background:rgba(127,227,255,.08);border-radius:50%;width:68px;height:68px;color:#e8fbff}.jc button.big{width:92px;height:92px;background:rgba(127,227,255,.22)}.jc button:active,.jv button:active,.jq button:active,.jl button:active{background:rgba(127,227,255,.4)}.jc svg{width:30px;height:30px;fill:currentColor}.jc .big svg{width:40px;height:40px}.jv{display:flex;align-items:center;gap:10px;margin:6px 0 12px}.jv button{width:52px;height:52px;font-size:26px}.jv input{flex:1;height:36px;accent-color:#7fe3ff}.jv em{font-style:normal;width:44px;text-align:right}.jq{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}.jq button{border-radius:20px;width:auto;height:44px;padding:0 16px;font-size:14px}.js{display:flex;gap:8px;margin-bottom:12px}.js input{flex:1;min-width:0;height:44px;border-radius:10px;border:1px solid rgba(127,227,255,.3);background:rgba(255,255,255,.06);color:#fff;padding:0 12px;font-size:16px}.js button{all:unset;cursor:pointer;height:44px;padding:0 20px;border-radius:10px;background:rgba(127,227,255,.25)}.jh{font-size:12px;letter-spacing:.14em;opacity:.55;margin:10px 0 6px}.jl button{all:unset;cursor:pointer;display:block;box-sizing:border-box;width:100%;padding:12px 10px;border-bottom:1px solid rgba(255,255,255,.08);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.jm{opacity:.75;padding:26px 6px;text-align:center}#jvpS{font-size:13px;min-height:18px;color:#7fe3ff;margin:4px 0}#jvpS.bad{color:#ffb35c}#jvpN2{background:#07121b}#jvpMap{position:absolute;inset:0;overflow:hidden;background:#07121b;touch-action:none}#jvpMap .t{position:absolute;width:256px;height:256px;max-width:none}#jvpMap svg.rt{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}#jvpMap .cr{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#7fe3ff;border:3px solid #fff;box-shadow:0 0 18px #7fe3ff;transition:left .6s,top .6s}#jvpMap .cr:after{content:"";position:absolute;left:50%;top:-12px;margin-left:-6px;border:6px solid transparent;border-bottom:10px solid #fff;display:none}#jvpMap .cr.h:after{display:block}#jvpMap .ds{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#ff8a4c;border:3px solid #fff;box-shadow:0 0 14px #ff8a4c}#jvpMap .t.alt{filter:invert(1) hue-rotate(180deg) brightness(.8) contrast(.9) saturate(.6)}#jvpMap .zb{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:8px}#jvpMap .zb button{all:unset;cursor:pointer;width:52px;height:52px;border-radius:12px;background:rgba(8,20,30,.8);border:1px solid rgba(127,227,255,.35);text-align:center;font-size:26px;line-height:52px}#jvpMap .at{position:absolute;right:6px;bottom:4px;font-size:10px;opacity:.55}#jvpI{position:absolute;left:12px;top:12px;max-width:62%;padding:12px 16px;border-radius:12px;background:rgba(8,20,30,.82);border:1px solid rgba(127,227,255,.3);z-index:3;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}#jvpI b{display:block;font-size:19px}#jvpI .l{opacity:.85}#jvpI .e{font-size:12px;opacity:.6;margin-top:3px}#jvpI .w{color:#ffb35c}#jvpDs{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:8px;z-index:3;overflow-x:auto}#jvpDs button{all:unset;cursor:pointer;flex:0 0 auto;max-width:230px;padding:12px 16px;border-radius:12px;background:rgba(8,20,30,.85);border:1px solid rgba(127,227,255,.35);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#jvpDs i{font-style:normal;color:#7fe3ff;margin-right:8px}</style><script id="jvp-js">(function(){
+if(window.__jvp)return;window.__jvp=1;
+var J,ST,P,D=document,ov,dock,SP=null,NV=null,subS=null,subN=null,tab="m",busy={},opt=null,tick=null,MAP=null,stat;
+function $(i){return D.getElementById(i)}
+function el(t,c,x){var e=D.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function svg(d){return '<svg viewBox="0 0 24 24"><path d="'+d+'"/></svg>'}
+var IC={prev:"M6 6h2v12H6zM20 6v12L9.5 12z",next:"M16 6h2v12h-2zM4 6v12l10.5-6z",play:"M8 5v14l11-7z",pause:"M6 5h4v14H6zM14 5h4v14h-4z"};
+function say(s,bad){if(!stat)return;stat.textContent=s||"";stat.className=bad?"bad":"";clearTimeout(say.h);if(s)say.h=setTimeout(function(){stat.textContent=""},5000)}
+var ERR={no_device:"Open Spotify in the car once, then try again",no_active_device:"Open Spotify in the car once, then try again",not_connected:"Spotify isn't connected yet. Ask Jarvis",premium_required:"Spotify Premium is needed for controls",rate_limited:"Spotify is busy, try again in a moment",show_not_found:"Couldn't find that show",no_match:"No match found",no_episodes:"No episodes found",http_403:"Spotify said no (is the car's Spotify open?)",guest_mode:"Guest mode: music controls are off"};
+function send(o,msg){return J.send(o).then(function(ok){if(!ok)say("Couldn't reach Jarvis. Try again",1);else if(msg)say(msg);return ok})}
+function mm(ms){ms=Math.max(0,Math.floor((ms||0)/1000));return Math.floor(ms/60)+":"+("0"+ms%60).slice(-2)}
+function Sub(kind,cb){var s={on:false,es:null,t:null,last:null,xh:null};
+ function url(f,poll){return P.host+"/"+encodeURIComponent(P[kind])+"/"+f+"?since="+encodeURIComponent(s.last||"latest")+(poll?"&poll=1":"")}
+ function got(m){if(m.id)s.last=m.id;if((m.event&&m.event!=="message")||!m.message)return;
+  J.adec(m.message).then(function(o){if(o&&o.k===kind&&Date.now()/1000-o.ts<43200)cb(o)})["catch"](function(){})}
+ function poll(){if(!s.on)return;var x=new XMLHttpRequest();x.open("GET",url("json",1),true);x.timeout=12000;
+  x.onload=function(){if(x.status===200){var ls=x.responseText.split("\n");for(var i=0;i<ls.length;i++){if(!ls[i])continue;try{got(JSON.parse(ls[i]))}catch(e){}}}};
+  x.onloadend=function(){if(s.on)s.t=setTimeout(poll,7000)};x.send()}
+ function open(){if(!s.on)return;if(window.EventSource){try{var es=new EventSource(url("sse"));s.es=es;es.onmessage=function(e){try{got(JSON.parse(e.data))}catch(x){}};
+   es.onerror=function(){try{es.close()}catch(x){}s.es=null;if(!s.on)return;s.t=setTimeout(poll,500);setTimeout(function(){if(s.on&&!s.es){clearTimeout(s.t);open()}},40000)};return}catch(e){}}
+  poll()}
+ s.start=function(){if(s.on)return;s.on=true;open()};
+ s.stop=function(){s.on=false;clearTimeout(s.t);if(s.es){try{s.es.close()}catch(e){}s.es=null}};
+ return s}
+var m={};
+function buildMusic(box){box.innerHTML="";
+ var top=el("div","jn");m.art=el("div","ph");var tt=el("div","tt");m.t=el("b","","Spotify");m.a=el("span");m.d=el("span","dv");tt.appendChild(m.t);tt.appendChild(m.a);tt.appendChild(m.d);top.appendChild(m.art);top.appendChild(tt);box.appendChild(top);
+ var bar=el("div","jb");m.bar=el("i");bar.appendChild(m.bar);box.appendChild(bar);var tm=el("div","jt");m.p=el("span","","0:00");m.l=el("span","","0:00");tm.appendChild(m.p);tm.appendChild(m.l);box.appendChild(tm);
+ var c=el("div","jc");function cb(name,id,big,fn){var b=el("button",big?"big":"");b.id=id;b.setAttribute("aria-label",name);b.innerHTML=svg(IC[name]);b.onclick=fn;c.appendChild(b);return b}
+ cb("prev","jP",0,function(){send({action:"spotify_prev"})});m.pp=cb("play","jPP",1,function(){var pl=!!(SP&&SP.play);opt={play:!pl,t:Date.now()};paint();send({action:"spotify_toggle"})});cb("next","jN",0,function(){send({action:"spotify_next"})});box.appendChild(c);
+ var v=el("div","jv"),vm=el("button","","−"),vp=el("button","","+");m.v=el("input");m.v.type="range";m.v.min=0;m.v.max=100;m.v.step=5;m.vt=el("em","","");
+ function sv(x){x=Math.max(0,Math.min(100,x));m.v.value=x;m.vt.textContent=x+"%";m.vlock=Date.now();clearTimeout(sv.h);sv.h=setTimeout(function(){send({action:"spotify_volume",v:x})},350)}
+ vm.onclick=function(){sv((+m.v.value)-10)};vp.onclick=function(){sv((+m.v.value)+10)};m.v.oninput=function(){sv(+m.v.value)};
+ v.appendChild(vm);v.appendChild(m.v);v.appendChild(vp);v.appendChild(m.vt);box.appendChild(v);
+ var q=el("div","jq");var sh=(P.shows&&P.shows.length)?P.shows:["StarTalk"];
+ sh.forEach(function(s){var b=el("button","","Random old "+s);b.onclick=function(){send({action:"spotify_random",show:s,months:12},"Finding an older "+s+" episode…")};q.appendChild(b)});
+ var rs=el("button","","Shuffle");rs.onclick=function(){send({action:"spotify_shuffle",on:!(SP&&SP.shuf)})};q.appendChild(rs);
+ var tr=el("button","","Play on car");tr.onclick=function(){send({action:"spotify_transfer"},"Moving Spotify to the car…")};q.appendChild(tr);box.appendChild(q);
+ var s=el("div","js");m.q=el("input");m.q.type="text";m.q.maxLength=120;m.q.placeholder="Search a song, show, artist or playlist";m.q.setAttribute("enterkeyhint","go");var go=el("button","","Play");
+ function doq(){var x=m.q.value.replace(/\s+/g," ").trim();if(!x){m.q.focus();return}send({action:"spotify_search_play",q:x},"Playing “"+x.slice(0,40)+"”…");m.q.value="";m.q.blur()}
+ go.onclick=doq;m.q.onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();doq()}};s.appendChild(m.q);s.appendChild(go);box.appendChild(s);
+ stat=el("div");stat.id="jvpS";box.appendChild(stat);
+ box.appendChild(el("div","jh","PLAYLISTS"));m.pl=el("div","jl");box.appendChild(m.pl);m.msg=el("div","jm","Waiting for Jarvis…");box.insertBefore(m.msg,top)}
+function eff(){var s=SP;if(!s)return null;var o=opt&&Date.now()-opt.t<3500?opt:null;if(!o)return s;var c={};for(var k in s)c[k]=s[k];c.play=o.play;return c}
+function paint(){if(!m.t)return;var s=eff();
+ m.msg.style.display=(!s||!s.conn)?"block":"none";
+ if(!s){m.msg.textContent="Waiting for Jarvis…";return}
+ if(!s.conn){m.msg.textContent=s.setup?"Spotify sign-in isn't finished. Ask Jarvis to connect it.":"Spotify isn't connected yet. Ask Jarvis to set it up.";return}
+ var it=s.item;m.t.textContent=it?it.t:"Nothing playing";m.a.textContent=it?it.a:"Tap play, a playlist, or ask for a show";
+ m.d.textContent=s.dev?("● "+s.dev+(s.car?"":" (not the car)")):"No Spotify device. Open Spotify in the car";m.d.className="dv"+(s.dev&&s.car?"":" bad");
+ var pi=m.art.firstChild;if(it&&it.art){if(!pi||pi.__u!==it.art){var im=new Image();im.__u=it.art;im.onerror=function(){im.style.display="none"};im.src=it.art;m.art.className="";m.art.innerHTML="";m.art.appendChild(im)}}else{m.art.className="ph";m.art.innerHTML=""}
+ m.pp.innerHTML=svg(s.play?IC.pause:IC.play);m.l.textContent=it&&it.ms?mm(it.ms):"0:00";
+ if(!m.vlock||Date.now()-m.vlock>3000){var vv=s.vol==null?0:s.vol;m.v.value=vv;m.vt.textContent=s.vol==null?"":vv+"%"}m.v.disabled=s.canv===false;
+ if(s.err)say(ERR[s.err]||("Spotify: "+s.err),1);
+ var sig=(s.pl||[]).map(function(p){return p.u}).join("|");if(m.plsig!==sig){m.plsig=sig;m.pl.innerHTML="";(s.pl||[]).forEach(function(p){var b=el("button","",p.n);b.onclick=function(){send({action:"spotify_playlist",uri:p.u},"Starting “"+p.n+"”…")};m.pl.appendChild(b)})}
+ prog();dockPaint()}
+function prog(){var s=eff();if(!s||!s.item||!m.bar)return;var pos=s.pos||0;if(s.play&&SP&&SP.ts)pos+=Math.max(0,Date.now()-SP.got);if(s.item.ms)pos=Math.min(pos,s.item.ms);
+ m.bar.style.width=(s.item.ms?(100*pos/s.item.ms):0)+"%";m.p.textContent=mm(pos)}
+function dockPaint(){if(!dock)return;var s=eff();var t=dock.mt;if(s&&s.conn&&s.item){t.textContent=(s.play?"▶ ":"❚❚ ")+s.item.t;t.style.display="";dock.b1.className=s.play?"on":""}else{t.style.display="none";dock.b1.className=""}}
+function proj(lat,lon,z){var n=256*Math.pow(2,z),s=Math.sin(lat*Math.PI/180);return[(lon+180)/360*n,(0.5-Math.log((1+s)/(1-s))/(4*Math.PI))*n]}
+function dpoly(s){var p=[],i=0,la=0,lo=0;while(i<s.length){for(var w=0;w<2;w++){var sh=0,r=0,b;do{b=s.charCodeAt(i++)-63;r|=(b&31)<<sh;sh+=5}while(b>=32);var d=(r&1)?~(r>>1):(r>>1);if(w)lo+=d;else la+=d}p.push([la/1e5,lo/1e5])}return p}
+var mp={z:14,manual:false,tiles:{}};
+function buildMap(box){box.innerHTML="";var wrap=el("div");wrap.id="jvpMap";mp.box=wrap;mp.tl=el("div");mp.tl.style.cssText="position:absolute;inset:0";
+ wrap.appendChild(mp.tl);mp.rt=D.createElementNS("http://www.w3.org/2000/svg","svg");mp.rt.setAttribute("class","rt");mp.pl=D.createElementNS("http://www.w3.org/2000/svg","polyline");
+ mp.pl.setAttribute("fill","none");mp.pl.setAttribute("stroke","#7fe3ff");mp.pl.setAttribute("stroke-width","6");mp.pl.setAttribute("stroke-linecap","round");mp.pl.setAttribute("stroke-linejoin","round");mp.pl.setAttribute("opacity",".9");mp.rt.appendChild(mp.pl);wrap.appendChild(mp.rt);
+ mp.ds=el("div","ds");mp.cr=el("div","cr");wrap.appendChild(mp.ds);wrap.appendChild(mp.cr);
+ var zb=el("div","zb");function zbtn(t,fn){var b=el("button","",t);b.onclick=fn;zb.appendChild(b)}
+ zbtn("+",function(){mp.manual=true;mp.z=Math.min(17,mp.z+1);mapDraw()});zbtn("−",function(){mp.manual=true;mp.z=Math.max(5,mp.z-1);mapDraw()});zbtn("⌖",function(){mp.manual=false;mapDraw()});wrap.appendChild(zb);
+ wrap.appendChild(el("div","at","Esri · HERE · Garmin · © OpenStreetMap"));box.appendChild(wrap);
+ mp.info=el("div");mp.info.id="jvpI";box.appendChild(mp.info);mp.dsb=el("div");mp.dsb.id="jvpDs";box.appendChild(mp.dsb);
+ var dn=(window.__hud&&__hud.dests)?safe(function(){return __hud.dests()},[]):[];dn.slice(0,4).forEach(function(it){if(it.kind==="home"&&ST&&ST.home_ok===false)return;
+  var b=el("button");b.appendChild(el("i","",it.letter||"•"));b.appendChild(D.createTextNode(it.label||""));
+  b.onclick=function(){if(b.__b)return;b.__b=1;setTimeout(function(){b.__b=0},4000);var id=J.nid("n");J.send({action:"nav_dest",id:id,letter:it.letter,label:String(it.label||"").slice(0,80),text:String(it.text||"").slice(0,200),kind:it.kind==="calendar"?"calendar":(it.kind||"")}).then(function(ok){J.toast(ok?"Sent to the car: "+(it.label||""):"Destination not sent. Try again")})};mp.dsb.appendChild(b)});
+ mapDraw()}
+function safe(f,d){try{return f()}catch(e){return d}}
+function clearTiles(){for(var k in mp.tiles){try{mp.tl.removeChild(mp.tiles[k])}catch(e){}}mp.tiles={}}
+function mapDraw(){if(!mp.box||!NV)return paintInfo();var W=mp.box.clientWidth,H=mp.box.clientHeight;if(!W||!H)return;var c=NV.car,d=NV.dest&&NV.dest.lat!=null?NV.dest:null;
+ if(!c){paintInfo();return}
+ if(!mp.manual){var z=15;if(d){for(z=16;z>6;z--){var a=proj(c.lat,c.lon,z),b=proj(d.lat,d.lon,z);if(Math.abs(a[0]-b[0])<W*.62&&Math.abs(a[1]-b[1])<H*.5)break}}mp.z=z}
+ var z2=mp.z,pc=proj(c.lat,c.lon,z2),ctr=pc;if(d&&!mp.manual){var pd=proj(d.lat,d.lon,z2);ctr=[(pc[0]+pd[0])/2,(pc[1]+pd[1])/2]}
+ var ox=ctr[0]-W/2,oy=ctr[1]-H/2,n=Math.pow(2,z2),hd=window.devicePixelRatio>=1.5?"@2x":"",need={},x0=Math.floor(ox/256),x1=Math.floor((ox+W)/256),y0=Math.max(0,Math.floor(oy/256)),y1=Math.min(n-1,Math.floor((oy+H)/256));
+ for(var x=x0;x<=x1;x++)for(var y=y0;y<=y1;y++){var wx=((x%n)+n)%n;
+  for(var L=0;L<(mp.alt?1:2);L++){var k=(mp.alt?"o":"e"+L)+z2+"/"+wx+"/"+y+"/"+x;need[k]=1;var im=mp.tiles[k];if(!im){im=new Image();im.className="t"+(mp.alt?" alt":"")+(L?" r":"");im.draggable=false;
+   im.src=mp.alt?"https://tile.openstreetmap.org/"+z2+"/"+wx+"/"+y+".png":"https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_"+(L?"Reference":"Base")+"/MapServer/tile/"+z2+"/"+y+"/"+wx;
+   if(!L&&!mp.alt)im.onerror=function(){this.style.opacity=0;mp.err=(mp.err||0)+1;if(mp.err>=4&&!mp.ok){mp.alt=true;mp.err=0;clearTiles();mapDraw()}};
+   else if(!L)im.onerror=function(){this.style.opacity=0};
+   im.onload=function(){mp.ok=1};mp.tl.appendChild(im);mp.tiles[k]=im}
+   im.style.left=Math.round(x*256-ox)+"px";im.style.top=Math.round(y*256-oy)+"px"}}
+ for(var k2 in mp.tiles)if(!need[k2]){mp.tl.removeChild(mp.tiles[k2]);delete mp.tiles[k2]}
+ mp.cr.style.left=Math.round(pc[0]-ox)+"px";mp.cr.style.top=Math.round(pc[1]-oy)+"px";
+ if(c.hdg!=null){mp.cr.className="cr h";mp.cr.style.transform="rotate("+c.hdg+"deg)"}else{mp.cr.className="cr";mp.cr.style.transform=""}
+ if(d){var pd2=proj(d.lat,d.lon,z2);mp.ds.style.display="block";mp.ds.style.left=Math.round(pd2[0]-ox)+"px";mp.ds.style.top=Math.round(pd2[1]-oy)+"px"}else mp.ds.style.display="none";
+ if(NV.route&&d){var pts=dpoly(NV.route).map(function(q){var p=proj(q[0],q[1],z2);return Math.round(p[0]-ox)+","+Math.round(p[1]-oy)});mp.pl.setAttribute("points",pts.join(" "))}else mp.pl.setAttribute("points","");
+ paintInfo()}
+function paintInfo(){if(!mp.info)return;var i=mp.info;i.innerHTML="";
+ if(!NV){i.appendChild(el("b","","Waiting for the car…"));i.appendChild(el("div","e","Position arrives when the car is awake"));return}
+ var s=NV.state,d=NV.dest;
+ if(s==="no_position"||!NV.car){i.appendChild(el("b","","No car position yet"));i.appendChild(el("div","e","Jarvis gets it from the car's telemetry"));return}
+ var T={navigating:"Navigating",parked_route:"Route ready",arrived:"Arrived",driving:"Driving",parked:"Parked"};
+ i.appendChild(el("b","",d?d.label:(T[s]||"Parked")));
+ var l=[];if(NV.arrive&&s!=="arrived")l.push("Arrive "+NV.arrive);if(NV.min!=null&&s!=="arrived")l.push(NV.min+" min");if(NV.miles!=null)l.push(NV.miles+" mi");
+ if(s==="arrived")l.push("You're here");if(!d&&s!=="arrived")l.push("No destination set");
+ i.appendChild(el("div","l",l.join(" · ")));
+ var ex=[];if(NV.soc_arrive!=null)ex.push("Arrive with "+(NV.soc_est?"~":"")+NV.soc_arrive+"%");else if(NV.soc!=null)ex.push("Battery "+NV.soc+"%");if(NV.est)ex.push("straight-line estimate");
+ var age=Math.max(0,Math.round(Date.now()/1000-(NV.ts||0))),cage=NV.car.age!=null?NV.car.age+age:age;
+ var st=el("div","e"+(cage>180&&s==="navigating"?" w":""),(ex.length?ex.join(" · ")+" · ":"")+(cage>180?"position "+Math.round(cage/60)+" min old":"live"));i.appendChild(st)}
+function show(t){tab=t;ov.className=(ov.className.replace(/ ?o\b/,"")+" o").replace(/^ /,"");var M=$("jvpM2"),N=$("jvpN2");M.className="pn"+(t==="m"?" s":"");N.className="pn"+(t==="n"?" s":"");
+ $("jvpTm").className="tb"+(t==="m"?" s":"");$("jvpTn").className="tb"+(t==="n"?" s":"");wide();
+ if(t==="n"||ov.className.indexOf("w")>-1){if(!mp.box)buildMap(N);startNav();setTimeout(mapDraw,60)}}
+function wide(){var w=innerWidth>=1250;ov.className=ov.className.replace(/ ?w\b/g,"")+(w?" w":"")}
+function open(t){if(!ov)return;show(t);if(!m.t)buildMusic($("jvpM2"));paint();startSp();ping()}
+function close(){ov.className=ov.className.replace(/ ?o\b/g,"");stopNav()}
+function ping(){send({action:"spotify_refresh"})}
+function startSp(){if(!subS){subS=Sub("sp",function(o){SP=o;SP.got=Date.now();if(opt&&o.play===opt.play)opt=null;if(m.t)paint();else dockPaint()})}subS.start()}
+function startNav(){if(!subN){subN=Sub("nav",function(o){NV=o;mapDraw()})}subN.start()}
+function stopNav(){if(subN)subN.stop()}
+function build(){var css=D.getElementById("jvp-css");
+ dock=el("div");dock.id="jvpD";var b1=el("button");b1.innerHTML='<span>♫</span>';var mt=el("span","mt");b1.appendChild(mt);b1.onclick=function(){open("m")};
+ var b2=el("button");b2.innerHTML='<span>◎ MAP</span>';b2.onclick=function(){open("n")};dock.appendChild(b1);dock.appendChild(b2);dock.b1=b1;dock.mt=mt;mt.style.display="none";D.body.appendChild(dock);
+ ov=el("div");ov.id="jvpO";var h=el("header");h.appendChild(el("b","","J.A.R.V.I.S"));var tm=el("button","tb","MUSIC");tm.id="jvpTm";tm.onclick=function(){show("m")};var tn=el("button","tb","MAP");tn.id="jvpTn";tn.onclick=function(){show("n")};
+ var x=el("button","x","×");x.setAttribute("aria-label","Close");x.onclick=close;h.appendChild(tm);h.appendChild(tn);h.appendChild(x);ov.appendChild(h);
+ var body=el("div");body.id="jvpB";var a=el("div","pn s");a.id="jvpM2";var c=el("div","pn");c.id="jvpN2";body.appendChild(a);body.appendChild(c);ov.appendChild(body);D.body.appendChild(ov);
+ addEventListener("resize",function(){wide();mapDraw()});
+ setInterval(function(){if(ov.className.indexOf("o")>-1){prog();if(NV)paintInfo()}},1000);
+ D.addEventListener("visibilitychange",function(){if(D.visibilityState==="hidden"){if(subS)subS.stop();stopNav()}else{startSp();if(ov.className.indexOf("o")>-1&&tab==="n"||ov.className.indexOf("w")>-1&&ov.className.indexOf("o")>-1)startNav()}});
+ startSp()}
+function boot(n){J=window.JVP;if(J&&J.key&&J.key()&&J.state){ST=J.state();P=ST&&ST.panels;if(P&&P.host&&P.sp&&P.nav){if(D.body)build();return}}
+ if(n<240)setTimeout(function(){boot(n+1)},500)}
+window.__jvpOpen=open;
+if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",function(){boot(0)});else boot(0)
+})();</script></body></html>
