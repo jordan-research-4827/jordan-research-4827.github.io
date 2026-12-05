@@ -50,7 +50,7 @@ window.onerror=function(m,u,l){var e=document.getElementById("mt");if(e&&!/on/.t
 (function(){
 var DEV=document.documentElement.getAttribute("data-dev")||"car",CAR=DEV==="car",PHONE=DEV==="phone",DESK=DEV==="desk",X={};
 var MAXQ=CAR?1:DESK?2:3,MAXT=CAR?8:14,STRIP=!PHONE;
-var POLL_RELAY=10000,POLL_STATE=CAR?90000:60000;
+var POLL_RELAY=10000,POLL_STATE=CAR?60000:60000;
 var $=function(i){return document.getElementById(i)};
 var ST=null,RENDERED=false,LOCM={};
 function msg(s){var bad=/^(Error|Couldn|Offline|Browser|Open the keyed)/.test(s);if(bad&&window.__carerr)window.__carerr(s);
@@ -65,7 +65,7 @@ ua:navigator.userAgent,vw:innerWidth,vh:innerHeight,dpr:window.devicePixelRatio|
 if(extra)for(var k in extra)o[k]=String(extra[k]).slice(0,300);Q.push(o);flush()}catch(e){}}
 function flush(){if(!KEY||!TAPS||!TAPS.host||!TAPS.topic)return;while(Q.length){aenc(Q.shift()).then(function(b){var x=new XMLHttpRequest();x.open("POST",TAPS.host+"/"+encodeURIComponent(TAPS.topic),true);x.setRequestHeader("Content-Type","text/plain");x.send(b)})["catch"](function(){})}}
 document.addEventListener("visibilitychange",function(){var v=document.visibilityState;beacon("visibility",{from:LASTVIS,to:v});LASTVIS=v;document.body.className=(document.body.className||"").replace(/ ?hid/,"")+(v==="hidden"?" hid":"");if(v==="hidden")flushWake();else wakeSync()});
-window.addEventListener("focus",wakeSync);window.addEventListener("pageshow",function(e){if(e.persisted)wakeSync()});
+window.addEventListener("focus",wakeSync);window.addEventListener("pageshow",function(){wakeSync()});
 if(CAR)window.__carerr=function(m){beacon("error",{err:m})};
 var LK="jc2",PT=location.pathname.split("/").filter(Boolean)[0]||"x";
 function loc(){try{var o=JSON.parse(localStorage.getItem(LK)||"null");return o&&typeof o==="object"?o:LOCM}catch(e){return LOCM}}
@@ -97,7 +97,9 @@ function ymd(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+
 function hm(s){var m=/^(\d{1,2}):(\d{2})/.exec(String(s||""));return m?+m[1]+m[2]/60:null}
 function hmTxt(s){var h=hm(s);if(h==null)return"";var d=new Date();d.setHours(Math.floor(h),Math.round((h%1)*60),0,0);return t12(d)}
 var AGE=432e5;
-function applyTap(p,L){if(!p||!p.action)return false;var ts=(+p.ts||0)*1000,now=Date.now();if(!ts||now-ts>AGE||ts-now>3e5)return false;
+var LIVE=null;
+function applyLive(p){if(!p||p.action!=="state")return false;var ts=(+p.ts||0)*1000;if(!ts||Date.now()-ts>36e5)return false;LIVE=p;if(ST)render(ST);return true}
+function applyTap(p,L){if(!p||!p.action)return false;if(p.action==="state")return applyLive(p);var ts=(+p.ts||0)*1000,now=Date.now();if(!ts||now-ts>AGE||ts-now>3e5)return false;
 var o=ov(L),a=p.action,ch=false,k;
 if(a==="todo_done"||a==="todo_undone"||a==="todo_snooze"){k=String(p.title||"");if(!k)return false;var cur=o.done[k];if(!cur||cur.ts<ts){o.done[k]={v:a!=="todo_undone",ts:ts,s:a==="todo_snooze"?1:0};ch=true}}
 else if(a==="todo_add"){k=String(p.id||p.title||"");if(k&&!o.add[k]&&p.title){o.add[k]={title:String(p.title).slice(0,200),ts:ts};ch=true}}
@@ -119,7 +121,7 @@ function syncLbl(){var e=$("syn");if(!e)return;e.textContent=SYNCOK===false?"Syn
 var LS_T=0;
 function wakeSync(){if(document.visibilityState==="hidden")return;relayPoll();if(Date.now()-LS_T>15000)load()}
 setInterval(function(){if(document.visibilityState!=="hidden")relayPoll()},POLL_RELAY);
-setInterval(function(){if(document.visibilityState!=="hidden")load()},POLL_STATE);
+setInterval(function(){if(document.visibilityState!=="hidden"){load();if(CAR)beacon("tick")}},POLL_STATE);
 function clock(){var n=new Date(),h=n.getHours(),m=n.getMinutes();
 $("t").innerHTML=((h%12)||12)+":"+(m<10?"0":"")+m+"<small>"+(h<12?"AM":"PM")+"</small>";
 $("d").textContent=n.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
@@ -196,7 +198,11 @@ C.sort(function(a,b){return b.score-a.score});var out=[],seen={};
 for(i=0;i<C.length&&out.length<3;i++){var c=C[i],key=(c.text||c.label).toLowerCase();if(seen[key]||c.score<=0)continue;seen[key]=1;c.letter="ABC"[out.length];out.push(c)}
 return out}
 function agoTxt(t){var d=Math.round((Date.now()-t)/864e5);if(d<=0){var h=Math.round((Date.now()-t)/36e5);return h<=1?"just now":h+" h ago"}return d===1?"yesterday":d+" days ago"}
-function sirText(){var hr=hrNow(),now=Date.now(),w=ST.weather||{},c=ST.car||{},cfg=ST.cfg||{},wd=isWd(),tgt=cfg.charge_target||70,i;
+function route(){var r=ST.route;return r&&r.label&&(!r.ts||Date.now()-Date.parse(r.ts)<6*36e5)?r:null}
+function sirText(){var hr=hrNow(),now=Date.now(),w=ST.weather||{},c=ST.car||{},cfg=ST.cfg||{},wd=isWd(),tgt=cfg.charge_target||70,i,r=route(),hc=ST.home_charge;
+if(r){var bit=r.label+(r.min!=null?", "+r.min+" min":"")+(r.arrive?" · arrive "+r.arrive:"");if(r.charge==="needed")bit+=". Charge needed.";else if(r.soc!=null)bit+=". "+r.soc+"% on arrival, plenty of charge.";if(r.wx)bit+=" "+r.wx;return"Navigating to "+bit}
+if(hc&&CAR&&/topping|Charging|top-off/i.test(hc.text||hc.phase||""))return hc.text+(hc.eta?", about "+hc.eta+" min to go.":".")
+var lv=ST.leave;if(lv&&lv.title&&lv.by)return"Leave by "+lv.by+" for "+lv.title+(lv.min!=null?" ("+lv.min+" min drive)":".")
 var L=evList(false);
 for(i=0;i<L.length;i++){if(L[i].all)continue;var m=Math.round((L[i].s-now)/60000);if(m>=-5&&m<=45)return m<=0?L[i].e.title+" is now.":L[i].e.title+" in "+m+" min."}
 if(wd&&hr>=5&&hr<9&&c.battery!=null&&c.battery<tgt)return"Battery at "+c.battery+"%, "+(tgt-c.battery)+"% shy of the "+tgt+"% target."+((c.charging_state&&/charg/i.test(c.charging_state))?" Still plugged in.":" Car is unplugged.");
@@ -215,7 +221,11 @@ if(it.kind==="office")return D.to_office?{d:D.to_office,leave:hr<leaveHome()?lea
 if(it.kind==="gym")return(wd&&D.to_gym&&((ST.nav_ctx||{}).car_at==="office"||(hr>=8&&hr<17)))?{d:D.to_gym,leave:hr<leaveOffice()?leaveOffice():null,from:"Office"}:null;
 if(it.kind==="calendar"&&D.to_next_event&&D.to_next_event.title&&String(it.label).indexOf(String(D.to_next_event.title).slice(0,20))===0&&D.to_next_event.min)return{d:D.to_next_event,leave:null,from:"Here"};
 return null}
-function drive(){var S=dests(),top=S[0],x=driveFor(top),now=Date.now();
+function drive(){var now=Date.now(),r=route();
+if(r){var sub=(r.min!=null?r.min+" min":"En route")+(r.arrive?" · arrive "+r.arrive:"")+(r.soc!=null?" · "+r.soc+"% on arrival":"")+(r.charge==="needed"?" · charge needed":r.charge==="plenty"?" · plenty of charge":"")+(r.wx?" · "+r.wx:"");
+$("dr").innerHTML=ring(r.min!=null?Math.max(8,Math.min(100,r.min/60*100)):100,r.min!=null?r.min+"m":"GO");
+$("dl").textContent="→ "+r.label;$("dm2").textContent=sub;return}
+var S=dests(),top=S[0],x=driveFor(top);
 if(!top){$("dr").innerHTML=ring(null,"—");$("dl").textContent="Drive";$("dm2").textContent="Pick where you're headed";return}
 if(x&&x.d&&x.d.min){var d=x.d,pct=Math.max(8,Math.min(100,d.min/60*100)),lv=x.leave!=null?todayAt(Math.floor(x.leave),Math.round(x.leave%1*60)):now,dep=lv>now?lv:now,arr=dep+d.min*60000,delay=d.traffic&&d.free_min?d.min-d.free_min:0;
 $("dr").innerHTML=ring(pct,d.min+"m");$("dl").textContent=x.from+" → "+top.label;
@@ -322,7 +332,7 @@ var done=(r.done||[]).length,open=(r.open||[]).length;b.appendChild(el("div","l1
 function chargeExtra(){var e=$("cpl");if(!e)return;var L=loc(),c=L.chg,cp=ST.charge_plan,s="";
 if(c&&Date.now()-c.ts<6*36e5&&(!cp||!cp.updated||Date.parse(cp.updated)<c.ts))s=(c.kind==="scheduled"?"Scheduled: ":"Requested: ")+(c.label||"charge plan")+(c.date?" · "+c.date+(c.time?" "+hmTxt(c.time):""):"")+(c.minutes?" · "+c.minutes+" min":"")+" · waiting on Jarvis";
 else if(cp)s=(cp.status==="ready"?"Plan: ":"Requested: ")+(cp.text||cp.label||"");e.textContent=s}
-function render(s){ST=s;var w=s.weather||{},c=s.car||{};
+function render(s){if(LIVE){s=Object.assign({},s);if(LIVE.now)s.now=LIVE.now;if("route" in LIVE)s.route=LIVE.route;if("home_charge" in LIVE)s.home_charge=LIVE.home_charge;if("leave" in LIVE)s.leave=LIVE.leave;if(LIVE.car)s.car=Object.assign({},s.car||{},LIVE.car);if("nav" in LIVE)s.nav=LIVE.nav}ST=s;var w=s.weather||{},c=s.car||{};
 $("wn").textContent=w.name||"";
 var lo=w.lo!=null?w.lo:(w.temp!=null?w.temp-10:0),hi=w.hi!=null?w.hi:(w.temp!=null?w.temp+10:0),sp=Math.max(1,hi-lo);
 $("wr").innerHTML=ring(w.temp!=null?(w.temp-lo)/sp*100:null,w.temp!=null?w.temp+"°":"--");
@@ -334,12 +344,14 @@ $("wc").innerHTML=ch;try{spark(w)}catch(e){}
 var b=c.battery,tgt=s.cfg&&s.cfg.charge_target;$("cr").innerHTML=ring(b,b!=null?b+"%":"--",tgt);arc(b||0);
 $("cn").textContent=s.cfg&&s.cfg.car||"";
 $("cx").textContent=(c.range_mi!=null?c.range_mi+" mi range":"No range data");
-var cy=(c.charging_state?c.charging_state:"")+(c.charge_limit?" · limit "+c.charge_limit+"%":"");var cp=s.charge_plan;if(CAR&&cp&&cp.status==="ready"&&cp.text)cy+=(cy?" · ":"")+cp.text;
+var cy=(c.charging_state?c.charging_state:"")+(c.charge_limit?" · limit "+c.charge_limit+"%":"");
+var hc=s.home_charge;if(CAR&&hc&&hc.text)cy=hc.text+(hc.eta!=null?" · "+hc.eta+" min to go":(hc.next?" · then "+hc.next:""));
+else{var cp=s.charge_plan;if(CAR&&cp&&cp.status==="ready"&&cp.text)cy+=(cy?" · ":"")+cp.text}
 $("cy").textContent=cy;$("car").textContent=(s.cfg&&s.cfg.car||"")+(c.state?" · "+c.state:"");
 $("cs").innerHTML=(b!=null?"<div><b>"+b+"%</b>Battery</div>":"")+(c.range_mi!=null?"<div><b>"+c.range_mi+"</b>Miles</div>":"")+(w.temp!=null?"<div><b>"+w.temp+"°</b>Outside</div>":"");
 calClean();gym(s.gym);drive();today();todos(s);decisions(s);navStatus();sir();agenda();recap();chargeExtra();syncLbl();if(X.render)X.render();
 document.body.className=document.body.className.replace(/ ?guest/g,"")+(s.guest?" guest":"");if(s.guest&&CAR)$("sr").textContent="Guest session. Personal dash is hidden.";
-var u=Date.parse(s.now);$("upd").textContent=s.guest&&!CAR?"Guest driver mode on":isNaN(u)?"":"Data "+t12(new Date(u));$("dot").className="dot";
+var u=Date.parse(s.now);$("upd").textContent=s.guest&&!CAR?"Guest driver mode on":isNaN(u)?"":"LIVE · "+t12(new Date(u));$("dot").className="dot";
 RENDERED=true;document.body.className=(document.body.className||"").replace(/ ?on/,"")+" on"}
 var LD=0,RETRY=null,FAILS=0;
 function load(cb){if(LD){cb&&cb(false);return}
