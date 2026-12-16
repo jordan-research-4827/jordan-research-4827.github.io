@@ -12,7 +12,7 @@
 <button class="ib sml" id="fs" aria-label="Full screen">FULL SCREEN</button></div></header>
 <main>
 <section class="col">
-<div class="p"><h2>Weather <span id="wn"></span></h2><div class="gr"><div id="wr"></div><div class="tx"><div class="l1" id="wx"></div><div class="l2" id="wl"></div></div></div><div class="chips" id="wc"></div><svg class="spk" id="spk" viewBox="0 0 340 150"></svg></div>
+<div class="p"><h2>Weather <span id="wn"></span></h2><div class="gr"><div id="wr"></div><div class="tx"><div class="l1" id="wx"></div><div class="l2" id="wl"></div><div class="l2" id="wpc"></div></div></div><div class="chips" id="wc"></div><svg class="spk" id="spk" viewBox="0 0 340 150"></svg></div>
 <div class="p"><h2>Charge <span id="cn"></span></h2><div class="gr"><div id="cr"></div><div class="tx"><div class="l1" id="cx"></div><div class="l2" id="cy"></div></div></div><div id="cpl"></div><button id="cpb">Plan a charge</button></div>
 <div class="p" id="dp"><button id="dvb"><div id="dr"></div><div class="tx"><div class="l1" id="dl"></div><div class="l2" id="dm2"></div><div class="go">Choose a destination <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div></button>
 <div id="nv"><div><b id="nh"></b><span id="ns"></span></div><button id="nx" aria-label="Dismiss">×</button></div><div id="trip"></div></div>
@@ -358,7 +358,7 @@ function render(s){var BT=Date.parse(s.now)||0,D0=(loc()||{}).dd,cpT=0,k0,nowT=D
 if(D0){s=Object.assign({},s);for(k0 in D0){var q=D0[k0];if(q&&q.ts>BT&&q.d){for(var k1 in q.d){s[k1]=(k1==="car"&&s.car&&q.d.car)?Object.assign({},s.car,q.d.car):q.d[k1]}if(q.ts>PRIV_T)PRIV_T=q.ts;if(k0==="cp")cpT=q.ts}}}
 if(LIVE&&LIVE.ts*1000>PRIV_T)PRIV_T=LIVE.ts*1000;
 if(WXL&&nowT-WXT<108e5){s=Object.assign({},s);var w9=Object.assign({},s.weather||{},WXL);if(WXA&&nowT-WXAT<108e5)w9.alerts=WXA;s.weather=w9}
-if(LIVE&&!(cpT>LIVE.ts*1000)){s=Object.assign({},s);if(LIVE.now)s.now=LIVE.now;if("route" in LIVE)s.route=LIVE.route;if("home_charge" in LIVE)s.home_charge=LIVE.home_charge;if("leave" in LIVE)s.leave=LIVE.leave;if(LIVE.car)s.car=Object.assign({},s.car||{},LIVE.car);if("nav" in LIVE)s.nav=LIVE.nav}ST=s;var w=s.weather||{},c=s.car||{};
+if(LIVE&&!(cpT>LIVE.ts*1000)){s=Object.assign({},s);if(LIVE.now)s.now=LIVE.now;if("route" in LIVE)s.route=LIVE.route;if("home_charge" in LIVE)s.home_charge=LIVE.home_charge;if("precond" in LIVE)s.precond=LIVE.precond;if("leave" in LIVE)s.leave=LIVE.leave;if(LIVE.car)s.car=Object.assign({},s.car||{},LIVE.car);if("nav" in LIVE)s.nav=LIVE.nav}ST=s;try{var _pe=document.getElementById("wpc");if(_pe){var _p=s.precond;_pe.textContent=(_p&&_p.text)||"";_pe.style.color=(_p&&_p.mode&&_p.mode!=="none"&&_p.status!=="skipped")?"#7fd8ff":""}}catch(e){}var w=s.weather||{},c=s.car||{};
 $("wn").textContent=w.name||"";
 var lo=w.lo!=null?w.lo:(w.temp!=null?w.temp-10:0),hi=w.hi!=null?w.hi:(w.temp!=null?w.temp+10:0),sp=Math.max(1,hi-lo);
 $("wr").innerHTML=ring(w.temp!=null?(w.temp-lo)/sp*100:null,w.temp!=null?w.temp+"°":"--");
