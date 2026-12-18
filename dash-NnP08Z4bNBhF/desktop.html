@@ -115,7 +115,16 @@ else if(a==="charge_event"){if(!L.chg||L.chg.ts<ts){L.chg={label:p.title||p.labe
 else if(a==="cal_add"||a==="cal_edit"||a==="cal_delete"){k=a==="cal_add"?"a:"+(p.cid||p.nonce):(a==="cal_edit"?"e:":"d:")+p.id;var c3=o.cal[k];if((a==="cal_add"||p.id)&&(!c3||c3.ts<ts)){o.cal[k]={a:a,id:p.id||null,title:p.title||null,start:p.start||null,end:p.end||null,allDay:!!p.allDay,ts:ts};ch=true}}
 return ch}
 var RP=0,RT=null,SYNC=0,SYNCOK=null;
-function relayPoll(full){if(!KEY||!TAPS||!TAPS.host||!TAPS.topic||RP)return;RP=1;var L=loc(),since=(full===true)?"12h":(L.rts&&Date.now()/1000-L.rts<43000)?String(L.rts):"12h";
+var JLP=0;
+function jvLivePoll(){if(!KEY||!TAPS||!TAPS.post_url||!TAPS.topic||JLP)return;JLP=1;
+var u=TAPS.post_url.replace(/\/tap(\?.*)?$/,"/live")+"?topic="+encodeURIComponent(TAPS.topic)+"&_="+Date.now();
+var x=new XMLHttpRequest();x.open("GET",u,true);x.timeout=12000;
+x.onload=function(){if(x.status!==200){JLP=0;return}try{var d=JSON.parse(x.responseText),jobs=[],k;
+if(d&&d.parts)for(k in d.parts){var b=d.parts[k]&&d.parts[k].body;if(b&&b.length<8192)jobs.push(adec(b)["catch"](function(){return null}))}
+if(d&&d.taps)for(var i=0;i<d.taps.length;i++){var tb=d.taps[i]&&d.taps[i].body;if(tb&&tb.length<8192)jobs.push(adec(tb)["catch"](function(){return null}))}
+Promise.all(jobs).then(function(ps){var L2=loc(),ch=false;for(var j=0;j<ps.length;j++){if(applyTap(ps[j],L2))ch=true}sloc(L2);JLP=0;SYNC=Date.now();SYNCOK=true;if(ch&&ST)render(ST);else syncLbl()})["catch"](function(){JLP=0})}catch(e){JLP=0}};
+x.onerror=x.ontimeout=function(){JLP=0};x.send()}
+function relayPoll(full){jvLivePoll();if(!KEY||!TAPS||!TAPS.host||!TAPS.topic||RP)return;RP=1;var L=loc(),since=(full===true)?"12h":(L.rts&&Date.now()/1000-L.rts<43000)?String(L.rts):"12h";
 var x=new XMLHttpRequest();x.open("GET",TAPS.host+"/"+encodeURIComponent(TAPS.topic)+"/json?poll=1&since="+encodeURIComponent(since)+"&_="+Date.now(),true);x.timeout=12000;
 x.onload=function(){if(x.status!==200){RP=0;SYNCOK=false;syncLbl();return}var jobs=[],last=0;
 x.responseText.split("\n").forEach(function(l){l=l.trim();if(!l)return;try{var m=JSON.parse(l);if(m.event&&m.event!=="message")return;if(m.time>last)last=m.time;if(m.message&&m.message.length<4000)jobs.push(adec(m.message)["catch"](function(){return null}))}catch(e){}});
@@ -278,7 +287,7 @@ var have={};for(i=0;i<items.length;i++)have[items[i].title]=1;
 var ad=Object.keys(o.add).map(function(k){return o.add[k]}).sort(function(a,b){return a.ts-b.ts});
 for(i=0;i<ad.length;i++){if(!have[ad[i].title]){items.push({title:ad[i].title,nw:1});have[ad[i].title]=1}}
 sloc(L);list.innerHTML="";var open=0;
-items=items.filter(function(it){var z=o.done[it.title];return!(z&&z.s&&z.v)});
+items=items.filter(function(it){var z=o.done[it.title];return!(z&&z.v)});
 for(i=0;i<items.length&&i<MAXT;i++){(function(it){var dn=!!(o.done[it.title]&&o.done[it.title].v);if(!dn)open++;
 var b=el("button","it"+(dn?" dn":"")+(it.nw?" nw":""));b.appendChild(el("i","ck"));b.appendChild(el("span","tt",it.title));
 b.onclick=function(){toggleTodo(it.title)};if(X.todoBtn)X.todoBtn(b,it,dn);list.appendChild(b)})(items[i])}
