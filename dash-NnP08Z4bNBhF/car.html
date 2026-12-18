@@ -109,7 +109,7 @@ else if(a==="charge_event"){if(!L.chg||L.chg.ts<ts){L.chg={label:p.title||p.labe
 else if(a==="cal_add"||a==="cal_edit"||a==="cal_delete"){k=a==="cal_add"?"a:"+(p.cid||p.nonce):(a==="cal_edit"?"e:":"d:")+p.id;var c3=o.cal[k];if((a==="cal_add"||p.id)&&(!c3||c3.ts<ts)){o.cal[k]={a:a,id:p.id||null,title:p.title||null,start:p.start||null,end:p.end||null,allDay:!!p.allDay,ts:ts};ch=true}}
 return ch}
 var RP=0,RT=null,SYNC=0,SYNCOK=null;
-function relayPoll(){if(!KEY||!TAPS||!TAPS.host||!TAPS.topic||RP)return;RP=1;var L=loc(),since=(L.rts&&Date.now()/1000-L.rts<43000)?String(L.rts):"12h";
+function relayPoll(full){if(!KEY||!TAPS||!TAPS.host||!TAPS.topic||RP)return;RP=1;var L=loc(),since=(full===true)?"12h":(L.rts&&Date.now()/1000-L.rts<43000)?String(L.rts):"12h";
 var x=new XMLHttpRequest();x.open("GET",TAPS.host+"/"+encodeURIComponent(TAPS.topic)+"/json?poll=1&since="+encodeURIComponent(since)+"&_="+Date.now(),true);x.timeout=12000;
 x.onload=function(){if(x.status!==200){RP=0;SYNCOK=false;syncLbl();return}var jobs=[],last=0;
 x.responseText.split("\n").forEach(function(l){l=l.trim();if(!l)return;try{var m=JSON.parse(l);if(m.event&&m.event!=="message")return;if(m.time>last)last=m.time;if(m.message&&m.message.length<4000)jobs.push(adec(m.message)["catch"](function(){return null}))}catch(e){}});
@@ -417,7 +417,10 @@ if(fsb){if(CAR){fsb.onclick=function(e){e.stopPropagation();goSeamless()};if(FSR
 else if(FSR&&!PHONE){fsb.onclick=function(e){e.stopPropagation();if(isFs())exitFs();else{fsT=0;goFs()}}}
 else fsb.style.display="none"}
 if(CAR){document.addEventListener("fullscreenchange",function(){if(!isFs())beacon("fullscreen",{to:"exit"})});window.__hudSeamless=seamlessHref}
-$("rf").onclick=function(e){e.stopPropagation();var b=$("rf");if(b.className.indexOf("sp")>-1)return;b.className="ib sp";relayPoll();load(function(ok){setTimeout(function(){b.className="ib"},600);toast(ok?"Updated":"Couldn't refresh")})};
+$("rf").onclick=function(e){e.stopPropagation();var b=$("rf");if(b.className.indexOf("sp")>-1)return;b.className="ib sp";relayPoll(true);try{liveTick(0)}catch(e){}
+/* Dec 18 2026: a background state load (every 15 s / on wake) used to make Refresh report "Couldn't refresh" without doing anything. Wait for it, then reload. */
+(function(){var t0=Date.now();(function go(){if(LD&&Date.now()-LS_T<20000&&Date.now()-t0<12000){setTimeout(go,200);return}
+load(function(ok){setTimeout(function(){b.className="ib"},600);toast(ok?"Updated":"Couldn't refresh")})})()})()};
 $("ta").onclick=function(){var a=$("add");if(a.className){a.className=""}else{a.className="o";setTimeout(function(){$("ti").focus()},50)}};
 $("tg").onclick=addTodo;$("ti").onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();addTodo()}};
 $("dvb").onclick=openDest;$("nx").onclick=dismissNav;if($("cpb"))$("cpb").onclick=openCharge;
